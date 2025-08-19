@@ -1,0 +1,19 @@
+{
+  "id": "489f5346-9182-444e-b715-01758f9d1fd4",
+  "name": "MeuAppFinanceiro",
+  "description": "Aplicativo para controle financeiro pessoal",
+  "platform": "android",
+  "type": "native",
+  "features": [
+    "autenticacao_biometrica",
+    "notificacoes_push",
+    "sincronizacao_nuvem",
+    "graficos_despesas",
+    "backup_automatico",
+    "modo_offline",
+    "exportacao_dados"
+  ],
+  "created_at": "2025-08-13T19:46:43.344793",
+  "status": "created",
+  "path": "app_projects\\489f5346-9182-444e-b715-01758f9d1fd4"
+}

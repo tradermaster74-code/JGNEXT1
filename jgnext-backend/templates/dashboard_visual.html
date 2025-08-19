@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JGnext Cockpit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .nocode-area {
+            background: rgba(255,255,255,0.10);
+            border-radius: 18px;
+            box-shadow: 0 2px 24px #0002;
+            padding: 32px 32px 24px 32px;
+            margin: 0 auto 32px auto;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .nocode-title {
+            font-size: 2em;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 18px;
+            letter-spacing: 1.5px;
+        }
+        .nocode-input-row {
+            display: flex;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+        .nocode-input {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 8px 0 0 8px;
+            border: none;
+            font-size: 1.1em;
+            outline: none;
+        }
+        .nocode-btn {
+            background: #4fd1c5;
+            color: #fff;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            padding: 12px 24px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .nocode-btn:hover {
+            background: #38b2ac;
+        }
+        .nocode-hint {
+            color: #e0e6ed;
+            font-size: 1em;
+            margin-top: 8px;
+            text-align: center;
+        }
+        .agent-panel {
+            position: fixed;
+            right: 32px;
+            bottom: 32px;
+            background: rgba(255,255,255,0.13);
+            border-radius: 18px;
+            box-shadow: 0 2px 24px #0002;
+            padding: 24px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 30;
+        }
+        .agent-img {
+            width: 80px;
+            height: 100px;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 4px 16px #4fd1c5cc);
+        }
+        .agent-status {
+
+            /* Cards premium */
+            .section-title {
+                font-size: 2em;
+                font-weight: 700;
+                color: #4fd1c5;
+                margin: 32px 0 18px 0;
+                letter-spacing: 1px;
+                text-align: left;
+            }
+            .card-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 24px;
+                margin-bottom: 32px;
+            }
+            .card {
+                background: rgba(255,255,255,0.13);
+                border-radius: 18px;
+                box-shadow: 0 2px 24px #0002;
+                padding: 24px 32px;
+                min-width: 260px;
+                max-width: 340px;
+                flex: 1 1 260px;
+                color: #fff;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                transition: box-shadow 0.2s;
+            }
+            .card:hover {
+                box-shadow: 0 4px 32px #4fd1c555;
+            }
+            .card-title {
+                font-size: 1.2em;
+                font-weight: 700;
+                margin-bottom: 8px;
+                color: #fff;
+            }
+            .card-desc {
+                font-size: 1em;
+                color: #e0e6ed;
+                margin-bottom: 12px;
+            }
+            .card-status {
+                font-size: 0.95em;
+                color: #4fd1c5;
+                font-weight: 600;
+                margin-bottom: 8px;
+            }
+            .card-endpoint {
+                font-size: 0.9em;
+                color: #b2f5ea;
+                margin-bottom: 8px;
+            }
+            .card-action {
+                margin-top: auto;
+            }
+            .card-action button {
+                background: #4fd1c5;
+                color: #fff;
+                border: none;
+                border-radius: 8px;
+                padding: 8px 18px;
+                font-size: 1em;
+                font-weight: 700;
+                cursor: pointer;
+                transition: background 0.2s;
+            }
+            .card-action button:hover {
+                background: #38b2ac;
+            }
+        </style>
+    </head>
+    <body style="background: linear-gradient(120deg, #0f2027 0%, #2c5364 100%); font-family: 'Montserrat', sans-serif; min-height: 100vh; margin:0;">
+        <div class="main-layout">
+            <!-- Menu lateral compacto -->
+            <nav class="side-menu">
+                <img src="/static/jgnext_logo_dark.png" alt="Logo JGNEXT" class="logo-img">
+                <ul>
+                    <li><a href="#nocode">NOCODE</a></li>
+                    <li><a href="#monitoramento">Monitoramento</a></li>
+                    <li><a href="#agentes">Agentes</a></li>
+                    <li><a href="#economico">Econômico</a></li>
+                    <li><a href="#auditoria">Auditoria</a></li>
+                    <li><a href="#alertas">Alertas</a></li>
+                    <li><a href="#noticias">Notícias</a></li>
+                </ul>
+            </nav>
+            <div class="dashboard-content">
+                <!-- Área NOCODE grande e central -->
+                <section id="nocode" class="nocode-area nocode-large">
+                    <div class="nocode-title">Execução NOCODE com IA</div>
+                    <div class="nocode-ia-status">🤖 IA pronta para comandos!</div>
+                    <form class="nocode-input-row" id="nocode-form" autocomplete="off">
+                        <textarea class="nocode-input-multiline" id="nocode-input" rows="3" placeholder="Digite comandos, prompts, automações... (Shift+Enter para nova linha)"></textarea>
+                        <button class="nocode-btn" type="submit">Executar</button>
+                    </form>
+                    <div class="nocode-hint">Automatize, monitore, interaja e crie sem código. As IAs estão despertas!</div>
+                    <div class="main-layout">
+                        <!-- Menu lateral -->
+                        <nav class="side-menu">
+                            <img src="/static/jgnext_logo_dark.png" alt="Logo JGNEXT" class="logo-img">
+                            <div class="logo-nome">JGNEXT</div>
+                            <div class="logo-slogan">Inteligência, Automação e Resultados</div>
+                            <ul>
+                                <li><a href="#nocode">NOCODE</a></li>
+                                <li><a href="#alertas">Anormalidades</a></li>
+                                <li><a href="#agentes">Agentes</a></li>
+                                <li><a href="#monitoramento">Monitoramento</a></li>
+                                <li><a href="#extras">Extras</a></li>
+                            </ul>
+                        </nav>
+                        <div class="dashboard-content">
+                            <section id="nocode" class="nocode-area nocode-large">
+                                <div class="nocode-title">Execução NOCODE com IA</div>
+                                <div class="nocode-ia-status">🤖 IA pronta para comandos!</div>
+                                <form class="nocode-input-row" id="nocode-form" autocomplete="off">
+                                    <textarea class="nocode-input-multiline" id="nocode-input" rows="5" placeholder="Digite comandos, prompts, automações... (Shift+Enter para nova linha)"></textarea>
+                                    <button class="nocode-btn" type="submit">Executar</button>
+                                </form>
+                                <div class="nocode-hint">Automatize, monitore, interaja e crie sem código. As IAs estão despertas!</div>
+                                <div class="nocode-history" id="nocode-history"></div>
+                            </section>
+
+                            <div class="main-panels">
+                                <!-- Painel de anormalidades/alertas -->
+                                <section id="alertas" class="panel-box panel-alertas panel-anormalidades">
+                                    <div class="section-title">Anormalidades & Alertas Prioritários</div>
+                                    <div class="alertas-list" id="alertas-list">
+                                        <div class="alerta alerta-critico">[CRÍTICO] Falha de conexão com banco de dados do cliente XPTO</div>
+                                        <div class="alerta alerta-warning">[WARNING] Uso de CPU acima de 90% no servidor principal</div>
+                                        <div class="alerta alerta-info">[INFO] Backup diário concluído com sucesso</div>
+                                    </div>
+                                </section>
+
+                                <!-- Painel de agentes -->
+                                <section id="agentes">
+                                    <div class="section-title">Agentes Inteligentes</div>
+                                    <div class="agent-list agent-list-highlight">
+                                        {% for agent in agents %}
+                                        <div class="agent-card agent-card-highlight">
+                                            <img src="/static/penguin{{ (loop.index0 % 6) + 1 }}.png" class="agent-avatar-big" alt="Pinguim Agente">
+                                            <div class="agent-info">
+                                                <div class="agent-name">{{ agent.name }}</div>
+                                                <div class="agent-role">Função: {{ agent.role or 'N/A' }}</div>
+                                                <div class="agent-status agent-status-ativo">Status: Ativo</div>
+                                                <div class="agent-activity">Atividade: <span class="agent-activity-value" id="agent-activity-{{ agent.id }}">Ocioso</span></div>
+                                                <div class="agent-realtime" id="agent-realtime-{{ agent.id }}">Nenhuma execução no momento.</div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </section>
+
+                                <!-- Painel de monitoramento -->
+                                <section id="monitoramento" class="monitor-panel">
+                                    <div class="monitor-title">Monitoramento do Sistema</div>
+                                    <div class="monitor-metrics">
+                                        <div class="metric-card metric-animated"><div class="metric-label">CPU</div><div class="metric-value" id="cpu_percent">--%</div></div>
+                                        <div class="metric-card metric-animated"><div class="metric-label">RAM</div><div class="metric-value" id="ram_percent">--%</div></div>
+                                        <div class="metric-card metric-animated"><div class="metric-label">Disco</div><div class="metric-value" id="disk_percent">--%</div></div>
+                                        <div class="metric-card metric-animated"><div class="metric-label">Clientes</div><div class="metric-value" id="total_clients">--</div></div>
+                                        <div class="metric-card metric-animated"><div class="metric-label">Agentes Online</div><div class="metric-value" id="online_agents">--</div></div>
+                                    </div>
+                                    <canvas id="clientsChart" height="60"></canvas>
+                                    <canvas id="revenueChart" height="60"></canvas>
+                                </section>
+                            </div>
+
+                            <!-- Painel lateral direito: execuções/códigos em tempo real -->
+                            <aside class="side-panel-right">
+                                <div class="side-panel-title">Execuções & Fluxos em Tempo Real</div>
+                                <div class="side-panel-codes" id="side-panel-codes">
+                                    <div class="code-block">[12:01] Executando: /api/luna/omnichannel</div>
+                                    <div class="code-block">[12:02] Executando: /api/marketing/send-email</div>
+                                    <div class="code-block">[12:03] Ocioso</div>
+                                </div>
+                            </aside>
+                        </div>
+                    </div>
+                border: 2px solid #4fd1c5;
+            }
+            .nocode-input-multiline {
+                width: 100%;
+                min-height: 60px;
+                max-height: 180px;
+                border-radius: 8px 0 0 8px;
+                border: none;
+                font-size: 1.1em;
+                padding: 12px 16px;
+                resize: vertical;
+                outline: none;
+                font-family: 'Montserrat', sans-serif;
+            }
+            .nocode-history {
+                margin-top: 18px;
+                background: rgba(255,255,255,0.07);
+                border-radius: 8px;
+                padding: 12px 18px;
+                max-height: 120px;
+                overflow-y: auto;
+                color: #b2f5ea;
+                font-size: 1em;
+            }
+            .nocode-cmd {
+                margin-bottom: 6px;
+                border-left: 3px solid #4fd1c5;
+                padding-left: 8px;
+            }
+            .agent-avatar-big {
+                width: 64px;
+                height: 80px;
+                filter: drop-shadow(0 2px 8px #4fd1c5cc);
+                margin-right: 18px;
+            }
+            .agent-card-highlight {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                min-width: 340px;
+                max-width: 480px;
+                background: rgba(255,255,255,0.10);
+                border: 2px solid #4fd1c5;
+                margin-bottom: 18px;
+            }
+            .agent-info {
+                flex: 1;
+            }
+            .agent-status-ativo {
+                color: #38e38e;
+                font-weight: 700;
+            }
+            .agent-activity-value {
+                color: #4fd1c5;
+                font-weight: 700;
+            }
+            .agent-realtime {
+                font-size: 0.98em;
+                color: #b2f5ea;
+                margin-top: 4px;
+            }
+            .metric-pulse {
+                box-shadow: 0 0 0 4px #4fd1c522, 0 2px 24px #4fd1c522;
+                transition: box-shadow 0.3s;
+            }
+            .panel-alertas {
+                background: rgba(255,0,0,0.07);
+                border: 2px solid #ff4d4d;
+            }
+            .alertas-list {
+                margin-top: 12px;
+            }
+            .alerta {
+                padding: 10px 18px;
+                border-radius: 8px;
+                margin-bottom: 8px;
+                font-size: 1.1em;
+                font-weight: 700;
+            }
+            .alerta-critico {
+                background: #ff4d4d;
+                color: #fff;
+            }
+            .alerta-warning {
+                background: #ffb84d;
+                color: #222;
+            }
+            .alerta-info {
+                background: #4fd1c5;
+                color: #fff;
+            }
+        </style>
+
+                <!-- Painel econômico -->
+                <section id="economico" class="panel-box">
+                    <div class="section-title">Monitoramento Econômico</div>
+                    <div class="panel-row">
+                        <div class="panel-item"><b>Receita Total:</b> <span id="receita_total">--</span></div>
+                        <div class="panel-item"><b>Créditos do Sistema:</b> <span id="receita_tokens">--</span></div>
+                        <div class="panel-item"><b>Créditos por Cliente:</b> <span id="creditos_cliente">--</span></div>
+                    </div>
+                </section>
+
+                <!-- Painel de auditoria -->
+                <section id="auditoria" class="panel-box">
+                    <div class="section-title">Auditoria e Logins</div>
+                    <div class="panel-row">
+                        <div class="panel-item"><b>Últimos Logins:</b> <span id="ultimos_logins">--</span></div>
+                        <div class="panel-item"><b>Tentativas de Acesso:</b> <span id="tentativas_acesso">--</span></div>
+                    </div>
+                </section>
+
+                <!-- Painel de alertas -->
+                <section id="alertas" class="panel-box">
+                    <div class="section-title">Alertas do Sistema</div>
+                    <div class="panel-row">
+                        <div class="panel-item"><b>Alertas Ativos:</b> <span id="alertas_ativos">--</span></div>
+                        <div class="panel-item"><b>Tickets Abertos:</b> <span id="tickets_abertos">--</span></div>
+                        <div class="panel-item"><b>Tickets Fechados:</b> <span id="tickets_fechados">--</span></div>
+                    </div>
+                </section>
+
+                <!-- Painel de evolução do sistema -->
+                <section id="evolucao" class="panel-box">
+                    <div class="section-title">Evolução do Sistema</div>
+                    <div class="panel-row">
+                        <div class="panel-item"><b>Novos Clientes no Mês:</b> <span id="new_clients_this_month">--</span></div>
+                        <div class="panel-item"><b>Total de Planos:</b> <span id="total_plans">--</span></div>
+                        <div class="panel-item"><b>Sessões Ativas:</b> <span id="active_sessions">--</span></div>
+                    </div>
+                </section>
+
+                <!-- Painel de notícias e comentários -->
+                <section id="noticias" class="panel-box">
+                    <div class="section-title">Notícias & Comentários</div>
+                    <div class="panel-row">
+                        <div class="panel-item"><b>Feed:</b> <span id="feed_noticias">Nenhuma notícia recente.</span></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <script>
+        // Atualiza métricas de monitoramento
+        async function updateMetrics() {
+            try {
+                const res = await fetch('/api/dashboard/metrics');
+                const data = await res.json();
+                document.getElementById('cpu_percent').innerText = data.cpu_percent + '%';
+                document.getElementById('ram_percent').innerText = data.ram_percent + '%';
+                document.getElementById('disk_percent').innerText = data.disk_percent + '%';
+                document.getElementById('total_clients').innerText = data.total_clients;
+                document.getElementById('online_agents').innerText = data.online_agents;
+            } catch(e) {}
+        }
+        updateMetrics();
+        setInterval(updateMetrics, 5000);
+
+        // Gráficos exemplo
+        window.onload = function() {
+            const ctxClients = document.getElementById('clientsChart').getContext('2d');
+            new Chart(ctxClients, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                    datasets: [{
+                        label: 'Clientes',
+                        data: [12, 19, 25, 32, 40, 55, 70],
+                        borderColor: '#4fd1c5',
+                        backgroundColor: 'rgba(79,209,197,0.1)',
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#4fd1c5',
+                        fill: true
+                    }]
+                },
+                options: {
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { grid: { color: '#e3f6ff' }, beginAtZero: true }
+                    }
+                }
+            });
+            const ctxRevenue = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctxRevenue, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                    datasets: [{
+                        label: 'Receita',
+                        data: [1200, 1800, 2200, 2600, 3200, 4000, 5200],
+                        backgroundColor: '#4fd1c5',
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { grid: { color: '#e3f6ff' }, beginAtZero: true }
+                    }
+                }
+            });
+        }
+        </script>
+
+        <style>
+            .main-layout {
+                display: flex;
+                min-height: 100vh;
+            }
+            .side-menu {
+                width: 220px;
+                background: rgba(15,32,39,0.98);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 32px 0 0 0;
+                box-shadow: 2px 0 24px #0002;
+                z-index: 10;
+            }
+            .logo-img {
+                width: 120px;
+                margin-bottom: 32px;
+            }
+            .side-menu ul {
+                list-style: none;
+                padding: 0;
+                width: 100%;
+            }
+            .side-menu li {
+                margin: 18px 0;
+                width: 100%;
+            }
+            .side-menu a {
+                color: #4fd1c5;
+                font-size: 1.1em;
+                font-weight: 700;
+                text-decoration: none;
+                padding: 10px 32px;
+                display: block;
+                border-radius: 8px 0 0 8px;
+                transition: background 0.2s;
+            }
+            .side-menu a:hover {
+                background: #223a4d;
+            }
+            .penguins {
+                margin-top: 48px;
+                display: flex;
+                gap: 8px;
+            }
+            .penguin {
+                width: 38px;
+                height: 48px;
+                filter: drop-shadow(0 2px 8px #4fd1c5cc);
+            }
+            .dashboard-content {
+                flex: 1;
+                padding: 32px 48px 32px 48px;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nocode-area {
+                margin: 0 auto 32px auto;
+                max-width: 520px;
+            }
+            .monitor-panel {
+                background: rgba(255,255,255,0.10);
+                border-radius: 18px;
+                box-shadow: 0 2px 24px #0002;
+                padding: 32px 32px 24px 32px;
+                margin: 0 auto 32px auto;
+                max-width: 900px;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .monitor-title {
+                font-size: 1.5em;
+                font-weight: 800;
+                color: #fff;
+                margin-bottom: 18px;
+                letter-spacing: 1.5px;
+            }
+            .monitor-metrics {
+                display: flex;
+                gap: 32px;
+                margin-bottom: 24px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .metric-card {
+                background: rgba(79,209,197,0.13);
+                border-radius: 12px;
+                padding: 18px 28px;
+                color: #fff;
+                min-width: 110px;
+                text-align: center;
+                box-shadow: 0 2px 12px #4fd1c522;
+            }
+            .metric-label {
+                font-size: 1em;
+                color: #b2f5ea;
+                margin-bottom: 6px;
+            }
+            .metric-value {
+                font-size: 1.3em;
+                font-weight: 700;
+                color: #4fd1c5;
+            }
+            .agent-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 32px;
+                margin-bottom: 32px;
+                justify-content: flex-start;
+                width: 100%;
+            }
+            .agent-card {
+                background: rgba(255,255,255,0.13);
+                border-radius: 18px;
+                box-shadow: 0 2px 24px #0002;
+                padding: 24px 32px;
+                min-width: 260px;
+                max-width: 340px;
+                flex: 1 1 260px;
+                color: #fff;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                border: 1.5px solid #4fd1c555;
+            }
+            .agent-header {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                margin-bottom: 8px;
+            }
+            .agent-avatar {
+                width: 48px;
+                height: 60px;
+                filter: drop-shadow(0 2px 8px #4fd1c5cc);
+            }
+            .agent-name {
+                font-size: 1.15em;
+                font-weight: 700;
+                color: #fff;
+            }
+            .agent-role {
+                font-size: 0.98em;
+                color: #b2f5ea;
+            }
+            .agent-status {
+                font-size: 0.95em;
+                color: #4fd1c5;
+                font-weight: 600;
+                margin-bottom: 8px;
+            }
+            .agent-actions {
+                display: flex;
+                gap: 12px;
+                margin-top: 8px;
+            }
+            .agent-actions button {
+                background: linear-gradient(90deg, #4fd1c5 0%, #38b2ac 100%);
+                color: #fff;
+                border: none;
+                border-radius: 8px;
+                padding: 8px 18px;
+                font-size: 1em;
+                font-weight: 700;
+                cursor: pointer;
+                transition: background 0.2s, box-shadow 0.2s;
+                box-shadow: 0 2px 8px #4fd1c555;
+            }
+            .agent-actions button:hover {
+                background: linear-gradient(90deg, #38b2ac 0%, #319795 100%);
+                box-shadow: 0 4px 16px #4fd1c599;
+            }
+            @media (max-width: 1100px) {
+                .main-layout {
+                    flex-direction: column;
+                }
+                .side-menu {
+                    flex-direction: row;
+                    width: 100vw;
+                    height: 80px;
+                    position: static;
+                    box-shadow: 0 2px 24px #0002;
+                    padding: 0 16px;
+                }
+                .dashboard-content {
+                    padding: 24px 8px;
+                }
+            }
+        </style>
+
+        <style>
+            .dashboard-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 32px 16px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .dashboard-title {
+                color: #fff;
+                font-size: 2.8em;
+                font-weight: 900;
+                margin-bottom: 8px;
+                text-align: center;
+                letter-spacing: 1.5px;
+            }
+            .dashboard-slogan {
+                color: #4fd1c5;
+                font-size: 1.4em;
+                font-weight: 600;
+                margin-bottom: 36px;
+                text-align: center;
+            }
+            .section-title {
+                font-size: 2em;
+                font-weight: 700;
+                color: #4fd1c5;
+                margin: 32px 0 18px 0;
+                letter-spacing: 1px;
+                text-align: left;
+                width: 100%;
+            }
+            .card-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 32px;
+                margin-bottom: 32px;
+                justify-content: center;
+                width: 100%;
+            }
+            .card {
+                background: rgba(255,255,255,0.13);
+                border-radius: 18px;
+                box-shadow: 0 2px 24px #0002;
+                padding: 28px 32px 24px 32px;
+                min-width: 260px;
+                max-width: 340px;
+                flex: 1 1 260px;
+                color: #fff;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                transition: box-shadow 0.2s, transform 0.2s;
+                border: 1.5px solid #4fd1c555;
+            }
+            .card:hover {
+                box-shadow: 0 8px 32px #4fd1c555;
+                transform: translateY(-4px) scale(1.03);
+            }
+            .card-title {
+                font-size: 1.25em;
+                font-weight: 700;
+                margin-bottom: 8px;
+                color: #fff;
+            }
+            .card-desc {
+                font-size: 1em;
+                color: #e0e6ed;
+                margin-bottom: 12px;
+            }
+            .card-status {
+                font-size: 0.98em;
+                color: #4fd1c5;
+                font-weight: 600;
+                margin-bottom: 8px;
+            }
+            .card-endpoint {
+                font-size: 0.93em;
+                color: #b2f5ea;
+                margin-bottom: 8px;
+                word-break: break-all;
+            }
+            .card-action {
+                margin-top: auto;
+                width: 100%;
+                display: flex;
+                justify-content: flex-end;
+            }
+            .card-action button {
+                background: linear-gradient(90deg, #4fd1c5 0%, #38b2ac 100%);
+                color: #fff;
+                border: none;
+                border-radius: 8px;
+                padding: 10px 22px;
+                font-size: 1em;
+                font-weight: 700;
+                cursor: pointer;
+                transition: background 0.2s, box-shadow 0.2s;
+                box-shadow: 0 2px 8px #4fd1c555;
+            }
+            .card-action button:hover {
+                background: linear-gradient(90deg, #38b2ac 0%, #319795 100%);
+                box-shadow: 0 4px 16px #4fd1c599;
+            }
+            @media (max-width: 900px) {
+                .card-list {
+                    flex-direction: column;
+                    align-items: center;
+                }
+                .card {
+                    max-width: 95vw;
+                }
+            }
+        </style>
+    </body>
+    </html>

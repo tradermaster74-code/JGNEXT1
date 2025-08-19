@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JGNEXT Security Monitoring Dashboard</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff; 
+            overflow-x: hidden;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        .header { 
+            text-align: center; 
+            margin-bottom: 30px; 
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .status-indicator { 
+            display: inline-block; 
+            width: 12px; 
+            height: 12px; 
+            border-radius: 50%; 
+            background: #00ff00; 
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .stats-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+            margin-bottom: 30px;
+        }
+        .stat-card { 
+            background: rgba(255,255,255,0.1); 
+            border-radius: 15px; 
+            padding: 25px; 
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-value { 
+            font-size: 2.5em; 
+            font-weight: bold; 
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #fff, #00ff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label { font-size: 0.9em; opacity: 0.8; }
+        .charts-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 30px; 
+            margin-bottom: 30px;
+        }
+        .chart-container { 
+            background: rgba(255,255,255,0.1); 
+            border-radius: 15px; 
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .alerts-section { 
+            background: rgba(255,255,255,0.1); 
+            border-radius: 15px; 
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .alert-item { 
+            background: rgba(255,0,0,0.2); 
+            margin: 10px 0; 
+            padding: 15px; 
+            border-radius: 10px;
+            border-left: 4px solid #ff0000;
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .threat-map { 
+            background: rgba(255,255,255,0.1); 
+            border-radius: 15px; 
+            padding: 20px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .country-threat { 
+            display: flex; 
+            justify-content: space-between; 
+            margin: 10px 0; 
+            padding: 10px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+        }
+        .connection-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            border-radius: 25px;
+            background: rgba(0,255,0,0.2);
+            border: 1px solid #00ff00;
+        }
+        .offline { background: rgba(255,0,0,0.2) !important; border-color: #ff0000 !important; }
+        .nav-buttons {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .nav-btn {
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-buttons">
+        <a href="/" class="nav-btn">🏠 Admin</a>
+        <a href="/security-status" class="nav-btn">📊 Status</a>
+    </div>
+    
+    <div class="connection-status" id="connectionStatus">
+        <span class="status-indicator"></span>
+        <span id="statusText">Simulado</span>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ JGNEXT Security Monitoring</h1>
+            <p>Dashboard de Monitoramento de Segurança em Tempo Real</p>
+            <p><small>Última atualização: <span id="lastUpdate">--</span></small></p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="blockedIps">42</div>
+                <div class="stat-label">IPs Bloqueados</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="failedLogins">15</div>
+                <div class="stat-label">Logins Falhos (1h)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="filesScanned">1,247</div>
+                <div class="stat-label">Arquivos Verificados</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="threatsDetected">8</div>
+                <div class="stat-label">Ameaças Detectadas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="activeAlerts">3</div>
+                <div class="stat-label">Alertas Ativos</div>
+            </div>
+        </div>
+        
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h3>📊 Recursos do Sistema</h3>
+                <canvas id="systemChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>🎯 Padrões de Ataque</h3>
+                <canvas id="attackChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="threat-map">
+            <h3>🌍 Ameaças por País</h3>
+            <div id="countryThreats">
+                <div class="country-threat">
+                    <span>🇨🇳 China</span>
+                    <span>23 ataques</span>
+                </div>
+                <div class="country-threat">
+                    <span>🇷🇺 Rússia</span>
+                    <span>18 ataques</span>
+                </div>
+                <div class="country-threat">
+                    <span>🇺🇸 Estados Unidos</span>
+                    <span>12 ataques</span>
+                </div>
+                <div class="country-threat">
+                    <span>🇰🇷 Coreia do Sul</span>
+                    <span>8 ataques</span>
+                </div>
+                <div class="country-threat">
+                    <span>🇮🇳 Índia</span>
+                    <span>6 ataques</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="alerts-section">
+            <h3>🚨 Alertas Recentes</h3>
+            <div id="alertsList">
+                <div class="alert-item">
+                    <strong>Tentativa de SQL Injection</strong>
+                    <p>IP: 192.168.1.100 tentou injetar código SQL</p>
+                    <small>Hoje às 14:32</small>
+                </div>
+                <div class="alert-item">
+                    <strong>Arquivo Malicioso Detectado</strong>
+                    <p>Upload de trojan.exe bloqueado</p>
+                    <small>Hoje às 14:28</small>
+                </div>
+                <div class="alert-item">
+                    <strong>Rate Limit Excedido</strong>
+                    <p>IP: 10.0.0.50 fez 500+ requests em 1 minuto</p>
+                    <small>Hoje às 14:25</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Inicializar gráficos com dados simulados
+        let systemChart, attackChart;
+        
+        function initializeCharts() {
+            // Gráfico de sistema
+            const systemCtx = document.getElementById('systemChart').getContext('2d');
+            systemChart = new Chart(systemCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['CPU', 'Memória', 'Disco'],
+                    datasets: [{
+                        data: [45, 67, 23],
+                        backgroundColor: ['#ff6384', '#36a2eb', '#ffce56'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { 
+                            position: 'bottom',
+                            labels: { color: 'white' }
+                        }
+                    }
+                }
+            });
+            
+            // Gráfico de ataques
+            const attackCtx = document.getElementById('attackChart').getContext('2d');
+            attackChart = new Chart(attackCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['SQL Injection', 'XSS', 'Brute Force', 'DDoS', 'Malware'],
+                    datasets: [{
+                        label: 'Ataques',
+                        data: [12, 8, 15, 6, 3],
+                        backgroundColor: ['#ff6384', '#36a2eb', '#ffce56', '#4bc0c0', '#9966ff'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { 
+                            beginAtZero: true,
+                            ticks: { color: 'white' }
+                        },
+                        x: {
+                            ticks: { color: 'white' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+        
+        function simulateRealTimeUpdates() {
+            setInterval(() => {
+                // Simular atualizações das estatísticas
+                const blockedIps = Math.floor(Math.random() * 10) + 40;
+                const failedLogins = Math.floor(Math.random() * 8) + 12;
+                const filesScanned = Math.floor(Math.random() * 50) + 1200;
+                const threats = Math.floor(Math.random() * 5) + 5;
+                const alerts = Math.floor(Math.random() * 3) + 2;
+                
+                document.getElementById('blockedIps').textContent = blockedIps;
+                document.getElementById('failedLogins').textContent = failedLogins;
+                document.getElementById('filesScanned').textContent = filesScanned.toLocaleString();
+                document.getElementById('threatsDetected').textContent = threats;
+                document.getElementById('activeAlerts').textContent = alerts;
+                
+                // Atualizar timestamp
+                document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString();
+                
+                // Atualizar gráfico de sistema
+                if (systemChart) {
+                    systemChart.data.datasets[0].data = [
+                        Math.floor(Math.random() * 40) + 30,
+                        Math.floor(Math.random() * 40) + 50,
+                        Math.floor(Math.random() * 30) + 20
+                    ];
+                    systemChart.update();
+                }
+                
+                // Atualizar gráfico de ataques
+                if (attackChart) {
+                    attackChart.data.datasets[0].data = [
+                        Math.floor(Math.random() * 10) + 8,
+                        Math.floor(Math.random() * 8) + 5,
+                        Math.floor(Math.random() * 12) + 10,
+                        Math.floor(Math.random() * 8) + 3,
+                        Math.floor(Math.random() * 5) + 2
+                    ];
+                    attackChart.update();
+                }
+                
+            }, 5000); // Atualizar a cada 5 segundos
+        }
+        
+        // Inicializar quando a página carregar
+        window.addEventListener('load', () => {
+            initializeCharts();
+            simulateRealTimeUpdates();
+            
+            // Atualizar timestamp inicial
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString();
+        });
+        
+        // Tentar conectar ao WebSocket real (opcional)
+        try {
+            const socket = new WebSocket('ws://localhost:8765');
+            
+            socket.onopen = function(event) {
+                document.getElementById('statusText').textContent = 'Conectado';
+                document.getElementById('connectionStatus').classList.remove('offline');
+            };
+            
+            socket.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                // Processar dados reais do WebSocket se disponível
+                console.log('Dados do WebSocket:', data);
+            };
+            
+            socket.onclose = function(event) {
+                document.getElementById('statusText').textContent = 'Simulado';
+                document.getElementById('connectionStatus').classList.add('offline');
+            };
+        } catch (error) {
+            console.log('WebSocket não disponível, usando dados simulados');
+        }
+    </script>
+</body>
+</html>

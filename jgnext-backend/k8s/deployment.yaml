@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jgnext-backend
+  labels:
+    app: jgnext-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: jgnext-backend
+  template:
+    metadata:
+      labels:
+        app: jgnext-backend
+    spec:
+      containers:
+      - name: api
+        image: ghcr.io/seu-usuario/jgnext-backend:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5000
+          name: http
+        command: ["python"]
+        args: ["jgnext_enhanced_streaming.py"]
+        envFrom:
+        - configMapRef:
+            name: jgnext-config
+        - secretRef:
+            name: jgnext-secrets
+        volumeMounts:
+        - name: static-files
+          mountPath: /app/static
+        resources:
+          requests:
+            cpu: 250m
+            memory: 512Mi
+          limits:
+            cpu: 1000m
+            memory: 1Gi
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 15
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 30
+          periodSeconds: 30
+      volumes:
+      - name: static-files
+        emptyDir: {}

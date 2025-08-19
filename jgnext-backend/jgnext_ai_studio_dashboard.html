@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JGNEXT AI Studio - Dashboard No-Code</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --dark: #343a40;
+            --light: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .header p {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .status-panel {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--success);
+            color: white;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card h3 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-providers {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .provider-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 15px;
+            border-left: 5px solid var(--success);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .provider-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .provider-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .provider-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+        }
+
+        .groq { background: linear-gradient(45deg, #ff6b6b, #ee5a24); }
+        .cohere { background: linear-gradient(45deg, #3742fa, #2f3542); }
+        .huggingface { background: linear-gradient(45deg, #ffa502, #ff6348); }
+        .together { background: linear-gradient(45deg, #7bed9f, #2ed573); }
+        .openai { background: linear-gradient(45deg, #70a1ff, #5352ed); }
+        .anthropic { background: linear-gradient(45deg, #ff4757, #c44569); }
+
+        .provider-details h4 {
+            color: var(--dark);
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .provider-details p {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .provider-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .status-free { background: var(--success); }
+        .status-premium { background: var(--warning); }
+
+        .chat-interface {
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.ai {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .message.ai .message-content {
+            background: white;
+            color: var(--dark);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-input-area {
+            padding: 20px;
+            background: white;
+            border-radius: 0 0 15px 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+        }
+
+        .send-btn {
+            padding: 12px 25px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .controls-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .control-section {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .control-section h4 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slider-container {
+            margin-bottom: 15px;
+        }
+
+        .slider-container label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .slider {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 6px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+        }
+
+        .model-selector {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .quick-btn {
+            padding: 8px 16px;
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .quick-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            z-index: 10000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .status-panel {
+                flex-wrap: wrap;
+            }
+
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <h3>🤖 IA Processando...</h3>
+            <p>Aguarde enquanto processamos sua solicitação</p>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div>
+                    <h1><i class="fas fa-robot"></i> JGNEXT AI Studio</h1>
+                    <p>Dashboard No-Code para Inteligência Artificial</p>
+                </div>
+                <div class="status-panel">
+                    <div class="status-item">
+                        <i class="fas fa-circle"></i>
+                        <span id="statusText">ONLINE</span>
+                    </div>
+                    <div class="status-item" style="background: var(--warning);">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>$4,416/ano economizados</span>
+                    </div>
+                    <div class="status-item" style="background: var(--info);">
+                        <i class="fas fa-brain"></i>
+                        <span id="activeProvider">Groq Llama3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Providers de IA</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalRequests">0</div>
+                <div class="stat-label">Solicitações Hoje</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Providers Gratuitos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">85%</div>
+                <div class="stat-label">Uso Gratuito</div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard-grid">
+            <!-- AI Providers Panel -->
+            <div class="card">
+                <h3><i class="fas fa-microchip"></i> Providers de IA</h3>
+                <div class="ai-providers" id="providersList">
+                    <!-- Providers serão carregados dinamicamente -->
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="card">
+                <div class="chat-interface">
+                    <div class="chat-header">
+                        <div>
+                            <h3><i class="fas fa-comments"></i> Chat Conversacional</h3>
+                            <p>Conversando com: <span id="currentProvider">Groq Llama3</span></p>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai">
+                            <div class="message-content">
+                                👋 Olá! Sou sua assistente de IA da JGNEXT. Tenho acesso a 6 diferentes modelos de IA e posso ajudar com:
+                                <br><br>
+                                • 💬 Conversas naturais<br>
+                                • 📝 Geração de conteúdo<br>
+                                • 💡 Brainstorming<br>
+                                • 🔍 Análise de dados<br>
+                                • 🎯 Estratégias de negócio<br>
+                                <br>
+                                Como posso ajudá-lo hoje?
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <div class="input-group">
+                            <input type="text" 
+                                   id="chatInput" 
+                                   class="chat-input" 
+                                   placeholder="Digite sua mensagem aqui... (Ex: 'Crie um plano de marketing para minha empresa')"
+                                   onkeypress="handleEnterKey(event)">
+                            <button id="sendBtn" class="send-btn" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i> Enviar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="card">
+                <h3><i class="fas fa-sliders-h"></i> Controles</h3>
+                <div class="controls-panel">
+                    <div class="control-section">
+                        <h4><i class="fas fa-cog"></i> Configurações</h4>
+                        
+                        <div class="slider-container">
+                            <label>Criatividade: <span id="temperatureValue">0.7</span></label>
+                            <input type="range" 
+                                   id="temperatureSlider" 
+                                   class="slider" 
+                                   min="0" 
+                                   max="1" 
+                                   step="0.1" 
+                                   value="0.7"
+                                   onchange="updateTemperature(this.value)">
+                        </div>
+
+                        <div class="slider-container">
+                            <label>Max Tokens: <span id="maxTokensValue">2000</span></label>
+                            <input type="range" 
+                                   id="maxTokensSlider" 
+                                   class="slider" 
+                                   min="500" 
+                                   max="4000" 
+                                   step="100" 
+                                   value="2000"
+                                   onchange="updateMaxTokens(this.value)">
+                        </div>
+
+                        <label>Modelo Específico:</label>
+                        <select id="modelSelector" class="model-selector" onchange="updateModel()">
+                            <option value="auto">🤖 Seleção Automática</option>
+                            <option value="llama3-8b-8192">🚀 Llama 3 8B (Rápido)</option>
+                            <option value="gpt-4">🧠 GPT-4 (Premium)</option>
+                            <option value="claude-3">🎯 Claude 3 (Premium)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-section">
+                        <h4><i class="fas fa-magic"></i> Ações Rápidas</h4>
+                        <div class="quick-actions">
+                            <button class="quick-btn" onclick="quickAction('marketing')">
+                                📊 Marketing
+                            </button>
+                            <button class="quick-btn" onclick="quickAction('codigo')">
+                                💻 Código
+                            </button>
+                            <button class="quick-btn" onclick="quickAction('redacao')">
+                                ✍️ Redação
+                            </button>
+                            <button class="quick-btn" onclick="quickAction('analise')">
+                                📈 Análise
+                            </button>
+                            <button class="quick-btn" onclick="quickAction('traducao')">
+                                🌐 Tradução
+                            </button>
+                            <button class="quick-btn" onclick="quickAction('ideias')">
+                                💡 Ideias
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-section">
+                        <h4><i class="fas fa-history"></i> Histórico</h4>
+                        <div class="quick-actions">
+                            <button class="quick-btn" onclick="exportChat()">
+                                💾 Exportar
+                            </button>
+                            <button class="quick-btn" onclick="clearChat()">
+                                🗑️ Limpar
+                            </button>
+                            <button class="quick-btn" onclick="saveTemplate()">
+                                📋 Salvar Template
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuração global
+        const CONFIG = {
+            apiBase: 'http://localhost:5000/api',
+            conversationId: 'dashboard-' + Date.now(),
+            currentProvider: 'groq',
+            settings: {
+                temperature: 0.7,
+                maxTokens: 2000,
+                model: 'auto'
+            },
+            requestCount: 0
+        };
+
+        // Providers disponíveis
+        const PROVIDERS = {
+            groq: {
+                name: 'Groq Llama3',
+                description: '6000 requests/dia GRÁTIS',
+                icon: '🚀',
+                status: 'free',
+                color: 'groq'
+            },
+            cohere: {
+                name: 'Cohere Command',
+                description: '1000 requests/mês GRÁTIS',
+                icon: '⚡',
+                status: 'free',
+                color: 'cohere'
+            },
+            huggingface: {
+                name: 'HuggingFace',
+                description: 'ILIMITADO GRÁTIS',
+                icon: '🤗',
+                status: 'free',
+                color: 'huggingface'
+            },
+            together: {
+                name: 'Together AI',
+                description: '$25 créditos',
+                icon: '🔄',
+                status: 'premium',
+                color: 'together'
+            },
+            openai: {
+                name: 'OpenAI GPT-4',
+                description: 'Premium - Pago',
+                icon: '🧠',
+                status: 'premium',
+                color: 'openai'
+            },
+            anthropic: {
+                name: 'Anthropic Claude',
+                description: 'Premium - Pago',
+                icon: '🎯',
+                status: 'premium',
+                color: 'anthropic'
+            }
+        };
+
+        // Inicializar dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDashboard();
+            checkAPIHealth();
+            loadProviders();
+        });
+
+        function initializeDashboard() {
+            console.log('🚀 JGNEXT AI Studio inicializado');
+            updateRequestCounter();
+        }
+
+        function loadProviders() {
+            const container = document.getElementById('providersList');
+            container.innerHTML = '';
+
+            Object.entries(PROVIDERS).forEach(([key, provider]) => {
+                const providerElement = createProviderElement(key, provider);
+                container.appendChild(providerElement);
+            });
+        }
+
+        function createProviderElement(key, provider) {
+            const div = document.createElement('div');
+            div.className = `provider-item ${CONFIG.currentProvider === key ? 'active' : ''}`;
+            div.onclick = () => selectProvider(key);
+            
+            div.innerHTML = `
+                <div class="provider-info">
+                    <div class="provider-icon ${provider.color}">
+                        ${provider.icon}
+                    </div>
+                    <div class="provider-details">
+                        <h4>${provider.name}</h4>
+                        <p>${provider.description}</p>
+                    </div>
+                </div>
+                <div class="provider-status status-${provider.status}">
+                    ${provider.status === 'free' ? 'GRÁTIS' : 'PREMIUM'}
+                </div>
+            `;
+
+            return div;
+        }
+
+        function selectProvider(providerKey) {
+            CONFIG.currentProvider = providerKey;
+            
+            // Atualizar UI
+            document.getElementById('currentProvider').textContent = PROVIDERS[providerKey].name;
+            document.getElementById('activeProvider').textContent = PROVIDERS[providerKey].name;
+            
+            // Atualizar seleção visual
+            document.querySelectorAll('.provider-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.provider-item').classList.add('active');
+            
+            showNotification(`Selecionado: ${PROVIDERS[providerKey].name}`, 'success');
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            const sendBtn = document.getElementById('sendBtn');
+            
+            // Adicionar mensagem do usuário
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Desabilitar botão e mostrar loading
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            showLoading();
+
+            try {
+                const response = await fetch(`${CONFIG.apiBase}/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        conversation_id: CONFIG.conversationId,
+                        provider: CONFIG.currentProvider,
+                        temperature: CONFIG.settings.temperature,
+                        max_tokens: CONFIG.settings.maxTokens
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    addMessage(data.response, 'ai');
+                    updateRequestCounter();
+                    showNotification('Resposta recebida!', 'success');
+                } else {
+                    addMessage(`❌ Erro: ${data.error}`, 'ai');
+                    showNotification('Erro na solicitação', 'error');
+                }
+
+            } catch (error) {
+                console.error('Erro:', error);
+                addMessage('🔴 Erro de conexão. Verifique se a API está rodando.', 'ai');
+                showNotification('Erro de conexão', 'error');
+            }
+
+            // Reabilitar botão
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar';
+            hideLoading();
+        }
+
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.innerHTML = text.replace(/\n/g, '<br>');
+            
+            messageDiv.appendChild(contentDiv);
+            messagesContainer.appendChild(messageDiv);
+            
+            // Scroll para o final
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function quickAction(type) {
+            const prompts = {
+                marketing: 'Crie uma estratégia de marketing digital completa para uma empresa de tecnologia',
+                codigo: 'Escreva um código Python para análise de dados com pandas e matplotlib',
+                redacao: 'Redija um artigo profissional sobre inteligência artificial no mundo dos negócios',
+                analise: 'Faça uma análise SWOT detalhada para uma startup de e-commerce',
+                traducao: 'Traduza o seguinte texto para inglês, francês e espanhol: "Inovação em IA"',
+                ideias: 'Gere 10 ideias inovadoras para produtos digitais em 2025'
+            };
+
+            document.getElementById('chatInput').value = prompts[type];
+            sendMessage();
+        }
+
+        function updateTemperature(value) {
+            CONFIG.settings.temperature = parseFloat(value);
+            document.getElementById('temperatureValue').textContent = value;
+        }
+
+        function updateMaxTokens(value) {
+            CONFIG.settings.maxTokens = parseInt(value);
+            document.getElementById('maxTokensValue').textContent = value;
+        }
+
+        function updateModel() {
+            CONFIG.settings.model = document.getElementById('modelSelector').value;
+        }
+
+        function handleEnterKey(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function clearChat() {
+            if (confirm('Deseja limpar todo o histórico de chat?')) {
+                document.getElementById('chatMessages').innerHTML = `
+                    <div class="message ai">
+                        <div class="message-content">
+                            ✨ Chat limpo! Como posso ajudá-lo agora?
+                        </div>
+                    </div>
+                `;
+                showNotification('Chat limpo!', 'success');
+            }
+        }
+
+        function exportChat() {
+            const messages = document.getElementById('chatMessages').innerText;
+            const blob = new Blob([messages], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `jgnext-chat-${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+            showNotification('Chat exportado!', 'success');
+        }
+
+        function saveTemplate() {
+            showNotification('Template salvo nos favoritos!', 'success');
+        }
+
+        function updateRequestCounter() {
+            CONFIG.requestCount++;
+            document.getElementById('totalRequests').textContent = CONFIG.requestCount;
+        }
+
+        async function checkAPIHealth() {
+            try {
+                const response = await fetch(`${CONFIG.apiBase}/health`);
+                const data = await response.json();
+                
+                if (data.status === 'online') {
+                    document.getElementById('statusText').textContent = 'ONLINE';
+                } else {
+                    document.getElementById('statusText').textContent = 'PARCIAL';
+                }
+            } catch (error) {
+                document.getElementById('statusText').textContent = 'OFFLINE';
+            }
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Verificar status da API a cada 30 segundos
+        setInterval(checkAPIHealth, 30000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* Estilos específicos para a caixa de texto do chat profissional */
+#professional-chat-input {
+    box-sizing: border-box;
+    width: calc(100% - 10px);
+    margin: 0 5px 5px 0;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    resize: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px; /* Aumentado dois pontos */
+    line-height: 1.3;
+    transition: height 0.2s ease;
+    min-height: 40px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.chat-input-area {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 5px 0;
+    border-top: 1px solid #e9e9e9;
+}
+
+.send-btn {
+    height: 36px;
+    margin-top: 5px;
+    margin-right: 5px;
+}

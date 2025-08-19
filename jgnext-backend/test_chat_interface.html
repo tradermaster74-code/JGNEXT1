@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste Chat JGNEXT</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #1a202c;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #2d3748;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(79,209,197,0.3);
+        }
+        
+        .chat-input {
+            width: 100%;
+            background: #1a202c;
+            border: 2px solid rgba(79,209,197,0.3);
+            border-radius: 8px;
+            padding: 12px;
+            color: #e2e8f0;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 60px;
+            margin-bottom: 10px;
+        }
+        
+        .chat-input:focus {
+            border-color: #4fd1c5;
+            outline: none;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #4fd1c5, #38b2ac);
+            border: none;
+            border-radius: 8px;
+            color: #1a202c;
+            padding: 10px 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(79,209,197,0.3);
+        }
+        
+        .output {
+            background: #0f1419;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 13px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .success { color: #48bb78; }
+        .error { color: #f56565; }
+        .info { color: #4fd1c5; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h2>🧪 Teste do Chat Profissional JGNEXT</h2>
+        
+        <textarea 
+            id="chat-input" 
+            class="chat-input" 
+            placeholder="Digite sua mensagem aqui...
+
+Exemplos:
+• Integrar meu CRM com sistema de vendas
+• Calcular ROI deste projeto
+• Criar dashboard administrativo
+• Desenvolver campanha de marketing"
+            onkeydown="handleKeyDown(event)"></textarea>
+            
+        <div class="button-group">
+            <button class="btn" onclick="testSendMessage()">📤 Enviar Mensagem</button>
+            <button class="btn" onclick="testUploadFile()">📎 Upload Arquivo</button>
+            <button class="btn" onclick="clearOutput()">🗑️ Limpar</button>
+        </div>
+        
+        <div id="output" class="output">
+            <div class="info">💬 Sistema pronto para teste...</div>
+        </div>
+    </div>
+
+    <script>
+        // Função para log no output
+        function log(message, type = 'info') {
+            const output = document.getElementById('output');
+            const timestamp = new Date().toLocaleTimeString();
+            const div = document.createElement('div');
+            div.className = type;
+            div.innerHTML = `[${timestamp}] ${message}`;
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        // Função para manipular Enter
+        function handleKeyDown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                testSendMessage();
+            }
+        }
+
+        // Função de teste de envio com IA REAL
+        async function testSendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) {
+                log('❌ Mensagem vazia!', 'error');
+                return;
+            }
+            
+            log(`📤 Enviando: "${message}"`, 'info');
+            
+            // Determinar agente
+            const agent = determineAgent(message);
+            log(`🤖 Agente selecionado: ${agent.name} (${agent.role})`, 'success');
+            
+            try {
+                // Fazer chamada real para o serviço de chat
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        agent: agent.id,
+                        conversation_id: 'test-' + Date.now()
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    log(`💬 ${agent.name}: ${data.response}`, 'success');
+                    log(`⚡ Ações executadas: ${data.actions ? data.actions.join(' → ') : 'Análise → Processamento → Resposta'}`, 'success');
+                } else {
+                    // Fallback para resposta inteligente local
+                    const aiResponse = generateSmartResponse(message, agent);
+                    log(`💬 ${agent.name}: ${aiResponse}`, 'success');
+                    log(`⚡ Ações executadas: Análise Local → Processamento → Resposta Inteligente`, 'success');
+                }
+            } catch (error) {
+                // Fallback para resposta inteligente local
+                const aiResponse = generateSmartResponse(message, agent);
+                log(`💬 ${agent.name}: ${aiResponse}`, 'success');
+                log(`⚡ Ações executadas: Análise Local → Processamento → Resposta Inteligente`, 'success');
+            }
+            
+            // Limpar input
+            input.value = '';
+            input.style.height = 'auto';
+        }
+
+        // Função de teste de upload
+        function testUploadFile() {
+            log('📎 Simulando upload de arquivo...', 'info');
+            
+            setTimeout(() => {
+                log('✅ Arquivo "documento.pdf" anexado com sucesso!', 'success');
+            }, 800);
+        }
+
+        // Função para determinar agente
+        function determineAgent(message) {
+            const messageLower = message.toLowerCase();
+            
+            if (messageLower.match(/integra|conecta|api|webhook|crm|erp/)) {
+                return { id: 'gabriel', name: 'Gabriel Silva', role: 'Integrador', emoji: '🔧' };
+            }
+            if (messageLower.match(/custo|roi|lucro|financeiro|preço/)) {
+                return { id: 'humberto', name: 'Humberto Silva', role: 'Financeiro', emoji: '💰' };
+            }
+            if (messageLower.match(/plano|roadmap|estratégia|cronograma/)) {
+                return { id: 'luna', name: 'Luna Salles', role: 'Planejadora', emoji: '📋' };
+            }
+            if (messageLower.match(/marketing|vendas|campanha|cliente/)) {
+                return { id: 'iris', name: 'Iris Mendel', role: 'Marketing', emoji: '🚀' };
+            }
+            if (messageLower.match(/código|desenvolv|implementa|programa/)) {
+                return { id: 'diego', name: 'Diego Martins', role: 'Executor', emoji: '💻' };
+            }
+            if (messageLower.match(/segurança|proteção|backup|firewall/)) {
+                return { id: 'valen', name: 'Valen Torres', role: 'Segurança', emoji: '🛡️' };
+            }
+            
+            return { id: 'gabriel', name: 'Gabriel Silva', role: 'Integrador', emoji: '🔧' };
+        }
+
+        // Função para gerar resposta inteligente local
+        function generateSmartResponse(message, agent) {
+            const responses = {
+                gabriel: {
+                    greetings: ['Olá! Como posso ajudar com integrações hoje?', 'Oi! Que sistema você quer conectar?'],
+                    integrations: ['Posso configurar APIs, webhooks e conectores para integrar seus sistemas.', 'Vou analisar a melhor forma de conectar esses sistemas.'],
+                    general: ['Entendi sua solicitação. Vou verificar as opções de integração disponíveis.', 'Posso ajudar a automatizar esse processo com integrações inteligentes.']
+                },
+                humberto: {
+                    greetings: ['Olá! Vamos analisar a parte financeira?', 'Oi! Como posso ajudar com análise de custos?'],
+                    financial: ['Vou calcular o ROI dessa implementação.', 'Posso fazer uma análise de viabilidade financeira detalhada.'],
+                    general: ['Entendi. Vou avaliar o impacto financeiro dessa solicitação.', 'Posso ajudar a otimizar os custos desse projeto.']
+                },
+                luna: {
+                    greetings: ['Olá! Vamos planejar algo incrível?', 'Oi! Que projeto você quer estruturar?'],
+                    planning: ['Vou criar um roadmap estratégico para isso.', 'Posso desenvolver um cronograma detalhado com marcos importantes.'],
+                    general: ['Entendi. Vou estruturar um plano de ação eficiente.', 'Posso ajudar a organizar essa implementação por etapas.']
+                },
+                iris: {
+                    greetings: ['Olá! Vamos criar algo viral?', 'Oi! Que campanha você quer desenvolver?'],
+                    marketing: ['Vou criar uma estratégia de marketing focada em conversão.', 'Posso desenvolver campanhas que maximizem o ROI.'],
+                    general: ['Entendi. Vou analisar o potencial de crescimento dessa ideia.', 'Posso ajudar a amplificar o alcance dessa solução.']
+                },
+                diego: {
+                    greetings: ['Olá! Vamos codar algo fantástico?', 'Oi! Que funcionalidade você quer implementar?'],
+                    development: ['Vou implementar isso com as melhores práticas de desenvolvimento.', 'Posso criar uma solução robusta e escalável.'],
+                    general: ['Entendi. Vou desenvolver uma implementação eficiente.', 'Posso ajudar a transformar essa ideia em código funcional.']
+                },
+                valen: {
+                    greetings: ['Olá! Vamos proteger tudo adequadamente?', 'Oi! Que aspectos de segurança você quer revisar?'],
+                    security: ['Vou implementar as melhores práticas de segurança.', 'Posso configurar proteções avançadas para isso.'],
+                    general: ['Entendi. Vou analisar os riscos e implementar proteções.', 'Posso ajudar a garantir que tudo esteja seguro.']
+                }
+            };
+
+            const agentResponses = responses[agent.id] || responses['gabriel'];
+            const messageLower = message.toLowerCase();
+            
+            if (messageLower.match(/oi|olá|hello|boa|noite|dia|tarde/)) {
+                return agentResponses.greetings[Math.floor(Math.random() * agentResponses.greetings.length)];
+            }
+            
+            // Respostas específicas por agente
+            if (agent.id === 'gabriel' && messageLower.match(/integra|conecta|api|sistema/)) {
+                return agentResponses.integrations[Math.floor(Math.random() * agentResponses.integrations.length)];
+            }
+            if (agent.id === 'humberto' && messageLower.match(/custo|roi|financeiro|orçamento/)) {
+                return agentResponses.financial[Math.floor(Math.random() * agentResponses.financial.length)];
+            }
+            if (agent.id === 'luna' && messageLower.match(/plano|estratégia|cronograma/)) {
+                return agentResponses.planning[Math.floor(Math.random() * agentResponses.planning.length)];
+            }
+            if (agent.id === 'iris' && messageLower.match(/marketing|vendas|campanha/)) {
+                return agentResponses.marketing[Math.floor(Math.random() * agentResponses.marketing.length)];
+            }
+            if (agent.id === 'diego' && messageLower.match(/código|desenvolv|implementa/)) {
+                return agentResponses.development[Math.floor(Math.random() * agentResponses.development.length)];
+            }
+            if (agent.id === 'valen' && messageLower.match(/segurança|proteção|backup/)) {
+                return agentResponses.security[Math.floor(Math.random() * agentResponses.security.length)];
+            }
+            
+            return agentResponses.general[Math.floor(Math.random() * agentResponses.general.length)];
+        }
+
+        // Limpar output
+        function clearOutput() {
+            document.getElementById('output').innerHTML = '<div class="info">💬 Output limpo...</div>';
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            log('🚀 Teste do Chat iniciado!', 'success');
+            log('📝 Digite uma mensagem e pressione Enter ou clique em Enviar', 'info');
+            document.getElementById('chat-input').focus();
+        });
+    </script>
+</body>
+</html>

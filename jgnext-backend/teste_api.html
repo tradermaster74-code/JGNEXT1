@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Conexão JGNEXT</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #0069d9;
+        }
+        pre {
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        .status {
+            font-weight: bold;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+        .agent-button {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .agent-button:hover {
+            background: #e9ecef;
+        }
+        .agent-button.selected {
+            background: #e7f5ff;
+            border-color: #007bff;
+        }
+        .message-container {
+            margin-top: 20px;
+        }
+        #messageInput {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Teste de Conexão JGNEXT</h1>
+    
+    <div class="container">
+        <h2>Status do Servidor</h2>
+        <p>Status: <span id="serverStatus" class="status">Verificando...</span></p>
+        <button onclick="testServerConnection()">Verificar Conexão</button>
+        <button onclick="clearResults()">Limpar Resultados</button>
+    </div>
+    
+    <div class="container">
+        <h2>Enviar Mensagem de Teste</h2>
+        
+        <div>
+            <h3>Selecionar Agente:</h3>
+            <div class="agent-buttons">
+                <span class="agent-button selected" onclick="selectAgent('gabriel')">Gabriel</span>
+                <span class="agent-button" onclick="selectAgent('luna')">Luna</span>
+                <span class="agent-button" onclick="selectAgent('humberto')">Humberto</span>
+                <span class="agent-button" onclick="selectAgent('diego')">Diego</span>
+                <span class="agent-button" onclick="selectAgent('iris')">Iris</span>
+                <span class="agent-button" onclick="selectAgent('valen')">Valen</span>
+            </div>
+        </div>
+        
+        <div class="message-container">
+            <textarea id="messageInput" rows="3" placeholder="Digite sua mensagem de teste aqui"></textarea>
+            <button onclick="sendTestMessage()">Enviar Mensagem</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h2>Resultados</h2>
+        <pre id="results">Nenhum resultado ainda.</pre>
+    </div>
+    
+    <script>
+        let selectedAgent = 'gabriel';
+        
+        function selectAgent(agent) {
+            selectedAgent = agent;
+            document.querySelectorAll('.agent-button').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            document.querySelector(`.agent-button:nth-child(${['gabriel', 'luna', 'humberto', 'diego', 'iris', 'valen'].indexOf(agent) + 1})`).classList.add('selected');
+        }
+        
+        function testServerConnection() {
+            const results = document.getElementById('results');
+            const status = document.getElementById('serverStatus');
+            
+            status.textContent = "Testando...";
+            status.className = "status";
+            
+            // Testar conexão com o servidor HTTP
+            fetch('http://localhost:8080/cockpit_dashboard_v3.html', { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        results.textContent += "\n[✓] Servidor HTTP (porta 8080) está funcionando!";
+                    } else {
+                        results.textContent += "\n[✗] Servidor HTTP retornou erro: " + response.status;
+                    }
+                })
+                .catch(error => {
+                    results.textContent += "\n[✗] Erro ao conectar ao servidor HTTP: " + error.message;
+                });
+            
+            // Testar conexão com a API
+            fetch('http://localhost:5001/')
+                .then(response => response.json())
+                .then(data => {
+                    status.textContent = "Conectado!";
+                    status.className = "status success";
+                    results.textContent += "\n[✓] API (porta 5001) está funcionando!";
+                    results.textContent += "\nResposta: " + JSON.stringify(data, null, 2);
+                })
+                .catch(error => {
+                    status.textContent = "Falha na conexão!";
+                    status.className = "status error";
+                    results.textContent += "\n[✗] Erro ao conectar à API: " + error.message;
+                    
+                    results.textContent += "\n\nPossíveis soluções:";
+                    results.textContent += "\n1. Verifique se o servidor está rodando (python chat_simple_server.py)";
+                    results.textContent += "\n2. Verifique se a porta 5001 está disponível";
+                    results.textContent += "\n3. Execute o arquivo iniciar_servidor.bat";
+                });
+        }
+        
+        function sendTestMessage() {
+            const results = document.getElementById('results');
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            
+            if (!message) {
+                alert("Por favor, digite uma mensagem de teste");
+                return;
+            }
+            
+            results.textContent += `\n\n[→] Enviando mensagem para ${selectedAgent}: "${message}"`;
+            
+            fetch('http://localhost:5001/api/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    agent: selectedAgent,
+                    message: message
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Status: ' + response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                results.textContent += "\n[←] Resposta recebida:";
+                results.textContent += "\n" + JSON.stringify(data, null, 2);
+            })
+            .catch(error => {
+                results.textContent += "\n[✗] Erro na requisição: " + error.message;
+            });
+        }
+        
+        function clearResults() {
+            document.getElementById('results').textContent = "Resultados limpos.";
+        }
+        
+        // Verificar conexão ao carregar a página
+        window.onload = function() {
+            setTimeout(testServerConnection, 500);
+        };
+    </script>
+</body>
+</html>
