@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./jgnext-backend:/app/jgnext-backend:rw
+    environment:
+      - JGNEXT_ENV=development
+      - DATABASE_URL=sqlite:///./data/jgnext_dev.db
+      - JWT_SECRET=devsecret
+    command: uvicorn jgnext-backend.src.api.main:app --host 0.0.0.0 --port 8000

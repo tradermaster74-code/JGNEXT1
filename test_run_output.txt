@@ -1,180 +1,31 @@
-.............                                    [100%]
-================== warnings summary ===================
-..\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\pythonjsonlogger\jsonlogger.py:11
-  C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\pythonjsonlogger\jsonlogger.py:11: DeprecationWarning: pythonjsonlogger.jsonlogger has been moved to pythonjsonlogger.json
-    warnings.warn(
 
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= PASSES ========================
-___________________ test_list_users ___________________
----------------- Captured stdout call -----------------
-{"asctime": "2025-08-19 11:18:30,250", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:31,003", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:31,059", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: GET http://testserver/users/ \"HTTP/1.1 200 OK\""}
------------------- Captured log call ------------------
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/users/ "HTTP/1.1 200 OK"
-__________________ test_create_user ___________________
----------------- Captured stdout call -----------------
-{"asctime": "2025-08-19 11:18:31,784", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:32,464", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:33,724", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/users/ \"HTTP/1.1 201 Created\""}
------------------- Captured log call ------------------
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/users/ "HTTP/1.1 201 Created"
-____________________ test_get_user ____________________
----------------- Captured stdout call -----------------
-{"asctime": "2025-08-19 11:18:34,689", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:35,391", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:36,682", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:37,277", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:37,946", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/users/ \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:37,959", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: GET http://testserver/users/382 \"HTTP/1.1 200 OK\""}
------------------- Captured log call ------------------
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/users/ "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/users/382 "HTTP/1.1 200 OK"
-__________________ test_update_user ___________________
----------------- Captured stdout call -----------------
-{"asctime": "2025-08-19 11:18:38,653", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:39,335", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:40,001", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:40,619", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:41,323", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/users/ \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:41,376", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: PUT http://testserver/users/385 \"HTTP/1.1 200 OK\""}
------------------- Captured log call ------------------
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/users/ "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/users/385 "HTTP/1.1 200 OK"
-__________________ test_delete_user ___________________
----------------- Captured stdout call -----------------
-{"asctime": "2025-08-19 11:18:42,066", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:42,665", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:43,283", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:43,891", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:44,511", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/users/ \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:44,537", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: DELETE http://testserver/users/388 \"HTTP/1.1 200 OK\""}
------------------- Captured log call ------------------
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/users/ "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/users/388 "HTTP/1.1 200 OK"
-________________ test_create_activity _________________
----------------- Captured stdout call -----------------
-{"asctime": "2025-08-19 11:18:45,194", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:45,880", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:45,915", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/activities/ \"HTTP/1.1 201 Created\""}
------------------- Captured log call ------------------
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/activities/ "HTTP/1.1 201 Created"
-___________ test_list_activities_pagination ___________
----------------- Captured stdout call -----------------
-{"asctime": "2025-08-19 11:18:46,602", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:47,182", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:47,772", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:48,364", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:48,394", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/activities/ \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:48,419", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: GET http://testserver/activities/?page=1&page_size=1 \"HTTP/1.1 200 OK\""}
------------------- Captured log call ------------------
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/activities/ "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/activities/?page=1&page_size=1 "HTTP/1.1 200 OK"
-__________________ test_get_activity __________________
----------------- Captured stdout call -----------------
-{"asctime": "2025-08-19 11:18:49,039", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:49,679", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:50,480", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:51,965", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:52,268", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/activities/ \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:52,300", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: GET http://testserver/activities/60 \"HTTP/1.1 200 OK\""}
------------------- Captured log call ------------------
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/activities/ "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/activities/60 "HTTP/1.1 200 OK"
-________________ test_update_activity _________________
----------------- Captured stdout call -----------------
-{"asctime": "2025-08-19 11:18:53,135", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:53,925", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:54,537", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:55,162", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:55,183", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/activities/ \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:55,208", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: PUT http://testserver/activities/61 \"HTTP/1.1 200 OK\""}
------------------- Captured log call ------------------
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/activities/ "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/activities/61 "HTTP/1.1 200 OK"
-________________ test_delete_activity _________________
----------------- Captured stdout call -----------------
-{"asctime": "2025-08-19 11:18:55,857", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:56,502", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:57,119", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:57,729", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:57,749", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/activities/ \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:57,770", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: DELETE http://testserver/activities/62 \"HTTP/1.1 200 OK\""}
------------------- Captured log call ------------------
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/activities/ "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/activities/62 "HTTP/1.1 200 OK"
-__________________ test_get_insights __________________
----------------- Captured stdout call -----------------
-{"asctime": "2025-08-19 11:18:58,464", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:18:59,072", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:18:59,082", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: GET http://testserver/insights/ \"HTTP/1.1 200 OK\""}
------------------- Captured log call ------------------
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/insights/ "HTTP/1.1 200 OK"
-_________________ test_list_users_en __________________
----------------- Captured stdout call -----------------
-{"asctime": "2025-08-19 11:18:59,721", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/users \"HTTP/1.1 201 Created\""}
-{"asctime": "2025-08-19 11:19:00,346", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: POST http://testserver/api/v1/login \"HTTP/1.1 200 OK\""}
-{"asctime": "2025-08-19 11:19:00,389", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: GET http://testserver/users/ \"HTTP/1.1 200 OK\""}
------------------- Captured log call ------------------
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/users "HTTP/1.1 201 Created"
-INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/login "HTTP/1.1 200 OK"
-INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/users/ "HTTP/1.1 200 OK"
-__________________ test_jwt_required __________________
----------------- Captured stdout call -----------------
-{"asctime": "2025-08-19 11:19:00,410", "levelname": "INFO", "name": "httpx", "message": "HTTP Request: GET http://testserver/users/ \"HTTP/1.1 401 Unauthorized\""}
------------------- Captured log call ------------------
-INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/users/ "HTTP/1.1 401 Unauthorized"
+======================= ERRORS ========================
+_______ ERROR collecting src/api/v1/test_api.py _______
+ImportError while importing test module 'C:\Projeto JGNEXT7\jgnext-backend\src\api\v1\test_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+jgnext-backend\src\api\__init__.py:2: in <module>
+    from .v1 import router as v1_router
+jgnext-backend\src\api\v1\__init__.py:3: in <module>
+    from src.api.routes import admin_insights
+jgnext-backend\src\api\routes\admin_insights.py:13: in <module>
+    from src.core.database import get_db
+jgnext-backend\src\core\database.py:39: in <module>
+    engine = create_async_engine(
+.venv\lib\site-packages\sqlalchemy\ext\asyncio\engine.py:120: in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+.venv\lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+.venv\lib\site-packages\sqlalchemy\engine\create.py:617: in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+.venv\lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:1103: in import_dbapi
+    return AsyncAdapt_asyncpg_dbapi(__import__("asyncpg"))
+E   ModuleNotFoundError: No module named 'asyncpg'
 =============== short test summary info ===============
-PASSED jgnext-backend\src\api\v1\test_api.py::test_list_users
-PASSED jgnext-backend\src\api\v1\test_api.py::test_create_user
-PASSED jgnext-backend\src\api\v1\test_api.py::test_get_user
-PASSED jgnext-backend\src\api\v1\test_api.py::test_update_user
-PASSED jgnext-backend\src\api\v1\test_api.py::test_delete_user
-PASSED jgnext-backend\src\api\v1\test_api.py::test_create_activity
-PASSED jgnext-backend\src\api\v1\test_api.py::test_list_activities_pagination
-PASSED jgnext-backend\src\api\v1\test_api.py::test_get_activity
-PASSED jgnext-backend\src\api\v1\test_api.py::test_update_activity
-PASSED jgnext-backend\src\api\v1\test_api.py::test_delete_activity
-PASSED jgnext-backend\src\api\v1\test_api.py::test_get_insights
-PASSED jgnext-backend\src\api\v1\test_api.py::test_list_users_en
-PASSED jgnext-backend\src\api\v1\test_api.py::test_jwt_required
-13 passed, 1 warning in 38.94s
+ERROR jgnext-backend\src\api\v1\test_api.py
+!!!!!!! Interrupted: 1 error during collection !!!!!!!!
+1 error in 16.10s
 
-EXIT_CODE: ExitCode.OK
+EXIT_CODE: ExitCode.INTERRUPTED

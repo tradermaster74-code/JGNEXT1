@@ -1,5 +1,28 @@
 name: CI
 
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r jgnext-backend/requirements.txt || pip install -e jgnext-backend
+      - name: Run tests
+        env:
+          JGNEXT_ENV: test
+          DATABASE_URL: sqlite:///./jgnext_test.db
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          python run_all_tests.py
+name: CI
+
 on:
   push:
     branches: [ main, develop ]
