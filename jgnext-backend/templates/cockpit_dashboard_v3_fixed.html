@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 JGNEXT - Dashboard Profissional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Layout Principal */
+        .main-layout {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Menu Lateral */
+        .side-menu {
+            width: 280px;
+            background: rgba(15,32,39,0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            box-shadow: 4px 0 40px rgba(0,0,0,0.3);
+            z-index: 10;
+            border-right: 2px solid rgba(79,209,197,0.3);
+            overflow: hidden;
+            position: relative;
+            height: 100vh;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 0;
+            padding: 20px;
+            border-bottom: none;
+            background: linear-gradient(135deg, rgba(15,32,39,0.98), rgba(32,58,67,0.98));
+            backdrop-filter: blur(25px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo-image {
+            width: 70px;
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(79,209,197,0.5);
+            transition: all 0.3s ease;
+            filter: brightness(1.1) saturate(1.2);
+        }
+
+        .logo-title {
+            font-size: 2.2em;
+            font-weight: 900;
+            color: #4fd1c5;
+            margin-bottom: 8px;
+            text-shadow: 0 0 30px rgba(79,209,197,0.8), 0 0 60px rgba(79,209,197,0.4);
+            background: linear-gradient(135deg, #4fd1c5, #38b2ac, #2dd4bf);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .logo-slogan {
+            font-size: 0.9em;
+            color: #b2f5ea;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(178,245,234,0.6);
+            letter-spacing: 0.5px;
+            margin-top: 5px;
+        }
+
+        /* Menu Items */
+        .menu-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .side-menu ul {
+            list-style: none;
+            width: 100%;
+        }
+
+        .side-menu li {
+            margin: 4px 0;
+            width: 100%;
+            position: relative;
+        }
+
+        .side-menu a {
+            color: #4fd1c5;
+            font-size: 0.9em;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            position: relative;
+        }
+
+        .side-menu a:hover, .side-menu a.active {
+            background: linear-gradient(135deg, rgba(79,209,197,0.2), rgba(56,178,172,0.3));
+            border: 1px solid rgba(79,209,197,0.5);
+            box-shadow: 0 4px 20px rgba(79,209,197,0.3);
+            transform: translateX(3px);
+        }
+
+        /* Área Principal - Layout Original JGNEXT */
+        .dashboard-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #1a1a1a;
+            position: relative;
+        }
+
+        /* Cabeçalho com Agentes */
+        .agents-header {
+            background: linear-gradient(135deg, #2d3748, #1a202c);
+            border-bottom: 2px solid rgba(79,209,197,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            height: 120px;
+        }
+
+        .agents-gallery {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 30px;
+            align-items: center;
+            justify-items: center;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .agent-avatar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 12px;
+            border-radius: 16px;
+            background: rgba(79,209,197,0.08);
+            border: 2px solid transparent;
+            min-height: 100px;
+            justify-content: center;
+        }
+
+        .agent-avatar:hover {
+            background: rgba(79,209,197,0.2);
+            border-color: rgba(79,209,197,0.6);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(79,209,197,0.3);
+        }
+
+        .agent-avatar.active {
+            background: rgba(79,209,197,0.25);
+            border-color: #4fd1c5;
+            box-shadow: 0 6px 20px rgba(79,209,197,0.4);
+        }
+
+        .agent-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 8px;
+            border: 3px solid rgba(79,209,197,0.4);
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .agent-avatar:hover .agent-image {
+            border-color: #4fd1c5;
+            box-shadow: 0 4px 15px rgba(79,209,197,0.5);
+        }
+
+        .agent-name {
+            font-size: 0.75em;
+            color: #4fd1c5;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* Layout Principal - Conteúdo */
+        .main-content {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 120px);
+        }
+
+        /* Chat Profissional com Agentes IA */
+        .chat-professional {
+            width: 60%;
+            display: flex;
+            flex-direction: column;
+            background: #1a1a1a;
+            border-right: 2px solid rgba(79,209,197,0.2);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #2d3748, #4a5568);
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(79,209,197,0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-header h3 {
+            color: #4fd1c5;
+            font-size: 1.1em;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .chat-header .status-online {
+            width: 10px;
+            height: 10px;
+            background: #48bb78;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* Área de Conversa */
+        .chat-conversation {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Mensagens */
+        .chat-message {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .message-author {
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .message-author.agent {
+            color: #4fd1c5;
+        }
+
+        .message-author.user {
+            color: #63b3ed;
+        }
+
+        .message-time {
+            color: #a0aec0;
+            font-size: 0.8em;
+        }
+
+        .message-content {
+            background: rgba(79,209,197,0.1);
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: #e2e8f0;
+            line-height: 1.6;
+            border-left: 3px solid rgba(79,209,197,0.4);
+        }
+
+        .message-content.user {
+            background: rgba(99,179,237,0.15);
+            border-left-color: rgba(99,179,237,0.6);
+            margin-left: 30px;
+        }
+
+        .message-content.agent {
+            background: rgba(79,209,197,0.1);
+            border-left-color: rgba(79,209,197,0.6);
+            margin-right: 30px;
+        }
+
+        /* Input do Chat */
+        .chat-input-area {
+            background: #2d3748;
+            border-top: 2px solid rgba(79,209,197,0.2);
+            padding: 15px;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: #1a202c;
+            border: 2px solid rgba(79,209,197,0.3);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: #e2e8f0;
+            font-size: 0.9em;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.4;
+            resize: none;
+            min-height: 60px;
+            max-height: 150px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #4fd1c5;
+            box-shadow: 0 0 0 3px rgba(79,209,197,0.1);
+        }
+
+        .chat-input::placeholder {
+            color: #a0aec0;
+            font-size: 0.9em;
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, #4fd1c5, #38b2ac);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            color: #1a202c;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: fit-content;
+        }
+
+        .send-button:hover {
+            background: linear-gradient(135deg, #38b2ac, #319795);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(79,209,197,0.3);
+        }
+
+        /* Painel Direito - Agentes Disponíveis e Histórico */
+        .agents-panel {
+            width: 40%;
+            background: #0f1419;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .agents-section {
+            background: linear-gradient(135deg, #2d3748, #1a202c);
+            border-bottom: 2px solid rgba(79,209,197,0.3);
+            padding: 20px;
+        }
+
+        .section-title {
+            color: #4fd1c5;
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .agents-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .agent-card {
+            background: rgba(79,209,197,0.1);
+            border: 1px solid rgba(79,209,197,0.2);
+            border-radius: 12px;
+            padding: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .agent-card:hover {
+            background: rgba(79,209,197,0.2);
+            border-color: rgba(79,209,197,0.5);
+            transform: translateX(5px);
+        }
+
+        .agent-card.online {
+            border-left: 4px solid #48bb78;
+        }
+
+        .agent-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .agent-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid rgba(79,209,197,0.3);
+        }
+
+        .agent-details h4 {
+            color: #4fd1c5;
+            font-size: 0.95em;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .agent-role {
+            color: #a0aec0;
+            font-size: 0.8em;
+        }
+
+        .agent-status {
+            color: #48bb78;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        /* Histórico de Conversas */
+        .history-section {
+            flex: 1;
+            padding: 20px;
+            background: #0f1419;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .history-item {
+            background: rgba(79,209,197,0.05);
+            border: 1px solid rgba(79,209,197,0.15);
+            border-radius: 8px;
+            padding: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .history-item:hover {
+            background: rgba(79,209,197,0.1);
+            border-color: rgba(79,209,197,0.3);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .history-title {
+            color: #4fd1c5;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .history-time {
+            color: #a0aec0;
+            font-size: 0.75em;
+        }
+
+        .history-preview {
+            color: #e2e8f0;
+            font-size: 0.8em;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+
+        /* Chat Rápido - Sugestões */
+        .quick-suggestions {
+            background: rgba(79,209,197,0.05);
+            border-top: 1px solid rgba(79,209,197,0.2);
+            padding: 15px;
+        }
+
+        .suggestions-title {
+            color: #4fd1c5;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .suggestions-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .suggestion-btn {
+            background: rgba(79,209,197,0.1);
+            border: 1px solid rgba(79,209,197,0.3);
+            border-radius: 16px;
+            padding: 6px 12px;
+            color: #4fd1c5;
+            font-size: 0.75em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .suggestion-btn:hover {
+            background: rgba(79,209,197,0.2);
+            border-color: #4fd1c5;
+        }
+
+        /* Animações */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: rgba(79,209,197,0.1);
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: #4fd1c5;
+            border-radius: 50%;
+            animation: typingDot 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typingDot {
+            0%, 80%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            40% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Scrollbars */
+        .chat-conversation::-webkit-scrollbar,
+        .history-section::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-conversation::-webkit-scrollbar-track,
+        .history-section::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-conversation::-webkit-scrollbar-thumb,
+        .history-section::-webkit-scrollbar-thumb {
+            background: rgba(79,209,197,0.3);
+            border-radius: 3px;
+        }
+
+        .chat-conversation::-webkit-scrollbar-thumb:hover,
+        .history-section::-webkit-scrollbar-thumb:hover {
+            background: rgba(79,209,197,0.5);
+        }
+
+        /* Responsivo */
+        @media (max-width: 1200px) {
+            .side-menu {
+                width: 250px;
+            }
+            
+            .agents-gallery {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            
+            .side-menu {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .main-content {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .chat-professional {
+                width: 100%;
+                min-height: 60vh;
+            }
+
+            .agents-panel {
+                width: 100%;
+                min-height: 40vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-layout">
+        <!-- Menu Lateral -->
+        <nav class="side-menu">
+            <div class="logo-section">
+                <img src="/static/jgnext_logo_dark.png" alt="JGNEXT Logo" class="logo-image">
+                <div class="logo-title">JGNEXT</div>
+                <div class="logo-slogan">Inteligência, Automação e Resultados</div>
+            </div>
+            
+            <div class="menu-container">
+                <ul>
+                    <li><a href="#nocode-interface" class="active">🌐 NOCODE Interface</a></li>
+                    <li><a href="#monitoramento-geral">📊 Monitoramento Geral</a></li>
+                    <li><a href="#agentes-ia">🤖 Agentes IA</a></li>
+                    <li><a href="#gestao-clientes">👥 Gestão de Clientes</a></li>
+                    <li><a href="#financeiro-avancado">💰 Financeiro Avançado</a></li>
+                    <li><a href="#ia-creditos">🧮 IA & Créditos</a></li>
+                    <li><a href="#chat-profissional">💬 Chat Profissional</a></li>
+                    <li><a href="#qualidade-sla">🏆 Qualidade & SLA</a></li>
+                    <li><a href="#infraestrutura">🏗️ Infraestrutura</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <div class="dashboard-content">
+            <!-- Cabeçalho com Agentes -->
+            <div class="agents-header">
+                <div class="agents-gallery">
+                    <div class="agent-avatar active" data-agent="gabriel">
+                        <img src="/static/penguin1.png" alt="Gabriel Silva" class="agent-image">
+                        <div class="agent-name">Gabriel Silva<br>Integrador & Arquitetura</div>
+                    </div>
+                    <div class="agent-avatar active" data-agent="humberto">
+                        <img src="/static/penguin2.png" alt="Humberto Silva" class="agent-image">
+                        <div class="agent-name">Humberto Silva<br>Financeiro & Análise</div>
+                    </div>
+                    <div class="agent-avatar active" data-agent="luna">
+                        <img src="/static/penguin3.png" alt="Luna Salles" class="agent-image">
+                        <div class="agent-name">Luna Salles<br>Planejadora & UX</div>
+                    </div>
+                    <div class="agent-avatar active" data-agent="iris">
+                        <img src="/static/penguin4.png" alt="Iris Mendel" class="agent-image">
+                        <div class="agent-name">Iris Mendel<br>Marketing & Growth</div>
+                    </div>
+                    <div class="agent-avatar active" data-agent="diego">
+                        <img src="/static/penguin5.png" alt="Diego Martins" class="agent-image">
+                        <div class="agent-name">Diego Martins<br>Executor & Desenvolvimento</div>
+                    </div>
+                    <div class="agent-avatar active" data-agent="valen">
+                        <img src="/static/penguin6.png" alt="Valen Torres" class="agent-image">
+                        <div class="agent-name">Valen Torres<br>Segurança & Compliance</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layout Principal -->
+            <div class="main-content">
+                <!-- Chat Profissional com Agentes IA -->
+                <div class="chat-professional">
+                    <div class="chat-header">
+                        <div class="status-online"></div>
+                        <h3>🤖 Chat Inteligente</h3>
+                        <span style="color: #a0aec0; font-size: 0.85em;">Seleção Automática</span>
+                    </div>
+
+                    <div class="chat-conversation" id="chat-conversation">
+                        <!-- Mensagem inicial -->
+                        <div class="chat-message">
+                            <div class="message-header">
+                                <span class="message-author agent">Gabriel Silva (Integrador)</span>
+                                <span class="message-time">14:30</span>
+                            </div>
+                            <div class="message-content agent">
+                                Olá! Sou Gabriel Silva, especialista em integração e arquitetura de sistemas. Como posso ajudar você hoje?
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message">
+                            <div class="message-header">
+                                <span class="message-author user">Você</span>
+                                <span class="message-time">14:32</span>
+                            </div>
+                            <div class="message-content user">
+                                Preciso integrar o sistema com APIs externas e criar um dashboard para monitoramento
+                            </div>
+                        </div>
+
+                        <div class="chat-message">
+                            <div class="message-header">
+                                <span class="message-author agent">Gabriel Silva (Integrador)</span>
+                                <span class="message-time">14:33</span>
+                            </div>
+                            <div class="message-content agent">
+                                Perfeito! Vou ajudar você com essa integração. Vamos trabalhar em duas frentes:
+                                <br><br>
+                                🔗 <strong>Integração APIs:</strong> Configurar conectores seguros e monitoramento
+                                <br>
+                                📊 <strong>Dashboard:</strong> Interface responsiva com métricas em tempo real
+                                <br><br>
+                                Quais APIs específicas você quer integrar?
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="input-container">
+                            <textarea 
+                                class="chat-input" 
+                                id="chat-input" 
+                                placeholder="Digite sua solicitação aqui...
+
+Exemplos: Criar dashboard • Integrar CRM • Desenvolver landing page • Configurar backup • Análise de dados • Automação"
+                                rows="3"></textarea>
+                            <button class="send-button" onclick="sendMessage()">
+                                <span style="font-size: 1.1em;">➤</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sugestões Rápidas -->
+                    <div class="quick-suggestions">
+                        <div class="suggestions-title">💡 Sugestões:</div>
+                        <div class="suggestions-grid">
+                            <button class="suggestion-btn" onclick="applySuggestion('Como integrar meu sistema com APIs externas?')">🔗 Integração & Financeira</button>
+                            <button class="suggestion-btn" onclick="applySuggestion('Quais são as melhores práticas para webhooks seguros?')">🔒 Segurança & Performance</button>
+                            <button class="suggestion-btn" onclick="applySuggestion('Desenvolvedor landing page • Configurar backup')">🎨 Marketing & Segurança</button>
+                            <button class="suggestion-btn" onclick="applySuggestion('Análise de dados • Automação')">📊 Desenvolvimento</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel Direito - Agentes Disponíveis e Histórico -->
+                <div class="agents-panel">
+                    <div class="agents-section">
+                        <div class="section-title">
+                            <span>🤖</span>
+                            Agentes Disponíveis
+                        </div>
+                        
+                        <div class="agents-list" id="agents-list">
+                            <div class="agent-card online" onclick="selectAgent('gabriel')">
+                                <div class="agent-info">
+                                    <img src="/static/penguin1.png" alt="Gabriel Silva">
+                                    <div class="agent-details">
+                                        <h4>Gabriel Silva</h4>
+                                        <div class="agent-role">Integração & Arquitetura</div>
+                                    </div>
+                                    <div class="agent-status">● Online</div>
+                                </div>
+                            </div>
+                            
+                            <div class="agent-card online" onclick="selectAgent('humberto')">
+                                <div class="agent-info">
+                                    <img src="/static/penguin2.png" alt="Humberto Silva">
+                                    <div class="agent-details">
+                                        <h4>Humberto Silva</h4>
+                                        <div class="agent-role">Financeiro & Análise</div>
+                                    </div>
+                                    <div class="agent-status">● Online</div>
+                                </div>
+                            </div>
+                            
+                            <div class="agent-card online" onclick="selectAgent('luna')">
+                                <div class="agent-info">
+                                    <img src="/static/penguin3.png" alt="Luna Salles">
+                                    <div class="agent-details">
+                                        <h4>Luna Salles</h4>
+                                        <div class="agent-role">Estratégia & UX</div>
+                                    </div>
+                                    <div class="agent-status">● Online</div>
+                                </div>
+                            </div>
+                            
+                            <div class="agent-card online" onclick="selectAgent('iris')">
+                                <div class="agent-info">
+                                    <img src="/static/penguin4.png" alt="Iris Mendel">
+                                    <div class="agent-details">
+                                        <h4>Iris Mendel</h4>
+                                        <div class="agent-role">Marketing & Growth</div>
+                                    </div>
+                                    <div class="agent-status">● Online</div>
+                                </div>
+                            </div>
+                            
+                            <div class="agent-card online" onclick="selectAgent('diego')">
+                                <div class="agent-info">
+                                    <img src="/static/penguin5.png" alt="Diego Martins">
+                                    <div class="agent-details">
+                                        <h4>Diego Martins</h4>
+                                        <div class="agent-role">Executor & Desenvolvimento</div>
+                                    </div>
+                                    <div class="agent-status">● Online</div>
+                                </div>
+                            </div>
+                            
+                            <div class="agent-card online" onclick="selectAgent('valen')">
+                                <div class="agent-info">
+                                    <img src="/static/penguin6.png" alt="Valen Torres">
+                                    <div class="agent-details">
+                                        <h4>Valen Torres</h4>
+                                        <div class="agent-role">Segurança & Compliance</div>
+                                    </div>
+                                    <div class="agent-status">● Online</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-section">
+                        <div class="section-title">
+                            <span>📚</span>
+                            Histórico de Conversas
+                        </div>
+                        
+                        <div class="history-list" id="history-list">
+                            <div class="history-item">
+                                <div class="history-header">
+                                    <div class="history-title">Nenhuma conversa ainda</div>
+                                    <div class="history-time">-</div>
+                                </div>
+                                <div class="history-preview">Inicie um chat com qualquer agente!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variável para armazenar o agente atual
+        let currentAgent = 'gabriel';
+        let conversationHistory = [];
+
+        // Função para enviar mensagem
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Adicionar mensagem do usuário
+            addMessage('user', message);
+            input.value = '';
+            
+            // Mostrar indicador de digitação
+            showTypingIndicator();
+            
+            try {
+                // Enviar para API
+                const response = await fetch('/api/chat/professional', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        agent: currentAgent,
+                        conversation_history: conversationHistory
+                    })
+                });
+                
+                const data = await response.json();
+                
+                // Remover indicador de digitação
+                hideTypingIndicator();
+                
+                if (data.success) {
+                    // Adicionar resposta do agente
+                    addMessage('agent', data.response, data.agent_name);
+                    
+                    // Atualizar histórico
+                    conversationHistory.push({
+                        role: 'user',
+                        content: message,
+                        timestamp: new Date().toISOString()
+                    });
+                    conversationHistory.push({
+                        role: 'agent',
+                        content: data.response,
+                        agent: currentAgent,
+                        timestamp: new Date().toISOString()
+                    });
+                    
+                    // Atualizar histórico na interface
+                    updateHistoryDisplay();
+                } else {
+                    addMessage('agent', 'Desculpe, ocorreu um erro. Tente novamente.', 'Sistema');
+                }
+            } catch (error) {
+                console.error('Erro na comunicação:', error);
+                hideTypingIndicator();
+                addMessage('agent', 'Erro de conexão. Verifique sua internet e tente novamente.', 'Sistema');
+            }
+        }
+
+        // Função para adicionar mensagem na conversa
+        function addMessage(type, content, agentName = null) {
+            const conversation = document.getElementById('chat-conversation');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-message';
+            
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            
+            const authorName = type === 'user' ? 'Você' : (agentName || 'Agente');
+            
+            messageDiv.innerHTML = `
+                <div class="message-header">
+                    <span class="message-author ${type}">${authorName}</span>
+                    <span class="message-time">${timeStr}</span>
+                </div>
+                <div class="message-content ${type}">${content}</div>
+            `;
+            
+            conversation.appendChild(messageDiv);
+            conversation.scrollTop = conversation.scrollHeight;
+        }
+
+        // Função para mostrar indicador de digitação
+        function showTypingIndicator() {
+            const conversation = document.getElementById('chat-conversation');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typing-indicator';
+            typingDiv.className = 'typing-indicator';
+            typingDiv.innerHTML = `
+                <span style="color: #4fd1c5; font-weight: 600;">Agente digitando</span>
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            
+            conversation.appendChild(typingDiv);
+            conversation.scrollTop = conversation.scrollHeight;
+        }
+
+        // Função para esconder indicador de digitação
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typing-indicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        // Função para selecionar agente
+        function selectAgent(agentId) {
+            currentAgent = agentId;
+            
+            // Atualizar UI
+            document.querySelectorAll('.agent-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.agent-avatar').forEach(avatar => {
+                avatar.classList.remove('active');
+            });
+            
+            // Marcar agente selecionado
+            const selectedCard = document.querySelector(`[onclick="selectAgent('${agentId}')"]`);
+            const selectedAvatar = document.querySelector(`[data-agent="${agentId}"]`);
+            
+            if (selectedCard) selectedCard.classList.add('active');
+            if (selectedAvatar) selectedAvatar.classList.add('active');
+            
+            // Limpar conversa atual
+            const conversation = document.getElementById('chat-conversation');
+            conversation.innerHTML = '';
+            
+            // Mensagem de boas-vindas do novo agente
+            const agents = {
+                'gabriel': { name: 'Gabriel Silva', role: 'Integrador' },
+                'humberto': { name: 'Humberto Silva', role: 'Financeiro' },
+                'luna': { name: 'Luna Salles', role: 'Planejadora' },
+                'iris': { name: 'Iris Mendel', role: 'Marketing' },
+                'diego': { name: 'Diego Martins', role: 'Executor' },
+                'valen': { name: 'Valen Torres', role: 'Segurança' }
+            };
+            
+            const agent = agents[agentId];
+            if (agent) {
+                addMessage('agent', `Olá! Sou ${agent.name}, especialista em ${agent.role}. Como posso ajudar você hoje?`, agent.name);
+            }
+            
+            // Reset do histórico
+            conversationHistory = [];
+        }
+
+        // Função para aplicar sugestão
+        function applySuggestion(suggestion) {
+            document.getElementById('chat-input').value = suggestion;
+        }
+
+        // Função para atualizar histórico na interface
+        function updateHistoryDisplay() {
+            const historyList = document.getElementById('history-list');
+            
+            if (conversationHistory.length === 0) return;
+            
+            // Pegar última conversa do usuário como título
+            const lastUserMessage = conversationHistory
+                .filter(msg => msg.role === 'user')
+                .pop();
+            
+            if (!lastUserMessage) return;
+            
+            const historyItem = document.createElement('div');
+            historyItem.className = 'history-item';
+            historyItem.innerHTML = `
+                <div class="history-header">
+                    <div class="history-title">${lastUserMessage.content.substring(0, 30)}...</div>
+                    <div class="history-time">${new Date(lastUserMessage.timestamp).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</div>
+                </div>
+                <div class="history-preview">Conversa com agente IA</div>
+            `;
+            
+            // Inserir no início da lista
+            const firstChild = historyList.firstChild;
+            if (firstChild && firstChild.textContent.includes('Nenhuma conversa')) {
+                historyList.removeChild(firstChild);
+            }
+            
+            historyList.insertBefore(historyItem, historyList.firstChild);
+        }
+
+        // Event listener para Enter no chat
+        document.getElementById('chat-input').addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Inicializar agente padrão
+        document.addEventListener('DOMContentLoaded', function() {
+            selectAgent('gabriel');
+        });
+    </script>
+</body>
+</html>

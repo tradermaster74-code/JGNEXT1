@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Insights</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simpledotcss@1.0.1/simple.min.css">
+    <style>
+      .stats { display:flex; gap:1rem; }
+      .stat { padding:1rem; border-radius:6px; background:#f7f7f9; }
+      table { width:100%; }
+    </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>JGNEXT — Admin Insights</h1>
+  <p>Gerado em: {% if generated_at %}{{ generated_at[:19].replace('T', ' ') }}{% else %}--{% endif %}</p>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <h3>Total usuários</h3>
+        <p>{{ total_usuarios }}</p>
+      </div>
+      <div class="stat">
+        <h3>Ativos últimos 7 dias</h3>
+        <p>{{ active_last_7_days }}</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Distribuição por tipo</h2>
+      <canvas id="distChart" width="400" height="150"></canvas>
+    </section>
+
+    <section>
+      <h2>Últimos logins</h2>
+      <table>
+        <thead>
+          <tr><th>Usuário</th><th>Último login</th></tr>
+        </thead>
+        <tbody>
+          {% for row in last_logins %}
+          <tr><td>{{ row.username }}</td><td>{{ row.last_login }}</td></tr>
+          {% else %}
+          <tr><td colspan="2">Nenhum login registrado</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <script>
+      const labels = {{ chart_labels | tojson }};
+      const values = {{ chart_values | tojson }};
+      const ctx = document.getElementById('distChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Distribuição',
+              data: values,
+              backgroundColor: ['#4e79a7','#f28e2b','#e15759','#76b7b2','#59a14f','#edc948']
+            }
+          ]
+        }
+      });
+    </script>
+  </body>
+</html>

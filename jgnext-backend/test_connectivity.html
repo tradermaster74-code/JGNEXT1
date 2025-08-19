@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 JGNEXT - Teste de Conectividade</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(30, 41, 59, 0.95);
+            border-radius: 16px;
+            border: 1px solid rgba(79, 209, 197, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #4fd1c5;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .status {
+            background: #10b981;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 20px 0;
+            display: inline-block;
+        }
+
+        .test-section {
+            background: rgba(45, 55, 72, 0.8);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .test-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(79, 209, 197, 0.1);
+        }
+
+        .test-item:last-child {
+            border-bottom: none;
+        }
+
+        .test-result {
+            padding: 8px 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .success {
+            background: #10b981;
+            color: white;
+        }
+
+        .error {
+            background: #ef4444;
+            color: white;
+        }
+
+        .pending {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .chat-test {
+            background: rgba(79, 209, 197, 0.1);
+            border: 2px solid rgba(79, 209, 197, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .chat-input {
+            width: 100%;
+            background: #1e293b;
+            border: 2px solid rgba(79, 209, 197, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            color: #e2e8f0;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4fd1c5, #38b2ac);
+            border: none;
+            border-radius: 8px;
+            padding: 15px 25px;
+            color: #1a202c;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 209, 197, 0.3);
+        }
+
+        .response-area {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+            min-height: 100px;
+            border: 1px solid rgba(79, 209, 197, 0.2);
+            font-family: monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+
+        .links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .link {
+            background: rgba(79, 209, 197, 0.1);
+            border: 1px solid rgba(79, 209, 197, 0.3);
+            border-radius: 8px;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #4fd1c5;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .link:hover {
+            background: rgba(79, 209, 197, 0.2);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 JGNEXT - Teste de Conectividade</h1>
+        <div class="status" id="serverStatus">🔄 Verificando...</div>
+        
+        <div class="test-section">
+            <h3>📊 Testes de Sistema</h3>
+            <div class="test-item">
+                <span>🌐 Servidor HTTP</span>
+                <div class="test-result pending" id="httpTest">Testando...</div>
+            </div>
+            <div class="test-item">
+                <span>💬 API Chat</span>
+                <div class="test-result pending" id="apiTest">Testando...</div>
+            </div>
+            <div class="test-item">
+                <span>📄 Cockpit HTML</span>
+                <div class="test-result pending" id="htmlTest">Testando...</div>
+            </div>
+            <div class="test-item">
+                <span>🎛️ Dashboard</span>
+                <div class="test-result pending" id="dashboardTest">Testando...</div>
+            </div>
+        </div>
+
+        <div class="chat-test">
+            <h3>💬 Teste do Chat</h3>
+            <input type="text" class="chat-input" id="chatInput" placeholder="Digite uma mensagem para testar...">
+            <button class="btn" onclick="testChat()">Enviar Teste</button>
+            <button class="btn" onclick="clearResponse()">Limpar</button>
+            <div class="response-area" id="responseArea">Aguardando teste...</div>
+        </div>
+
+        <div class="links">
+            <a href="/cockpit_dashboard_v3.html" class="link" target="_blank">🎛️ Cockpit Dashboard</a>
+            <a href="/chat_profissional.html" class="link" target="_blank">💬 Chat Profissional</a>
+            <a href="/test_chat_interface.html" class="link" target="_blank">🧪 Interface de Testes</a>
+        </div>
+    </div>
+
+    <script>
+        // Estado dos testes
+        let testResults = {
+            http: false,
+            api: false,
+            html: false,
+            dashboard: false
+        };
+
+        // Inicializar testes
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Iniciando testes de conectividade...');
+            runAllTests();
+        });
+
+        async function runAllTests() {
+            updateStatus('🔄 Executando testes...');
+            
+            // Teste 1: Servidor HTTP
+            await testHttp();
+            
+            // Teste 2: API Chat
+            await testApi();
+            
+            // Teste 3: Arquivo HTML
+            await testHtml();
+            
+            // Teste 4: Dashboard
+            await testDashboard();
+            
+            // Atualizar status final
+            updateFinalStatus();
+        }
+
+        async function testHttp() {
+            try {
+                const response = await fetch('/');
+                if (response.ok) {
+                    updateTestResult('httpTest', 'success', '✅ Online');
+                    testResults.http = true;
+                } else {
+                    updateTestResult('httpTest', 'error', '❌ Erro HTTP');
+                }
+            } catch (error) {
+                updateTestResult('httpTest', 'error', '❌ Sem conexão');
+                console.error('HTTP Test Error:', error);
+            }
+        }
+
+        async function testApi() {
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: 'teste',
+                        agent: 'gabriel',
+                        conversation_id: 'test'
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        updateTestResult('apiTest', 'success', '✅ Funcionando');
+                        testResults.api = true;
+                    } else {
+                        updateTestResult('apiTest', 'error', '❌ Erro na resposta');
+                    }
+                } else {
+                    updateTestResult('apiTest', 'error', '❌ Erro HTTP');
+                }
+            } catch (error) {
+                updateTestResult('apiTest', 'error', '❌ Sem conexão');
+                console.error('API Test Error:', error);
+            }
+        }
+
+        async function testHtml() {
+            try {
+                const response = await fetch('/cockpit_dashboard_v3.html');
+                if (response.ok) {
+                    const html = await response.text();
+                    if (html.length > 1000) {
+                        updateTestResult('htmlTest', 'success', '✅ Carregado');
+                        testResults.html = true;
+                    } else {
+                        updateTestResult('htmlTest', 'error', '❌ Arquivo pequeno');
+                    }
+                } else {
+                    updateTestResult('htmlTest', 'error', '❌ Não encontrado');
+                }
+            } catch (error) {
+                updateTestResult('htmlTest', 'error', '❌ Erro no carregamento');
+                console.error('HTML Test Error:', error);
+            }
+        }
+
+        async function testDashboard() {
+            try {
+                // Simular teste do dashboard
+                if (testResults.http && testResults.html) {
+                    updateTestResult('dashboardTest', 'success', '✅ Pronto');
+                    testResults.dashboard = true;
+                } else {
+                    updateTestResult('dashboardTest', 'error', '❌ Dependências');
+                }
+            } catch (error) {
+                updateTestResult('dashboardTest', 'error', '❌ Erro');
+                console.error('Dashboard Test Error:', error);
+            }
+        }
+
+        function updateTestResult(elementId, status, text) {
+            const element = document.getElementById(elementId);
+            element.className = `test-result ${status}`;
+            element.textContent = text;
+        }
+
+        function updateStatus(message) {
+            document.getElementById('serverStatus').textContent = message;
+        }
+
+        function updateFinalStatus() {
+            const allGood = Object.values(testResults).every(result => result);
+            if (allGood) {
+                updateStatus('🟢 Tudo funcionando!');
+                document.getElementById('serverStatus').style.background = '#10b981';
+            } else {
+                updateStatus('🟡 Alguns problemas detectados');
+                document.getElementById('serverStatus').style.background = '#f59e0b';
+            }
+        }
+
+        async function testChat() {
+            const input = document.getElementById('chatInput');
+            const responseArea = document.getElementById('responseArea');
+            const message = input.value.trim();
+            
+            if (!message) {
+                responseArea.textContent = 'Por favor, digite uma mensagem.';
+                return;
+            }
+            
+            responseArea.textContent = '🔄 Enviando...';
+            
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        agent: 'gabriel',
+                        conversation_id: 'test-' + Date.now()
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    responseArea.textContent = JSON.stringify(data, null, 2);
+                } else {
+                    responseArea.textContent = `Erro HTTP: ${response.status} - ${response.statusText}`;
+                }
+            } catch (error) {
+                responseArea.textContent = `Erro de conexão: ${error.message}`;
+            }
+            
+            input.value = '';
+        }
+
+        function clearResponse() {
+            document.getElementById('responseArea').textContent = 'Aguardando teste...';
+        }
+
+        // Permitir Enter para enviar
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                testChat();
+            }
+        });
+    </script>
+</body>
+</html>

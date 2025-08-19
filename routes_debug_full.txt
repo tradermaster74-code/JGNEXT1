@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\Projeto JGNEXT7\scripts\list_routes_debug.py", line 12, in <module>
+    from src.api import main as main_mod
+ModuleNotFoundError: No module named 'src'

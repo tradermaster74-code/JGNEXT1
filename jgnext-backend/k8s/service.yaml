@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jgnext-backend
+  labels:
+    app: jgnext-backend
+spec:
+  type: NodePort
+  ports:
+  - port: 5000
+    targetPort: http
+    nodePort: 30000
+    protocol: TCP
+    name: http
+  selector:
+    app: jgnext-backend

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste Chat JGNEXT</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background: #1a1a2e; color: #fff; }
+        .chat { background: #16213e; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        input { padding: 10px; width: 300px; margin: 10px; }
+        button { padding: 10px 20px; background: #0f3460; color: #fff; border: none; cursor: pointer; }
+        .message { margin: 10px 0; padding: 10px; background: #0e172a; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🎯 TESTE DAS 6 IAs JGNEXT</h1>
+    
+    <div class="chat">
+        <h3>Teste cada agente:</h3>
+        <input type="text" id="message" placeholder="Digite sua mensagem..." value="oi, como você está?">
+        
+        <br><br>
+        <button onclick="testarIA('gabriel')">Gabriel (OpenAI)</button>
+        <button onclick="testarIA('luna')">Luna (Claude)</button>
+        <button onclick="testarIA('humberto')">Humberto (Groq)</button>
+        <button onclick="testarIA('iris')">Iris (Cohere)</button>
+        <button onclick="testarIA('diego')">Diego (Together)</button>
+        <button onclick="testarIA('valen')">Valen (HuggingFace)</button>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        async function testarIA(agent) {
+            const message = document.getElementById('message').value;
+            const results = document.getElementById('results');
+            
+            results.innerHTML += `<div class="message">🔄 Testando ${agent}...</div>`;
+            
+            try {
+                const response = await fetch('http://127.0.0.1:5001/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, agent })
+                });
+                
+                const data = await response.json();
+                
+                results.innerHTML += `
+                    <div class="message">
+                        <strong>✅ ${agent.toUpperCase()}:</strong><br>
+                        ${data.response}
+                    </div>
+                `;
+                
+            } catch (error) {
+                results.innerHTML += `
+                    <div class="message">
+                        <strong>❌ ${agent.toUpperCase()}:</strong><br>
+                        Erro: ${error.message}
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

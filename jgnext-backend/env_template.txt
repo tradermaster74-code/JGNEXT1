@@ -1,0 +1,49 @@
+# 🚀 JGNEXT - Configuração de Ambiente
+# Configure suas chaves de API aqui
+
+# === CHAVES DE IA ===
+# OpenAI (GPT-4, GPT-3.5, etc.)
+OPENAI_API_KEY=sk-proj-SUA_CHAVE_AQUI
+
+# Claude/Anthropic (Claude-3, etc.)
+CLAUDE_API_KEY=sk-ant-api03-SUA_CHAVE_AQUI
+
+# Groq (Mixtral, Llama2, etc.) - Ultra rápido
+GROQ_API_KEY=SUA_CHAVE_GROQ_AQUI
+
+# === CONFIGURAÇÕES DO SISTEMA ===
+FLASK_ENV=development
+FLASK_DEBUG=True
+SECRET_KEY=jgnext-super-secret-key-2025
+JWT_SECRET_KEY=jgnext-jwt-secret-key-2025
+
+# === BANCO DE DADOS ===
+SQLALCHEMY_DATABASE_URI=sqlite:///jgnext.db
+
+# === PAGAMENTOS ===
+# Stripe
+STRIPE_SECRET_KEY=sk_live_SUA_CHAVE_STRIPE
+STRIPE_PUBLISHABLE_KEY=pk_live_SUA_CHAVE_STRIPE
+
+# Mercado Pago
+MERCADOPAGO_PUBLIC_KEY=APP_USR-SUA_CHAVE_MP
+MERCADOPAGO_ACCESS_TOKEN=APP_USR-SUA_CHAVE_MP
+
+# === CONFIGURAÇÕES AVANÇADAS ===
+# WebSocket
+WEBSOCKET_ENABLED=true
+REALTIME_MONITORING=true
+
+# Logging
+LOG_LEVEL=INFO
+LOG_FILE=jgnext.log
+
+# Cache
+CACHE_TYPE=simple
+CACHE_DEFAULT_TIMEOUT=300
+
+# === CONFIGURAÇÕES DE PRODUÇÃO ===
+# Para uso em produção, altere estas configurações
+PRODUCTION_MODE=false
+ALLOWED_HOSTS=localhost,127.0.0.1
+CORS_ORIGINS=*
