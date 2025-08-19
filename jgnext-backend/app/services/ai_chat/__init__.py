@@ -1,0 +1,3 @@
+"""
+Initialize AI chat services
+"""

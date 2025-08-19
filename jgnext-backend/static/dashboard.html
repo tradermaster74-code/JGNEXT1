@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JGNEXT - Dashboard Enterprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #1e2333;
+            --bg-secondary: #252b3d;
+            --bg-dark: #0d1117;
+            --accent-cyan: #00d4ff;
+            --accent-green: #00ff94;
+            --text-primary: #ffffff;
+            --text-secondary: #8b949e;
+            --border-color: #30363d;
+            --hover-bg: #21262d;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* HEADER SUPERIOR */
+        .top-header {
+            background: var(--bg-secondary);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 900;
+            color: white;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--accent-cyan);
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-subtitle {
+            font-size: 13px;
+            color: var(--accent-green);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .lang-btn, .env-badge, .profile-btn {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .env-badge {
+            background: linear-gradient(135deg, #00ff94, #00d4ff);
+            color: #000;
+            font-weight: 800;
+        }
+        
+        .profile-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+        
+        /* LAYOUT PRINCIPAL */
+        .main-layout {
+            display: flex;
+            height: calc(100vh - 70px);
+            margin-top: 70px;
+        }
+        
+        /* SIDEBAR ESQUERDA */
+        .sidebar {
+            width: 240px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--hover-bg);
+            color: var(--text-primary);
+            border-left-color: var(--accent-cyan);
+        }
+        
+        .nav-icon {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* CONTEÚDO CENTRAL */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* TABS SUPERIORES */
+        .tabs-container {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            padding: 0 30px;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .tab.active,
+        .tab:hover {
+            color: var(--accent-cyan);
+            border-bottom-color: var(--accent-cyan);
+        }
+        
+        /* ÁREA PRINCIPAL DIVIDIDA */
+        .split-content {
+            flex: 1;
+            display: flex;
+            background: var(--bg-dark);
+        }
+        
+        /* PAINEL ESQUERDO - CHAT */
+        .chat-panel {
+            width: 50%;
+            background: var(--bg-primary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            background: var(--bg-dark);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .chat-input-container {
+            background: var(--bg-dark);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .chat-textarea {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            resize: none;
+            outline: none;
+            min-height: 80px;
+            font-family: inherit;
+        }
+        
+        .chat-textarea::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .chat-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .attach-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .send-btn {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
+            border: none;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* PAINEL DIREITO - IA TRABALHANDO */
+        .work-panel {
+            width: 50%;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .work-header {
+            background: var(--bg-secondary);
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .agent-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .agent-status {
+            color: var(--accent-green);
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .work-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .action-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+        
+        .work-content {
+            flex: 1;
+            padding: 25px;
+            background: var(--bg-dark);
+            overflow-y: auto;
+        }
+        
+        /* SIDEBAR DIREITA - AGENTES */
+        .agents-sidebar {
+            width: 80px;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            gap: 20px;
+        }
+        
+        .agent-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+        
+        .agent-avatar:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+        
+        .agent-avatar.active {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 20px rgba(0, 255, 148, 0.3);
+        }
+        
+        .agent-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .agent-name {
+            font-size: 10px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        
+        /* SCROLLBAR PERSONALIZADA */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 3px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER SUPERIOR -->
+    <header class="top-header">
+        <div class="logo-section">
+            <div class="logo-icon">JG</div>
+            <div>
+                <div class="logo-text">JGNEXT</div>
+                <div class="logo-subtitle">Liberdade digital e autonomia para negócios</div>
+            </div>
+        </div>
+        
+        <div class="header-controls">
+            <button class="lang-btn">PT-BR</button>
+            <div class="env-badge">PROD</div>
+            <div class="profile-btn">JG</div>
+        </div>
+    </header>
+
+    <!-- LAYOUT PRINCIPAL -->
+    <div class="main-layout">
+        <!-- SIDEBAR ESQUERDA -->
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <span class="nav-icon">🏠</span>
+                    <span>Painel</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span>KPIs</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">💰</span>
+                    <span>Finanças</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🔗</span>
+                    <span>Integrações</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚠️</span>
+                    <span>Alertas</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📰</span>
+                    <span>Notícias</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Configurações</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- CONTEÚDO CENTRAL -->
+        <main class="content-area">
+            <!-- TABS SUPERIORES -->
+            <div class="tabs-container">
+                <button class="tab active">NOCODE</button>
+                <button class="tab">Ferramentas</button>
+                <button class="tab">Monitoramento</button>
+                <button class="tab">Automação</button>
+                <button class="tab">Relatórios</button>
+                <button class="tab">Analytics</button>
+                <button class="tab">Gráficos</button>
+            </div>
+
+            <!-- ÁREA DIVIDIDA -->
+            <div class="split-content">
+                <!-- PAINEL ESQUERDO - CHAT -->
+                <div class="chat-panel">
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Mensagens aparecerão aqui -->
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <textarea 
+                            class="chat-textarea" 
+                            id="chatInput"
+                            placeholder="Digite sua ação ou prompt para IA... • Arrastar para enviar"
+                        ></textarea>
+                        <div class="chat-actions">
+                            <button class="attach-btn">Anexar</button>
+                            <button class="send-btn" onclick="sendMessage()">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAINEL DIREITO - IA TRABALHANDO -->
+                <div class="work-panel">
+                    <div class="work-header">
+                        <div class="agent-info">
+                            <span id="agentName">Iris</span>
+                            <div class="agent-status">
+                                <div class="status-dot"></div>
+                                <span id="agentStatus">Gerando código e recursos...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="work-actions">
+                            <button class="action-btn">Copiar seleção</button>
+                            <button class="action-btn">Copiar</button>
+                            <button class="action-btn">Download .zip</button>
+                        </div>
+                    </div>
+                    
+                    <div class="work-content" id="workContent">
+                        <!-- Conteúdo da IA trabalhando aparecerá aqui -->
+                        <div style="text-align: center; color: var(--text-secondary); margin-top: 50px;">
+                            <div style="font-size: 48px; margin-bottom: 20px;">🤖</div>
+                            <h3>Pronto para trabalhar</h3>
+                            <p>Aqui você verá a IA trabalhando em tempo real quando enviar uma solicitação no chat.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- SIDEBAR DIREITA - AGENTES -->
+        <aside class="agents-sidebar">
+            <div class="agent-avatar" onclick="selectAgent('gabriel')">
+                <img src="/static/penguin1.png" alt="Gabriel" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9IiMwMGQ0ZmYiLz4KPHN2ZyB4PSIxNSIgeT0iMTUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2ZmZiI+4x2n48L3N2Zz4KPC9zdmc+Cg=='/> Gabriel">
+                <div class="agent-name">Gabriel</div>
+            </div>
+            <div class="agent-avatar" onclick="selectAgent('humberto')">
+                <img src="/static/penguin2.png" alt="Humberto" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9IiNmZmQ2MDAiLz4KPHN2ZyB4PSIxNSIgeT0iMTUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iIzAwMCI+💰PC9zdmc+Cg=='/> Humberto">
+                <div class="agent-name">Humberto</div>
+            </div>
+            <div class="agent-avatar" onclick="selectAgent('diego')">
+                <img src="/static/penguin3.png" alt="Diego" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9IiNmZjU3MjIiLz4KPHN2ZyB4PSIxNSIgeT0iMTUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2ZmZiI+⚡PC9zdmc+Cg=='/> Diego">
+                <div class="agent-name">Diego</div>
+            </div>
+            <div class="agent-avatar active" onclick="selectAgent('luna')">
+                <img src="/static/penguin4.png" alt="Luna" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9IiMwMGJjZDQiLz4KPHN2ZyB4PSIxNSIgeT0iMTUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2ZmZiI+📋PC9zdmc+Cg=='/> Luna">
+                <div class="agent-name">Luna</div>
+            </div>
+            <div class="agent-avatar" onclick="selectAgent('iris')">
+                <img src="/static/penguin5.png" alt="Iris" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9IiNlOTFlNjMiLz4KPHN2ZyB4PSIxNSIgeT0iMTUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2ZmZiI+📊PC9zdmc+Cg=='/> Iris">
+                <div class="agent-name">Iris</div>
+            </div>
+            <div class="agent-avatar" onclick="selectAgent('valen')">
+                <img src="/static/penguin6.png" alt="Valen" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iMTIiIGZpbGw9IiM5YzI3YjAiLz4KPHN2ZyB4PSIxNSIgeT0iMTUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2ZmZiI+🔒PC9zdmc+Cg=='/> Valen">
+                <div class="agent-name">Valen</div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        let currentAgent = 'iris';
+        let isProcessing = false;
+
+        function selectAgent(agentId) {
+            // Remove seleção anterior
+            document.querySelectorAll('.agent-avatar').forEach(avatar => {
+                avatar.classList.remove('active');
+            });
+            
+            // Adiciona seleção ao novo agente
+            document.querySelector(`[onclick="selectAgent('${agentId}')"]`).classList.add('active');
+            
+            // Atualiza informações do agente
+            const agentNames = {
+                'gabriel': 'Gabriel Silva',
+                'humberto': 'Humberto Silva', 
+                'diego': 'Diego Martins',
+                'luna': 'Luna Sales',
+                'iris': 'Iris Mendel',
+                'valen': 'Valen Torres'
+            };
+            
+            document.getElementById('agentName').textContent = agentNames[agentId] || agentId;
+            document.getElementById('agentStatus').textContent = 'Pronto para trabalhar';
+            currentAgent = agentId;
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message || isProcessing) return;
+
+            isProcessing = true;
+            input.value = '';
+
+            // Adiciona mensagem do usuário
+            addMessage(message, 'user');
+            
+            // Atualiza status do agente
+            document.getElementById('agentStatus').textContent = 'Processando sua solicitação...';
+            updateWorkContent('⚡ Analisando...', 'processing');
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        agent: currentAgent
+                    })
+                });
+
+                const data = await response.json();
+                
+                // Adiciona resposta do agente
+                addMessage(data.response, 'agent');
+                
+                // Atualiza área de trabalho
+                document.getElementById('agentStatus').textContent = 'Gerando código e recursos...';
+                updateWorkContent('✅ Concluído!', 'completed');
+                
+            } catch (error) {
+                console.error('Erro ao enviar mensagem:', error);
+                addMessage('Desculpe, ocorreu um erro. Tente novamente.', 'agent');
+                document.getElementById('agentStatus').textContent = 'Erro na comunicação';
+                updateWorkContent('❌ Erro', 'error');
+            }
+
+            isProcessing = false;
+        }
+
+        function addMessage(message, type) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                margin-bottom: 15px;
+                padding: 15px 20px;
+                border-radius: 12px;
+                max-width: 80%;
+                font-size: 14px;
+                line-height: 1.5;
+                ${type === 'user' ? 
+                    'background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green)); color: #000; margin-left: auto; font-weight: 600;' : 
+                    'background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color);'
+                }
+            `;
+            messageDiv.textContent = message;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function updateWorkContent(content, status) {
+            const workContent = document.getElementById('workContent');
+            const colors = {
+                processing: 'var(--accent-cyan)',
+                completed: 'var(--accent-green)', 
+                error: '#ff4757'
+            };
+            
+            workContent.innerHTML = `
+                <div style="text-align: center; color: ${colors[status] || 'var(--text-secondary)'}; margin-top: 50px;">
+                    <div style="font-size: 48px; margin-bottom: 20px;">${content.split(' ')[0]}</div>
+                    <h3>${content}</h3>
+                    <p>IA trabalhando em tempo real</p>
+                </div>
+            `;
+        }
+
+        // Permitir envio com Enter
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Mensagem inicial
+        document.addEventListener('DOMContentLoaded', function() {
+            addMessage('Olá! Como posso ajudá-lo hoje?', 'agent');
+        });
+    </script>
+</body>
+</html>
+        /* === NOCODE Enterprise Layout (ajustes 38%/62%) === */
+        .nocode-mgx-container {
+            display: flex;
+            flex-direction: row;
+            height: calc(100vh - 140px);
+            width: 100%;
+            margin: -4px 0 0 0; /* encostar no menu suspenso */
+            background: transparent;
+            border-radius: 0;
+            overflow: hidden;
+            align-items: stretch;
+            gap: 0;
+            font-size: 0.95em;
+        }
+        /* Esquerda: Chat IA (38%) */
+        .nocode-ia-chat-panel {
+            flex: 0 0 38%;
+            width: 38%;
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 0 12px 10px 0; /* sem padding-top para encostar nas tabs */
+            border-right: 2px solid #00b4d8;
+            overflow: hidden;
+        }
+        .chat-surface {
+            flex: 1 1 auto;
+            min-height: 0;
+            background: #141b2d;
+            border: 1px solid #1f2a44;
+            border-radius: 10px;
+            padding: 14px;
+            overflow-y: auto;
+            color: #e6edf3;
+            font-size: 0.94em;
+        }
+        .chat-surface.drag-over { outline: 2px dashed #00b4d8; outline-offset: -6px; }
+        .chat-composer {
+            position: sticky;
+            bottom: 0;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+            background: #141b2d;
+            border: 1px solid #1f2a44;
+            border-radius: 10px;
+            padding: 10px 12px;
+            z-index: 1;
+        }
+        .composer-textarea {
+            flex: 1 1 auto;
+            min-width: 0;
+            resize: none; /* auto-resize via JS */
+            background: #0f1728;
+            border: 1px solid #284067;
+            color: #e6edf3;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.95em;
+            line-height: 1.4;
+            min-height: 110px; /* maior área inicial */
+            max-height: 340px; /* limite de crescimento */
+        }
+        .composer-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: stretch;
+        }
+        .upload-input { display: none; }
+        .upload-btn {
+            background: #0f1728;
+            color: #9cc4ff;
+            border: 1px solid #284067;
+            border-radius: 8px;
+            padding: 6px 8px;
+            cursor: pointer;
+            font-weight: 700;
+            white-space: nowrap;
+            font-size: 0.85em;
+        }
+        .send-btn {
+            background: #00b4d8;
+            color: #0b1320;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 0.85em;
+        }
+        /* Direita: Agente + Código/Logs (62%) */
+        .nocode-agent-panel {
+            flex: 0 0 62%;
+            width: 62%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            padding: 0 0 10px 12px;
+            border-left: 2px solid #00b4d8;
+            overflow: hidden;
+        }
+        .agent-header {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #141b2d;
+            border: 1px solid #1f2a44;
+            color: #e6edf3;
+            border-radius: 10px;
+            padding: 8px 12px 10px 12px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-size: 0.94em;
+        }
+        .agent-header.thinking .agent-action { color: #ffd600; }
+        .agent-header.thinking::after {
+            content: '';
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #ffd600; display: inline-block; margin-top: 6px;
+            box-shadow: 0 0 0 0 rgba(255,214,0,0.7);
+            animation: pulse 1.3s infinite;
+        }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,214,0,0.6);} 70% { box-shadow: 0 0 0 8px rgba(255,214,0,0);} 100% { box-shadow: 0 0 0 0 rgba(255,214,0,0);} }
+        .agent-header .agent-title {
+            font-weight: 800;
+            color: #e6edf3;
+            font-size: 1.02em;
+        }
+        .agent-header .agent-action {
+            color: #9cc4ff;
+            margin-left: 0;
+            margin-top: 2px;
+            font-weight: 700;
+        }
+        .code-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-bottom: 8px;
+        }
+        .code-btn {
+            background: #0f1728;
+            color: #9cc4ff;
+            border: 1px solid #284067;
+            border-radius: 8px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9em;
+        }
+        .code-surface {
+            flex: 1 1 auto;
+            min-height: 0;
+            background: #0f1428;
+            border: 1px solid #223053;
+            border-radius: 10px;
+            padding: 12px 14px;
+            overflow: auto;
+            color: #e6edf3;
+        }
+        .code-title {
+            color: #63d6ff;
+            font-weight: 800;
+            font-size: 0.9em;
+            margin: 0 0 8px 0;
+        }
+        .code-pre {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 0.86em;
+            white-space: pre;
+            line-height: 1.45;
+            margin: 0;
+        }
+        /* Tabs/menu suspenso: eliminar qualquer espaço entre a última aba e os agentes */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 0;
+            justify-content: flex-start;
+            position: sticky;
+            top: 90px;
+            z-index: 5;
+            background: var(--bg);
+            width: 100%;
+        }
+        .tab {
+            flex: 1 1 0;
+            background: var(--bg-card-light);
+            color: #fff;
+            border: none;
+            outline: none;
+            padding: 10px 0 8px 0;
+            font-size: 0.88em;
+            font-weight: 700;
+            cursor: pointer;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            margin-right: 0;
+            transition: background 0.18s, color 0.18s;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', 'Roboto', Arial, sans-serif;
+            text-shadow: none;
+            box-shadow: 0 2px 8px #00b4d8;
+            text-align: center;
+        }
+        .tab.active {
+            background: var(--bg);
+            color: var(--primary);
+            border-bottom: 2px solid var(--bg);
+            box-shadow: 0 2px 12px #00b4d8;
+        }
+        .tab-content {
+            display: none;
+            background: var(--bg-card-light);
+            border-radius: 0 0 18px 18px;
+            box-shadow: var(--shadow);
+            padding: 0;
+            margin-bottom: 36px;
+            min-height: 320px;
+            animation: fadeIn 0.4s;
+        }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: none; }
+        }
+        /* Menu lateral esquerdo restaurado */
+        .sidebar {
+            position: fixed;
+            top: 90px;
+            left: 0;
+            width: 210px;
+            height: calc(100% - 90px);
+            background: var(--bg-card);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px 0 0 0;
+            box-shadow: 2px 0 12px rgba(0,0,0,0.10);
+            z-index: 10;
+        }
+        .sidebar-nav {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .sidebar-link {
+            color: var(--text);
+            text-decoration: none;
+            padding: 14px 24px;
+            font-weight: 700;
+            border-left: 4px solid transparent;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1.08em;
+            border-radius: 0 16px 16px 0;
+            font-family: 'Inter', 'Roboto', Arial, sans-serif;
+        }
+        .sidebar-link.active, .sidebar-link:hover {
+            background: #1a1f3c;
+            border-left: 4px solid var(--primary);
+            color: var(--primary);
+        }
+        .sidebar-icon {
+            width: 22px; height: 22px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1em;
+        }
+        /* Menu lateral dos agentes: avatares maiores, ocupando toda a lateral */
+        .penguin-menu {
+            position: fixed;
+            top: 90px;
+            right: 0;
+            width: 80px;
+            height: calc(100% - 90px);
+            background: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0;
+            z-index: 8;
+            box-shadow: -2px 0 12px rgba(0,0,0,0.10);
+        }
+        .penguin-agent {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+        .penguin-avatar {
+            width: 52px; height: 52px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,0.10); margin-bottom: 0px; }
+        .penguin-avatar img { width: 48px; height: 48px; border-radius: 50%; image-rendering: crisp-edges; image-rendering: -webkit-optimize-contrast; }
+        .penguin-agent.active .penguin-avatar { box-shadow: 0 0 0 2px var(--primary), 0 2px 8px rgba(0,180,216,0.35); }
+        .penguin-agent.active .penguin-name { color: #63d6ff; }
+        .penguin-name {
+            font-size: 0.78em;
+            color: var(--primary);
+            font-weight: 700;
+            text-align: center;
+            text-shadow: none;
+            font-family: 'Inter', 'Roboto', Arial, sans-serif;
+            letter-spacing: 0.2px;
+        }
+        /* Seletores superiores: fonte menor, mais nítida, sem sombra */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .lang-select, .env-badge, .avatar {
+            background: #2d3756;
+            color: #fff;
+            border: none;
+            border-radius: 16px;
+            padding: 2px 10px;
+            font-size: 0.88em;
+            font-family: 'Inter', 'Roboto', Arial, sans-serif;
+            font-weight: 900;
+            margin-right: 2px;
+            cursor: pointer;
+            box-shadow: 0 1px 4px #00b4d8, 0 1px 4px rgba(0,0,0,0.10);
+            transition: background 0.2s, color 0.2s;
+            text-shadow: none;
+            letter-spacing: 0.5px;
+            height: 26px;
+            min-width: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid #00b4d8;
+        }
+        .lang-select { min-width: 60px; }
+        .env-badge { color: #ffd600; border-color: #ffd600; font-size: 0.88em; }
+        .avatar { font-size: 0.95em; border-color: #fff; }
+        /* Abas/tabs restauradas e refinadas */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 0px;
+            justify-content: flex-start;
+            position: sticky;
+            top: 90px;
+            z-index: 5;
+            background: var(--bg);
+            width: 100%;
+        }
+        .tab {
+            flex: 1 1 0;
+            background: var(--bg-card-light);
+            color: #fff;
+            border: none;
+            outline: none;
+            padding: 10px 0 8px 0;
+            font-size: 0.88em;
+            font-weight: 700;
+            cursor: pointer;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            margin-right: 0px;
+            transition: background 0.18s, color 0.18s;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', 'Roboto', Arial, sans-serif;
+            text-shadow: none;
+            box-shadow: 0 2px 8px #00b4d8;
+            text-align: center;
+        }
+        .tab:last-child {
+            flex-grow: 1;
+        }
+        .tab.active {
+            background: var(--bg);
+            color: var(--primary);
+            border-bottom: 2px solid var(--bg);
+            box-shadow: 0 2px 12px #00b4d8;
+        }
+        .tab-content {
+            display: none;
+            background: var(--bg-card-light);
+            border-radius: 0 0 18px 18px;
+            box-shadow: var(--shadow);
+            padding: 0;
+            margin-bottom: 36px;
+            min-height: 320px;
+            animation: fadeIn 0.4s;
+        }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: none; }
+        }
+        /* Sidebar: não sobrepõe tela principal */
+        .main {
+            margin-left: 210px;
+            margin-right: 80px;
+            padding: 100px 0 0 0;
+            min-height: 100vh;
+            background: var(--bg);
+            position: relative;
+            z-index: 1;
+        }
+        /* KPIs e gráficos refinados */
+        .kpi-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        .kpi {
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 16px 22px;
+            min-width: 180px;
+            max-width: 220px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .kpi-icon { font-size: 1.3em; margin-bottom: 4px; }
+        .kpi-value { font-size: 1.5em; font-weight: 700; color: var(--primary); margin-bottom: 2px; }
+        .kpi-desc { font-size: 0.98em; color: var(--text-secondary); }
+        .charts-panel { display: flex; flex-wrap: wrap; gap: 18px; }
+        .chart-card { background: var(--bg-card); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 18px 8px 18px; flex: 1; min-width: 220px; max-width: 320px; margin-bottom: 12px; }
+        .chart-title { color: #fff; font-size: 1.08em; font-weight: 700; margin-bottom: 8px; text-align: left; }
+        /* Responsividade */
+        @media (max-width: 1200px) {
+            .main { padding: 100px 0 0 0; }
+            .nocode-mgx-container { flex-direction: column; height: auto; min-height: 340px; }
+            .nocode-chat, .nocode-files { padding: 18px 4vw; }
+            .charts-panel { flex-direction: column; gap: 12px; }
+        }
+        @media (max-width: 900px) {
+            .sidebar { width: 50px; }
+            .sidebar-link span { display: none; }
+            .main { margin-left: 50px; margin-right: 50px; padding: 100px 2px 2px 2px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <img class="logo" id="logo" src="/static/jgnext_logo_dark.png" alt="JGNEXT Logo">
+            <div class="brand">
+                <div class="brand-name">JGNEXT</div>
+                <div class="brand-slogan">Liberdade digital e autonomia para negócios</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <select class="lang-select">
+                <option>PT-BR</option>
+                <option>EN</option>
+                <option>ES</option>
+                <option>FR</option>
+                <option>DE</option>
+            </select>
+            <span class="env-badge">PROD</span>
+            <div class="avatar">JG</div>
+        </div>
+    </div>
+    <div class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-link active"><span class="sidebar-icon">🏠</span><span>Painel</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">📊</span><span>KPIs</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">💰</span><span>Finanças</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">🔗</span><span>Integrações</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">⚠️</span><span>Alertas</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">📰</span><span>Notícias</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">⚙️</span><span>Configurações</span></a>
+        </nav>
+    </div>
+    <!-- Menu lateral direito dos agentes reais -->
+    <div class="penguin-menu">
+        <div class="penguin-agent"><div class="penguin-avatar"><img src="/static/penguin1.png"></div><div class="penguin-name">Gabriel</div></div>
+        <div class="penguin-agent"><div class="penguin-avatar"><img src="/static/penguin2.png"></div><div class="penguin-name">Humberto</div></div>
+        <div class="penguin-agent"><div class="penguin-avatar"><img src="/static/penguin3.png"></div><div class="penguin-name">Diego</div></div>
+        <div class="penguin-agent"><div class="penguin-avatar"><img src="/static/penguin4.png"></div><div class="penguin-name">Luna</div></div>
+        <div class="penguin-agent"><div class="penguin-avatar"><img src="/static/penguin5.png"></div><div class="penguin-name">Iris</div></div>
+        <div class="penguin-agent"><div class="penguin-avatar"><img src="/static/penguin6.png"></div><div class="penguin-name">Valen</div></div>
+    </div>
+    <div class="main" id="main">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('nocode')">NOCODE</button>
+            <button class="tab" onclick="showTab('tools')">Ferramentas</button>
+            <button class="tab" onclick="showTab('monitoring')">Monitoramento</button>
+            <button class="tab" onclick="showTab('automation')">Automação</button>
+            <button class="tab" onclick="showTab('reports')">Relatórios</button>
+            <button class="tab" onclick="showTab('analytics')">Analytics</button>
+            <button class="tab" onclick="showTab('charts')">Gráficos</button>
+        </div>
+        <div class="nocode-mgx-container" id="nocode-panel">
+            <!-- Chat IA (esquerda) -->
+            <div class="nocode-ia-chat-panel" aria-label="Chat com IA">
+                <div class="chat-surface" id="chat-history" aria-live="polite" aria-relevant="additions"></div>
+                <form class="chat-composer" aria-label="Enviar mensagem para IA" enctype="multipart/form-data">
+                    <textarea class="composer-textarea" placeholder="Digite sua ação ou prompt para IA... • Arrastar para enviar" aria-label="Mensagem"></textarea>
+                    <div class="composer-actions">
+                        <input id="file-upload" class="upload-input" type="file" multiple aria-label="Anexar arquivos">
+                        <label for="file-upload" class="upload-btn">Anexar</label>
+                        <button type="submit" class="send-btn">Enviar</button>
+                    </div>
+                </form>
+            </div>
+            <!-- Agente em atendimento (direita) -->
+            <div class="nocode-agent-panel" aria-label="Agente em atendimento">
+                <div class="agent-header" id="agent-header">
+                    <span class="agent-title" id="agent-name">—</span>
+                    <span class="agent-action" id="agent-task">—</span>
+                </div>
+                <div class="code-actions">
+                    <button id="btn-copy-selection" class="code-btn" type="button">Copiar seleção</button>
+                    <button id="btn-copy" class="code-btn" type="button">Copiar</button>
+                    <button id="btn-zip" class="code-btn" type="button">Download .zip</button>
+                </div>
+                <div class="code-surface">
+                    <!-- Removido título para manter header central com agente/ação -->
+                    <pre class="code-pre" id="code-output"></pre>
+                </div>
+            </div>
+        </div>
+        <div class="tab-content" id="tab-finance">
+            <div class="panel-title">Finanças e Créditos</div>
+            <div id="finance-metrics"></div>
+        </div>
+        <div class="tab-content" id="tab-kpi">
+            <div class="kpi-panel">
+                <div class="kpi"><span class="kpi-icon">&#128187;</span><strong>Saúde do Sistema</strong><div class="kpi-value" id="kpi-system-health">OK</div><div class="kpi-desc">Status geral dos serviços e infraestrutura</div></div>
+                <div class="kpi"><span class="kpi-icon">&#128100;</span><strong>Usuários Ativos</strong><div class="kpi-value" id="kpi-active-users">0</div><div class="kpi-desc">Usuários logados nas últimas 24h</div></div>
+                <div class="kpi"><span class="kpi-icon">&#128179;</span><strong>Receita Mensal</strong><div class="kpi-value" id="kpi-revenue">R$ 0</div><div class="kpi-desc">Faturamento do mês corrente</div></div>
+                <div class="kpi"><span class="kpi-icon">&#9888;</span><strong>Falhas</strong><div class="kpi-value" id="kpi-failures">0</div><div class="kpi-desc">Falhas críticas detectadas</div></div>
+                <div class="kpi"><span class="kpi-icon">&#128279;</span><strong>APIs Integradas</strong><div class="kpi-value" id="kpi-integrations">0</div><div class="kpi-desc">Integrações ativas no sistema</div></div>
+                <div class="kpi"><span class="kpi-icon">&#128221;</span><strong>Tickets Abertos</strong><div class="kpi-value" id="kpi-tickets">0</div><div class="kpi-desc">Chamados em aberto</div></div>
+                <div class="kpi"><span class="kpi-icon">🖥️</span><strong>CPU (%)</strong><div class="kpi-value" id="kpi-cpu">0</div><div class="kpi-desc">Uso médio de CPU</div></div>
+                <div class="kpi"><span class="kpi-icon">💾</span><strong>Memória (%)</strong><div class="kpi-value" id="kpi-mem">0</div><div class="kpi-desc">Uso médio de memória</div></div>
+                <div class="kpi"><span class="kpi-icon">⏳</span><strong>Jobs em Fila</strong><div class="kpi-value" id="kpi-jobs-queue">0</div><div class="kpi-desc">Jobs aguardando execução</div></div>
+                <div class="kpi"><span class="kpi-icon">⚙️</span><strong>Jobs em Execução</strong><div class="kpi-value" id="kpi-jobs-running">0</div><div class="kpi-desc">Jobs em processamento</div></div>
+                <div class="kpi"><span class="kpi-icon">❌</span><strong>Jobs com Erro</strong><div class="kpi-value" id="kpi-jobs-error">0</div><div class="kpi-desc">Jobs que falharam</div></div>
+                <div class="kpi"><span class="kpi-icon">🔄</span><strong>Req/min</strong><div class="kpi-value" id="kpi-reqmin">0</div><div class="kpi-desc">Requisições por minuto</div></div>
+                <div class="kpi"><span class="kpi-icon">⏱️</span><strong>Uptime</strong><div class="kpi-value" id="kpi-uptime">0d</div><div class="kpi-desc">Tempo online</div></div>
+                <div class="kpi"><span class="kpi-icon">🟢</span><strong>Agentes Online</strong><div class="kpi-value" id="kpi-agents-online">0</div><div class="kpi-desc">Agentes disponíveis</div></div>
+                <div class="kpi"><span class="kpi-icon">🔴</span><strong>Agentes Offline</strong><div class="kpi-value" id="kpi-agents-offline">0</div><div class="kpi-desc">Agentes fora do ar</div></div>
+            </div>
+        </div>
+        <div class="tab-content" id="tab-charts">
+            <div class="charts-panel">
+                <div class="chart-card"><div class="chart-title">Créditos</div><canvas id="creditsChart" height="120"></canvas></div>
+                <div class="chart-card"><div class="chart-title">Performance dos Agentes</div><canvas id="agentsChart" height="120"></canvas></div>
+                <div class="chart-card"><div class="chart-title">Uso de CPU (%)</div><canvas id="cpuChart" height="120"></canvas></div>
+                <div class="chart-card"><div class="chart-title">Uso de Memória (%)</div><canvas id="memChart" height="120"></canvas></div>
+                <div class="chart-card"><div class="chart-title">Jobs em Fila</div><canvas id="jobsQueueChart" height="120"></canvas></div>
+                <div class="chart-card"><div class="chart-title">Jobs com Erro</div><canvas id="jobsErrorChart" height="120"></canvas></div>
+                <div class="chart-card"><div class="chart-title">Requisições/min</div><canvas id="reqMinChart" height="120"></canvas></div>
+                <div class="chart-card"><div class="chart-title">Uptime (dias)</div><canvas id="uptimeChart" height="120"></canvas></div>
+            </div>
+        </div>
+    </div>
+    <script>
+    // Tabs logic
+    function showTab(tab) {
+        document.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+        document.querySelector('.tab[onclick*="' + tab + '"]').classList.add('active');
+        document.getElementById('tab-' + tab).classList.add('active');
+        if(tab === 'finance') loadFinance();
+    }
+    // NOCODE chat logic (mantém nomes reais)
+    function sendNocodeMsg() {
+        const input = document.getElementById('nocode-chat-input');
+        const history = document.getElementById('nocode-chat-history');
+        const resultHistory = document.getElementById('nocode-result-history');
+        if (input.value.trim()) {
+            history.innerHTML += `<div class='nocode-msg user'><div class='nocode-msg-bubble'>${input.value}</div></div>`;
+            setTimeout(() => {
+                history.innerHTML += `<div class='nocode-msg agent'><div class='nocode-msg-bubble'>Resposta simulada da IA para: "${input.value}"</div></div>`;
+                resultHistory.innerHTML += `<div class='nocode-result-msg agent'><div class='nocode-result-bubble'>Código gerado para: "${input.value}"</div></div>`;
+                history.scrollTop = history.scrollHeight;
+                resultHistory.scrollTop = resultHistory.scrollHeight;
+            }, 800);
+            input.value = '';
+        }
+    }
+    // Finance tab logic
+    async function loadFinance() {
+        const el = document.getElementById('finance-metrics');
+        el.innerHTML = '<div>Carregando...</div>';
+        try {
+            const res = await fetch('/api/clients/credits-metrics');
+            const data = await res.json();
+            el.innerHTML = `<div><b>Total de créditos do sistema:</b> ${data.total_credits}</div><div><b>Usuários:</b> ${data.users}</div><div><b>Média de créditos por usuário:</b> ${data.avg_credits_per_user.toFixed(2)}</div>`;
+        } catch(e) {
+            el.innerHTML = '<div>Erro ao carregar dados financeiros.</div>';
+        }
+    }
+    // Simulação de dados para prototipação
+    let allNews = [
+        { title: 'JGNEXT é destaque em inovação SaaS', fonte: 'TechCrunch', data: '2025-08-10', sentimento: 'positivo', resumo: 'Plataforma reconhecida por automação e IA.', acao: 'compartilhar' },
+        { title: 'Falha de integração reportada por cliente', fonte: 'Reclame Aqui', data: '2025-08-09', sentimento: 'negativo', resumo: 'Cliente relata instabilidade em API de pagamentos.', acao: 'investigar' },
+        { title: 'Nova lei de proteção de dados entra em vigor', fonte: 'Gov.br', data: '2025-08-08', sentimento: 'neutro', resumo: 'Mudanças regulatórias podem impactar SaaS.', acao: 'analisar' },
+        { title: 'JGNEXT recebe prêmio internacional', fonte: 'Forbes', data: '2025-08-07', sentimento: 'positivo', resumo: 'Reconhecimento global em automação empresarial.', acao: 'divulgar' }
+    ];
+    function loadDashboard() {
+        // KPIs
+        if(document.getElementById('kpi-system-health')) document.getElementById('kpi-system-health').textContent = 'OK';
+        if(document.getElementById('kpi-active-users')) document.getElementById('kpi-active-users').textContent = '128';
+        if(document.getElementById('kpi-revenue')) document.getElementById('kpi-revenue').textContent = 'R$ 120.000';
+        if(document.getElementById('kpi-failures')) document.getElementById('kpi-failures').textContent = '2';
+        if(document.getElementById('kpi-integrations')) document.getElementById('kpi-integrations').textContent = '27';
+        if(document.getElementById('kpi-tickets')) document.getElementById('kpi-tickets').textContent = '8';
+        if(document.getElementById('kpi-cpu')) document.getElementById('kpi-cpu').textContent = '32';
+        if(document.getElementById('kpi-mem')) document.getElementById('kpi-mem').textContent = '58';
+        if(document.getElementById('kpi-jobs-queue')) document.getElementById('kpi-jobs-queue').textContent = '12';
+        if(document.getElementById('kpi-jobs-running')) document.getElementById('kpi-jobs-running').textContent = '4';
+        if(document.getElementById('kpi-jobs-error')) document.getElementById('kpi-jobs-error').textContent = '1';
+        if(document.getElementById('kpi-reqmin')) document.getElementById('kpi-reqmin').textContent = '210';
+        if(document.getElementById('kpi-uptime')) document.getElementById('kpi-uptime').textContent = '17d';
+        if(document.getElementById('kpi-agents-online')) document.getElementById('kpi-agents-online').textContent = '6';
+        if(document.getElementById('kpi-agents-offline')) document.getElementById('kpi-agents-offline').textContent = '0';
+        // Integrações
+        const integrations = [
+            { nome: 'Stripe', status: 'ativo', tipo: 'Pagamento' },
+            { nome: 'Salesforce', status: 'ativo', tipo: 'CRM' },
+            { nome: 'RD Station', status: 'standby', tipo: 'Marketing' },
+            { nome: 'Google Drive', status: 'ativo', tipo: 'Storage' },
+            { nome: 'ERP Protheus', status: 'erro', tipo: 'ERP' }
+        ];
+        const integrationsList = document.getElementById('integrations-list');
+        if (integrationsList) {
+            integrationsList.innerHTML = '';
+            integrations.forEach(i => {
+                integrationsList.innerHTML += `<div class='integration-item'><span class='integration-status ${i.status}'></span><b>${i.nome}</b> <span style='color:var(--yellow);'>${i.tipo}</span></div>`;
+            });
+        }
+        // Empresas/Clientes
+        const clients = [
+            { nome: 'Empresa Alpha', status: 'ativo', consumo: 'R$ 12.000', tickets: 1 },
+            { nome: 'Empresa Beta', status: 'ativo', consumo: 'R$ 8.500', tickets: 0 },
+            { nome: 'Empresa Gamma', status: 'standby', consumo: 'R$ 2.000', tickets: 2 },
+            { nome: 'Empresa Delta', status: 'inativo', consumo: 'R$ 0', tickets: 0 }
+        ];
+        const clientsList = document.getElementById('clients-list');
+        if (clientsList) {
+            clientsList.innerHTML = '';
+            clients.forEach(c => {
+                clientsList.innerHTML += `<div class='client-item'><span class='client-status ${c.status}'></span><b>${c.nome}</b> <span style='color:var(--yellow);'>Consumo: ${c.consumo}</span> <span class='badge'>Tickets: ${c.tickets}</span></div>`;
+            });
+        }
+        // Notícias externas monitoradas por IA
+        renderNews('all');
+        // Gráficos
+        if (document.getElementById('creditsChart')) {
+            new Chart(document.getElementById('creditsChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Usados', 'Disponível'],
+                    datasets: [{ data: [3200, 6800], backgroundColor: ['#00b4d8', '#232946'] }]
+                },
+                options: { plugins: { legend: { display: true, position: 'bottom', labels: { color: '#fff', font: { family: 'Inter', weight: 'bold', size: 14 } } } }, cutout: '70%', responsive: true }
+            });
+        }
+        if (document.getElementById('agentsChart')) {
+            new Chart(document.getElementById('agentsChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Planejador','Executor','Observador','Comunicador','Comercial','Integrador'],
+                    datasets: [{ label: 'Performance', data: [98,87,92,60,95,0], backgroundColor: '#00b4d8' }]
+                },
+                options: { plugins: { legend: { display: false }, tooltip: { enabled: true, titleColor: '#fff', bodyColor: '#fff', backgroundColor: '#232946' } }, responsive: true, scales: { x: { ticks: { color: '#fff', font: { family: 'Inter', weight: 'bold', size: 13 } } }, y: { ticks: { color: '#fff', font: { family: 'Inter', weight: 'bold', size: 13 } } } } }
+            });
+        }
+        // Gráficos adicionais
+        if (document.getElementById('cpuChart')) {
+            new Chart(document.getElementById('cpuChart').getContext('2d'), {
+                type: 'line',
+                data: { labels: ['00h','04h','08h','12h','16h','20h'], datasets: [{ label: 'CPU (%)', data: [22,28,35,40,32,29], borderColor: '#00b4d8', backgroundColor: 'rgba(0,180,216,0.1)', fill: true }] },
+                options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#fff' } }, y: { ticks: { color: '#fff' } } } }
+            });
+        }
+        if (document.getElementById('memChart')) {
+            new Chart(document.getElementById('memChart').getContext('2d'), {
+                type: 'line',
+                data: { labels: ['00h','04h','08h','12h','16h','20h'], datasets: [{ label: 'Memória (%)', data: [48,52,60,65,58,54], borderColor: '#ffd600', backgroundColor: 'rgba(255,214,0,0.1)', fill: true }] },
+                options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#fff' } }, y: { ticks: { color: '#fff' } } } }
+            });
+        }
+        if (document.getElementById('jobsQueueChart')) {
+            new Chart(document.getElementById('jobsQueueChart').getContext('2d'), {
+                type: 'bar',
+                data: { labels: ['00h','04h','08h','12h','16h','20h'], datasets: [{ label: 'Jobs em Fila', data: [8,10,12,15,13,12], backgroundColor: '#00b4d8' }] },
+                options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#fff' } }, y: { ticks: { color: '#fff' } } } }
+            });
+        }
+        if (document.getElementById('jobsErrorChart')) {
+            new Chart(document.getElementById('jobsErrorChart').getContext('2d'), {
+                type: 'bar',
+                data: { labels: ['00h','04h','08h','12h','16h','20h'], datasets: [{ label: 'Jobs com Erro', data: [0,1,0,2,1,1], backgroundColor: '#d50000' }] },
+                options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#fff' } }, y: { ticks: { color: '#fff' } } } }
+            });
+        }
+        if (document.getElementById('reqMinChart')) {
+            new Chart(document.getElementById('reqMinChart').getContext('2d'), {
+                type: 'line',
+                data: { labels: ['00h','04h','08h','12h','16h','20h'], datasets: [{ label: 'Req/min', data: [120,180,210,250,230,210], borderColor: '#00c853', backgroundColor: 'rgba(0,200,83,0.1)', fill: true }] },
+                options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#fff' } }, y: { ticks: { color: '#fff' } } } }
+            });
+        }
+        if (document.getElementById('uptimeChart')) {
+            new Chart(document.getElementById('uptimeChart').getContext('2d'), {
+                type: 'bar',
+                data: { labels: ['Alex','Maya','Otto','Luna','Nina','Max'], datasets: [{ label: 'Uptime (dias)', data: [17,17,17,17,17,17], backgroundColor: '#ffd600' }] },
+                options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#fff' } }, y: { ticks: { color: '#fff' } } } }
+            });
+        }
+    }
+    function renderNews(filter) {
+        const newsList = document.getElementById('external-news-list');
+        if (!newsList) return;
+        newsList.innerHTML = '';
+        allNews.filter(n => filter === 'all' || n.sentimento === filter).forEach(n => {
+            newsList.innerHTML += `<div class='news-item'>
+                <div class='news-title'>${n.title}</div>
+                <div class='news-meta'>${n.fonte} | ${n.data}<span class='news-sentiment ${n.sentimento}'>${n.sentimento}</span></div>
+                <div>${n.resumo}</div>
+                <div class='news-actions'>
+                    <button>${n.acao.charAt(0).toUpperCase() + n.acao.slice(1)}</button>
+                </div>
+            </div>`;
+        });
+    }
+    function filterNews() {
+        const filter = document.getElementById('news-filter').value;
+        renderNews(filter);
+    }
+    loadDashboard();
+    // Upload/Download logic
+    function handleFileUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+            document.getElementById('file-name').textContent = `Arquivo selecionado: ${file.name}`;
+        } else {
+            document.getElementById('file-name').textContent = '';
+        }
+    }
+    function downloadExample() {
+        const blob = new Blob(["Exemplo de conteúdo para download."], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'exemplo.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+    // Upload de arquivos na tela NOCODE
+    function handleNocodeFileUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+            document.getElementById('nocode-file-name').textContent = `Arquivo selecionado: ${file.name}`;
+        } else {
+            document.getElementById('nocode-file-name').textContent = '';
+        }
+    }
+    </script>
+    <!-- Scripts de suporte: auto-resize, copiar e download -->
+    <script>
+    (function(){
+        // Helpers de seleção do agente
+        const agentNameEl = document.getElementById('agent-name');
+        const agentTaskEl = document.getElementById('agent-task');
+        const penguins = Array.from(document.querySelectorAll('.penguin-agent'));
+        function setActiveAgent(name){
+            if (agentNameEl) agentNameEl.textContent = name || 'Agente';
+        }
+        function setAgentTask(task){
+            if (agentTaskEl) agentTaskEl.textContent = task || '';
+        }
+    function selectPenguin(el){
+            penguins.forEach(p=> p.classList.remove('active'));
+            if (!el) return;
+            el.classList.add('active');
+            const name = el.querySelector('.penguin-name')?.textContent?.trim() || 'Agente';
+            setActiveAgent(name);
+            setAgentTask('Preparando ambiente...');
+        }
+        penguins.forEach(p => p.addEventListener('click', ()=> selectPenguin(p)));
+        // Seleciona o primeiro por padrão
+        if (penguins.length) selectPenguin(penguins[0]);
+
+        const ta = document.querySelector('.composer-textarea');
+        const autoResize = () => { if(!ta) return; ta.style.height = 'auto'; const h = Math.min(320, Math.max(100, ta.scrollHeight)); ta.style.height = h + 'px'; };
+        if (ta) { ta.addEventListener('input', autoResize); autoResize(); }
+
+        const chat = document.getElementById('chat-history');
+        const fileInput = document.getElementById('file-upload');
+        function setDragOver(el, on){ if(!el) return; el.classList[on ? 'add' : 'remove']('drag-over'); }
+        ['dragenter','dragover'].forEach(evt=> chat && chat.addEventListener(evt, e=>{ e.preventDefault(); e.stopPropagation(); setDragOver(chat,true); }));
+        ;['dragleave','dragend','drop'].forEach(evt=> chat && chat.addEventListener(evt, e=>{ e.preventDefault(); e.stopPropagation(); if(evt!=='drop') setDragOver(chat,false); }));
+        chat && chat.addEventListener('drop', e=>{
+            setDragOver(chat,false);
+            const files = e.dataTransfer?.files; if(!files || !files.length || !fileInput) return;
+            const dt = new DataTransfer();
+            // preserva existentes
+            Array.from(fileInput.files || []).forEach(f=> dt.items.add(f));
+            Array.from(files).forEach(f=> dt.items.add(f));
+            fileInput.files = dt.files;
+        });
+
+        const composerForm = document.querySelector('.chat-composer');
+        const chatHistory = document.getElementById('chat-history');
+        const codePre = document.getElementById('code-output');
+        let sessionId = null;
+        let evtSource = null;
+        function ensureStream(){
+            if (!sessionId) return;
+            if (evtSource) return;
+            evtSource = new EventSource(`/api/nocode/stream?session_id=${encodeURIComponent(sessionId)}`);
+            evtSource.addEventListener('chat', (e)=>{
+                const msg = JSON.parse(e.data);
+                const who = msg.role === 'user' ? 'Você' : (msg.agent_name || 'Agente');
+                const bubble = document.createElement('div');
+                bubble.className = 'nocode-msg ' + (msg.role === 'user' ? 'user' : 'agent');
+                bubble.innerHTML = `<div class='nocode-msg-bubble'><b>${who}:</b> ${msg.content}</div>`;
+                chatHistory.appendChild(bubble);
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+            });
+            evtSource.addEventListener('status', (e)=>{
+                const msg = JSON.parse(e.data);
+                setAgentTask(msg.content);
+            });
+            evtSource.addEventListener('log', (e)=>{
+                const msg = JSON.parse(e.data);
+                codePre.textContent += (codePre.textContent ? "\n" : "") + `[${msg.agent_name||'Agente'}] ${msg.content}`;
+                const surface = codePre.parentElement; surface.scrollTop = surface.scrollHeight;
+            });
+        }
+        function detectAgentByText(text){
+            const t = (text||'').toLowerCase();
+            // regras simples por palavras-chave (ajustar conforme personas reais)
+            if (/venda|proposta|comercial|lead|crm|contato/.test(t)) return 'Gabriel';
+            if (/integra(ç|c)ão|api|webhook|stripe|pagamento|checkout/.test(t)) return 'Humberto';
+            if (/relat(ó|o)rio|kpi|gr(á|a)fico|analytics|m(é|e)trica/.test(t)) return 'Diego';
+            if (/conte(ú|u)do|copy|email|social|blog|landing/.test(t)) return 'Luna';
+            if (/(n|m)l|ia|modelo|classifica(ç|c)ão|previs(ã|a)o/.test(t)) return 'Iris';
+            if (/execu(ç|c)ão|implanta(ç|c)ão|orquestra(ç|c)ão|pipeline/.test(t)) return 'Valen';
+            return null;
+        }
+        function selectPenguinByName(name){
+            const el = penguins.find(p=> (p.querySelector('.penguin-name')?.textContent||'').trim().toLowerCase() === (name||'').toLowerCase());
+            if (el) selectPenguin(el);
+        }
+        composerForm && composerForm.addEventListener('submit', async (e)=>{
+            e.preventDefault();
+            const text = (ta?.value||'').trim();
+            // Primeiro tenta detectar pelo backend
+            let routedName = null;
+            try {
+                const res = await fetch('/api/nocode/route-agent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+                if (res.ok) { const j = await res.json(); routedName = j?.agent?.name || null; }
+            } catch(_) {}
+            // Se backend não definiu, usa heurística local
+            const detected = routedName || detectAgentByText(text);
+            if (detected) selectPenguinByName(detected);
+            // estado pensando
+            const header = document.getElementById('agent-header');
+            header && header.classList.add('thinking');
+            const current = agentNameEl?.textContent?.trim() || 'Agente';
+            setAgentTask(`${current} está pensando...`);
+            // Envia chat real (inicia sessão se necessário)
+            try {
+                const res = await fetch('/api/nocode/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, agent: current, session_id: sessionId }) });
+                const j = res.ok ? await res.json() : null;
+                if (j && j.session_id && !sessionId) { sessionId = j.session_id; ensureStream(); }
+            } catch(_) {}
+            // transição para geração
+            setTimeout(()=>{ header && header.classList.remove('thinking'); setAgentTask('Gerando código e recursos...'); }, 900);
+            // Limpa input
+            if (ta) ta.value = '', autoResize();
+        });
+
+        const codeEl = document.getElementById('code-output');
+        const copyBtn = document.getElementById('btn-copy');
+        const copySelBtn = document.getElementById('btn-copy-selection');
+        const zipBtn = document.getElementById('btn-zip');
+
+        if (copyBtn) {
+            copyBtn.addEventListener('click', async () => {
+                try { await navigator.clipboard.writeText(codeEl ? codeEl.textContent : ''); copyBtn.textContent = 'Copiado'; setTimeout(()=> copyBtn.textContent='Copiar', 1200); } catch(e) { console.warn(e); }
+            });
+        }
+        if (copySelBtn) {
+            copySelBtn.addEventListener('click', async ()=>{
+                try {
+                    const sel = window.getSelection().toString();
+                    const txt = sel && sel.trim() ? sel : (codeEl ? codeEl.textContent : '');
+                    await navigator.clipboard.writeText(txt);
+                    copySelBtn.textContent = 'Copiado'; setTimeout(()=> copySelBtn.textContent='Copiar seleção', 1200);
+                } catch(e) { console.warn(e); }
+            });
+        }
+        function downloadBlob(filename, content, mime='text/plain'){
+            const blob = new Blob([content], {type: mime});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
+        }
+        if (zipBtn) {
+            zipBtn.addEventListener('click', async () => {
+                const content = codeEl ? codeEl.textContent : '';
+                if (window.JSZip) {
+                    const zip = new JSZip();
+                    zip.file('code.txt', content || '');
+                    const out = await zip.generateAsync({type:'blob'});
+                    const url = URL.createObjectURL(out);
+                    const a = document.createElement('a'); a.href = url; a.download = 'jgnext_code.zip'; a.click(); URL.revokeObjectURL(url);
+                } else {
+                    downloadBlob('jgnext_code.txt', content || '');
+                }
+            });
+        }
+    })();
+    </script>
+    <!-- Opcional: JSZip para gerar .zip (fallback para .txt se offline) -->
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</body>
+</html>

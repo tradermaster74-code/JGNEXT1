@@ -1,0 +1,346 @@
+﻿
+=================================== ERRORS ====================================
+____________ ERROR collecting jgnext-backend/api/test_checkout.py _____________
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:198: in _new_conn
+    sock = connection.create_connection(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente
+
+The above exception was the direct cause of the following exception:
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:493: in _make_request
+    conn.request(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:494: in request
+    self.endheaders()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:1277: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:1037: in _send_output
+    self.send(msg)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:975: in send
+    self.connect()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:325: in connect
+    self.sock = self._new_conn()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:213: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x0000016D3AA7DE10>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente
+
+The above exception was the direct cause of the following exception:
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py:667: in send
+    resp = conn.urlopen(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\retry.py:519: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+E   urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /api/create-checkout-session (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000016D3AA7DE10>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente'))
+
+During handling of the above exception, another exception occurred:
+jgnext-backend\api\test_checkout.py:9: in <module>
+    response = requests.post("http://127.0.0.1:5000/api/create-checkout-session", json=data)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py:700: in send
+    raise ConnectionError(e, request=request)
+E   requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /api/create-checkout-session (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000016D3AA7DE10>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente'))
+______________ ERROR collecting jgnext-backend/api/test_plans.py ______________
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:198: in _new_conn
+    sock = connection.create_connection(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente
+
+The above exception was the direct cause of the following exception:
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:493: in _make_request
+    conn.request(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:494: in request
+    self.endheaders()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:1277: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:1037: in _send_output
+    self.send(msg)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:975: in send
+    self.connect()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:325: in connect
+    self.sock = self._new_conn()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:213: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x0000016D3B56A9B0>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente
+
+The above exception was the direct cause of the following exception:
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py:667: in send
+    resp = conn.urlopen(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\retry.py:519: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+E   urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /api/plans (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000016D3B56A9B0>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente'))
+
+During handling of the above exception, another exception occurred:
+jgnext-backend\api\test_plans.py:3: in <module>
+    response = requests.get("http://127.0.0.1:5000/api/plans")
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py:73: in get
+    return request("get", url, params=params, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py:700: in send
+    raise ConnectionError(e, request=request)
+E   requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /api/plans (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000016D3B56A9B0>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente'))
+_________________ ERROR collecting jgnext-backend/test_api.py _________________
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:198: in _new_conn
+    sock = connection.create_connection(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente
+
+The above exception was the direct cause of the following exception:
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:493: in _make_request
+    conn.request(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:494: in request
+    self.endheaders()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:1277: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:1037: in _send_output
+    self.send(msg)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:975: in send
+    self.connect()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:325: in connect
+    self.sock = self._new_conn()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:213: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x0000016D3DB2B130>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente
+
+The above exception was the direct cause of the following exception:
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py:667: in send
+    resp = conn.urlopen(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\retry.py:519: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+E   urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /api/login (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000016D3DB2B130>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente'))
+
+During handling of the above exception, another exception occurred:
+jgnext-backend\test_api.py:4: in <module>
+    login = requests.post(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py:700: in send
+    raise ConnectionError(e, request=request)
+E   requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /api/login (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000016D3DB2B130>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente'))
+_______________ ERROR collecting jgnext-backend/test_backend.py _______________
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:198: in _new_conn
+    sock = connection.create_connection(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente
+
+The above exception was the direct cause of the following exception:
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:493: in _make_request
+    conn.request(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:494: in request
+    self.endheaders()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:1277: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:1037: in _send_output
+    self.send(msg)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:975: in send
+    self.connect()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:325: in connect
+    self.sock = self._new_conn()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:213: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x0000016D3DD21A50>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente
+
+The above exception was the direct cause of the following exception:
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py:667: in send
+    resp = conn.urlopen(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\retry.py:519: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+E   urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/chat (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000016D3DD21A50>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente'))
+
+During handling of the above exception, another exception occurred:
+jgnext-backend\test_backend.py:10: in <module>
+    resp = requests.post(f"{BACKEND_URL}/api/chat", json={"message": "Teste de integraþÒo de IA para vendas"})
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py:700: in send
+    raise ConnectionError(e, request=request)
+E   requests.exceptions.ConnectionError: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/chat (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000016D3DD21A50>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente'))
+------------------------------- Captured stdout -------------------------------
+Testando /api/chat...
+________________ ERROR collecting jgnext-backend/test_chat.py _________________
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:198: in _new_conn
+    sock = connection.create_connection(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente
+
+The above exception was the direct cause of the following exception:
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:493: in _make_request
+    conn.request(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:494: in request
+    self.endheaders()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:1277: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:1037: in _send_output
+    self.send(msg)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:975: in send
+    self.connect()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:325: in connect
+    self.sock = self._new_conn()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:213: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x0000016D3DE16EC0>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente
+
+The above exception was the direct cause of the following exception:
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py:667: in send
+    resp = conn.urlopen(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\retry.py:519: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+E   urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/chat (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000016D3DE16EC0>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente'))
+
+During handling of the above exception, another exception occurred:
+jgnext-backend\test_chat.py:4: in <module>
+    response = requests.post(url, json=data)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py:700: in send
+    raise ConnectionError(e, request=request)
+E   requests.exceptions.ConnectionError: HTTPConnectionPool(host='localhost', port=5001): Max retries exceeded with url: /api/chat (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000016D3DE16EC0>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente'))
+______________ ERROR collecting jgnext-backend/test_checkout.py _______________
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:198: in _new_conn
+    sock = connection.create_connection(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\connection.py:73: in create_connection
+    sock.connect(sa)
+E   ConnectionRefusedError: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente
+
+The above exception was the direct cause of the following exception:
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:787: in urlopen
+    response = self._make_request(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:493: in _make_request
+    conn.request(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:494: in request
+    self.endheaders()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:1277: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:1037: in _send_output
+    self.send(msg)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\http\client.py:975: in send
+    self.connect()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:325: in connect
+    self.sock = self._new_conn()
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connection.py:213: in _new_conn
+    raise NewConnectionError(
+E   urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x0000016D3DE87220>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente
+
+The above exception was the direct cause of the following exception:
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py:667: in send
+    resp = conn.urlopen(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\urllib3\util\retry.py:519: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+E   urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /api/create-checkout-session (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000016D3DE87220>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente'))
+
+During handling of the above exception, another exception occurred:
+jgnext-backend\test_checkout.py:9: in <module>
+    response = requests.post("http://127.0.0.1:5000/api/create-checkout-session", json=data)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\adapters.py:700: in send
+    raise ConnectionError(e, request=request)
+E   requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /api/create-checkout-session (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000016D3DE87220>: Failed to establish a new connection: [WinError 10061] Nenhuma conexÒo p¶de ser feita porque a mßquina de destino as recusou ativamente'))
+____________________ ERROR collecting jgnext-backend/tests ____________________
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1050: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1027: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1006: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:688: in _load_unlocked
+    ???
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\_pytest\assertion\rewrite.py:186: in exec_module
+    exec(co, module.__dict__)
+jgnext-backend\tests\conftest.py:7: in <module>
+    from app.main import app
+jgnext-backend\app\__init__.py:4: in <module>
+    from app.config.settings import get_settings
+jgnext-backend\app\config\settings.py:6: in <module>
+    from pydantic import BaseSettings, Field
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\pydantic\__init__.py:426: in __getattr__
+    return _getattr_migration(attr_name)
+C:\Users\lolip\AppData\Local\Programs\Python\Python310\lib\site-packages\pydantic\_migration.py:296: in wrapper
+    raise PydanticImportError(
+E   pydantic.errors.PydanticImportError: `BaseSettings` has been moved to the `pydantic-settings` package. See https://docs.pydantic.dev/2.11/migration/#basesettings-has-moved-to-pydantic-settings for more details.
+E   
+E   For further information visit https://errors.pydantic.dev/2.11/u/import-error
+=========================== short test summary info ===========================
+ERROR jgnext-backend/api/test_checkout.py - requests.exceptions.ConnectionErr...
+ERROR jgnext-backend/api/test_plans.py - requests.exceptions.ConnectionError:...
+ERROR jgnext-backend/test_api.py - requests.exceptions.ConnectionError: HTTPC...
+ERROR jgnext-backend/test_backend.py - requests.exceptions.ConnectionError: H...
+ERROR jgnext-backend/test_chat.py - requests.exceptions.ConnectionError: HTTP...
+ERROR jgnext-backend/test_checkout.py - requests.exceptions.ConnectionError: ...
+ERROR jgnext-backend/tests - pydantic.errors.PydanticImportError: `BaseSettin...
+!!!!!!!!!!!!!!!!!!! Interrupted: 7 errors during collection !!!!!!!!!!!!!!!!!!!
+7 errors in 25.48s

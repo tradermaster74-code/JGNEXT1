@@ -1,0 +1,10 @@
+msgid ""
+msgstr ""
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Welcome to JGNEXT!"
+msgstr "欢迎来到JGNEXT！"
+
+msgid "Login successful."
+msgstr "登录成功。"

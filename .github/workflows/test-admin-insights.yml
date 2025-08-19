@@ -1,0 +1,30 @@
+name: Test Admin Insights
+
+on:
+  push:
+    paths:
+      - 'jgnext-backend/**'
+      - 'src/**'
+  pull_request:
+    paths:
+      - 'jgnext-backend/**'
+      - 'src/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r jgnext-backend/requirements.txt
+          python -m pip install aiosqlite
+      - name: Run admin insights tests
+        run: |
+          python -m pytest jgnext-backend/tests/test_admin_insights.py -q
+          python -m pytest jgnext-backend/tests/test_admin_insights_403.py -q

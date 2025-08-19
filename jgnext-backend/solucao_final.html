@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JGNEXT Chat - Solução Final</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .chat-container {
+            display: flex;
+            height: 80vh;
+        }
+        .sidebar {
+            width: 180px;
+            background: #161b22;
+            padding: 15px;
+            border-radius: 10px 0 0 10px;
+        }
+        .agent-button {
+            display: flex;
+            align-items: center;
+            background: #21262d;
+            border: none;
+            color: #e6edf3;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+        }
+        .agent-button:hover {
+            background: #30363d;
+        }
+        .agent-button.active {
+            background: #388bfd;
+            color: #ffffff;
+        }
+        .agent-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #0d1117;
+            border-left: 1px solid #30363d;
+            border-radius: 0 10px 10px 0;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            border-bottom: 1px solid #30363d;
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 5px;
+            max-width: 80%;
+        }
+        .user-message {
+            background: #1f6feb;
+            color: white;
+            margin-left: auto;
+        }
+        .agent-message {
+            background: #21262d;
+            color: #e6edf3;
+        }
+        .chat-input {
+            display: flex;
+            padding: 15px;
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #30363d;
+            background: #0d1117;
+            color: #e6edf3;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        .chat-input button {
+            padding: 12px 20px;
+            background: #238636;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .chat-input button:hover {
+            background: #2ea043;
+        }
+        .message-meta {
+            font-size: 0.8em;
+            color: #8b949e;
+            margin-bottom: 5px;
+        }
+        .agent-name {
+            font-weight: bold;
+            color: #d2a8ff;
+        }
+        .typing {
+            color: #8b949e;
+            font-style: italic;
+        }
+        .error {
+            background: #da3633;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .status {
+            text-align: center;
+            font-size: 0.9em;
+            color: #8b949e;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>JGNEXT Chat - Sistema com 6 IAs</h1>
+        </div>
+        
+        <div class="chat-container">
+            <div class="sidebar">
+                <button class="agent-button active" data-agent="gabriel">
+                    <img class="agent-avatar" src="https://i.imgur.com/YrCyOAO.png" alt="Gabriel">
+                    Gabriel
+                </button>
+                <button class="agent-button" data-agent="luna">
+                    <img class="agent-avatar" src="https://i.imgur.com/KVOAYoN.png" alt="Luna">
+                    Luna
+                </button>
+                <button class="agent-button" data-agent="humberto">
+                    <img class="agent-avatar" src="https://i.imgur.com/4iTcMJx.png" alt="Humberto">
+                    Humberto
+                </button>
+                <button class="agent-button" data-agent="iris">
+                    <img class="agent-avatar" src="https://i.imgur.com/tRmZ5SU.png" alt="Iris">
+                    Iris
+                </button>
+                <button class="agent-button" data-agent="diego">
+                    <img class="agent-avatar" src="https://i.imgur.com/eQ7FLJY.png" alt="Diego">
+                    Diego
+                </button>
+                <button class="agent-button" data-agent="valen">
+                    <img class="agent-avatar" src="https://i.imgur.com/M0gyOkl.png" alt="Valen">
+                    Valen
+                </button>
+            </div>
+            
+            <div class="chat-area">
+                <div id="chat-messages" class="chat-messages">
+                    <!-- Mensagens serão adicionadas aqui -->
+                    <div class="message agent-message">
+                        <div class="message-meta">
+                            <span class="agent-name">Sistema</span> • Agora
+                        </div>
+                        Bem-vindo ao JGNEXT Chat! Selecione um agente e comece a conversar.
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" id="message-input" placeholder="Digite sua mensagem aqui..." />
+                    <button id="send-button">Enviar</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status">
+            <p id="api-status">API Status: Conectando...</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurações
+            const apiUrl = 'http://127.0.0.1:5001/api/chat';
+            let currentAgent = 'gabriel';
+            
+            // Mapeamento de agentes para modelos de IA
+            const agentModels = {
+                'gabriel': 'OpenAI GPT-3.5',
+                'luna': 'Claude 3',
+                'humberto': 'Groq Llama',
+                'iris': 'Cohere Command',
+                'diego': 'Together AI',
+                'valen': 'HuggingFace'
+            };
+            
+            // Elementos do DOM
+            const chatMessages = document.getElementById('chat-messages');
+            const messageInput = document.getElementById('message-input');
+            const sendButton = document.getElementById('send-button');
+            const apiStatus = document.getElementById('api-status');
+            const agentButtons = document.querySelectorAll('.agent-button');
+            
+            // Selecionar agente
+            agentButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    agentButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    currentAgent = button.getAttribute('data-agent');
+                    
+                    // Mostrar mensagem de troca de agente
+                    addSystemMessage(`Agente alterado para <span class="agent-name">${currentAgent}</span> (${agentModels[currentAgent]}).`);
+                });
+            });
+            
+            // Verificar status da API
+            checkApiStatus();
+            setInterval(checkApiStatus, 10000); // Verificar a cada 10 segundos
+            
+            // Botão de enviar
+            sendButton.addEventListener('click', sendMessage);
+            
+            // Tecla Enter
+            messageInput.addEventListener('keypress', event => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            // Função para verificar status da API
+            function checkApiStatus() {
+                fetch(apiUrl, { method: 'OPTIONS' })
+                    .then(() => {
+                        apiStatus.textContent = 'API Status: Conectado ✅';
+                        apiStatus.style.color = '#3fb950';
+                    })
+                    .catch(() => {
+                        apiStatus.textContent = 'API Status: Desconectado ❌';
+                        apiStatus.style.color = '#da3633';
+                    });
+            }
+            
+            // Função para adicionar mensagem do sistema
+            function addSystemMessage(text) {
+                const div = document.createElement('div');
+                div.className = 'message agent-message';
+                div.innerHTML = `
+                    <div class="message-meta">
+                        <span class="agent-name">Sistema</span> • ${getCurrentTime()}
+                    </div>
+                    ${text}
+                `;
+                chatMessages.appendChild(div);
+                scrollToBottom();
+            }
+            
+            // Função para adicionar mensagem do usuário
+            function addUserMessage(text) {
+                const div = document.createElement('div');
+                div.className = 'message user-message';
+                div.innerHTML = `
+                    <div class="message-meta" style="text-align: right;">
+                        ${getCurrentTime()} • Você
+                    </div>
+                    ${text}
+                `;
+                chatMessages.appendChild(div);
+                scrollToBottom();
+            }
+            
+            // Função para adicionar mensagem do agente
+            function addAgentMessage(agent, text, model) {
+                const div = document.createElement('div');
+                div.className = 'message agent-message';
+                div.innerHTML = `
+                    <div class="message-meta">
+                        <span class="agent-name">${agent}</span> (${model}) • ${getCurrentTime()}
+                    </div>
+                    ${text}
+                `;
+                chatMessages.appendChild(div);
+                scrollToBottom();
+            }
+            
+            // Função para adicionar indicador de digitação
+            function addTypingIndicator(agent) {
+                const div = document.createElement('div');
+                div.className = 'message agent-message typing';
+                div.id = 'typing-indicator';
+                div.innerHTML = `
+                    <div class="message-meta">
+                        <span class="agent-name">${agent}</span> • ${getCurrentTime()}
+                    </div>
+                    <span class="typing">digitando...</span>
+                `;
+                chatMessages.appendChild(div);
+                scrollToBottom();
+                return div;
+            }
+            
+            // Função para enviar mensagem
+            function sendMessage() {
+                const message = messageInput.value.trim();
+                if (!message) return;
+                
+                // Limpar input
+                messageInput.value = '';
+                
+                // Mostrar mensagem do usuário
+                addUserMessage(message);
+                
+                // Agente selecionado atualmente
+                const agent = currentAgent.charAt(0).toUpperCase() + currentAgent.slice(1);
+                const model = agentModels[currentAgent];
+                
+                // Adicionar indicador de digitação
+                const typingIndicator = addTypingIndicator(agent);
+                
+                // Enviar para a API
+                fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        agent: currentAgent
+                    })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erro na API: ' + response.status);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Remover indicador de digitação
+                    typingIndicator.remove();
+                    
+                    // Adicionar resposta do agente
+                    addAgentMessage(agent, data.response, model);
+                })
+                .catch(error => {
+                    // Remover indicador de digitação
+                    typingIndicator.remove();
+                    
+                    console.error('Erro:', error);
+                    
+                    // Resposta de fallback
+                    addAgentMessage(agent, `Olá! Sou o ${agent}, especialista da JGNEXT em ${getSpecialty(currentAgent)}. Como posso ajudar?`, model);
+                    
+                    // Mostrar erro
+                    const div = document.createElement('div');
+                    div.className = 'error';
+                    div.textContent = `Erro de conexão. Verifique se o servidor está rodando em ${apiUrl}`;
+                    chatMessages.appendChild(div);
+                    scrollToBottom();
+                });
+            }
+            
+            // Obter especialidade do agente
+            function getSpecialty(agent) {
+                const specialties = {
+                    'gabriel': 'Integração',
+                    'luna': 'Planejamento',
+                    'humberto': 'Finanças',
+                    'iris': 'Marketing',
+                    'diego': 'Desenvolvimento',
+                    'valen': 'Segurança'
+                };
+                return specialties[agent] || '';
+            }
+            
+            // Obter hora atual
+            function getCurrentTime() {
+                return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+            
+            // Rolar para o final do chat
+            function scrollToBottom() {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Mensagem inicial
+            setTimeout(() => {
+                addAgentMessage(
+                    'Gabriel',
+                    'Olá! Sou o assistente principal da JGNEXT. Como posso ajudar você hoje?',
+                    'OpenAI GPT-3.5'
+                );
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

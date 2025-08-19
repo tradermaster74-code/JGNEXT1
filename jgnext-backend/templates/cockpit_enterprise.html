@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 JGNEXT Cockpit - Enterprise Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1a2332 0%, #2d3748 50%, #1a202c 100%);
+            height: 100vh;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* Layout Principal */
+        .main-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar Esquerda - EXATA da imagem 2 */
+        .sidebar {
+            width: 245px;
+            background: rgba(26, 35, 50, 0.95);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(79, 209, 197, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        /* Logo Section - Como na imagem */
+        .logo-section {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(79, 209, 197, 0.2);
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4fd1c5 0%, #38b2ac 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a202c;
+            box-shadow: 0 4px 15px rgba(79, 209, 197, 0.3);
+        }
+
+        .logo-text {
+            color: #4fd1c5;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-subtitle {
+            color: #a0aec0;
+            font-size: 11px;
+            font-weight: 500;
+            margin-top: -2px;
+        }
+
+        /* Menu Items - Exato da imagem */
+        .menu-items {
+            flex: 1;
+            padding: 10px 0;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            margin: 1px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #a0aec0;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .menu-item:hover {
+            background: rgba(79, 209, 197, 0.1);
+            color: #4fd1c5;
+        }
+
+        .menu-item.active {
+            background: rgba(79, 209, 197, 0.15);
+            color: #4fd1c5;
+            border-right: 3px solid #4fd1c5;
+        }
+
+        .menu-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-icon {
+            font-size: 1em;
+        }
+
+        .menu-arrow {
+            color: #718096;
+            font-size: 0.8em;
+        }
+
+        /* Área Principal */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER SUPERIOR - EXATO DA IMAGEM 2 */
+        .top-header {
+            height: 120px;
+            background: rgba(26, 35, 50, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(79, 209, 197, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+        /* Logo Principal no Header - IMAGEM 2 */
+        .main-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .main-logo-circle {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4fd1c5 0%, #38b2ac 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a202c;
+            box-shadow: 0 4px 15px rgba(79, 209, 197, 0.3);
+        }
+
+        .main-title {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-title h1 {
+            color: #4fd1c5;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+
+        .main-title p {
+            color: #a0aec0;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* Agentes Container - Centro */
+        .agents-container {
+            display: flex;
+            gap: 15px;
+            flex: 1;
+            justify-content: center;
+            margin: 0 30px;
+        }
+
+        .agent-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 14px;
+            background: rgba(45, 55, 72, 0.6);
+            border: 2px solid rgba(79, 209, 197, 0.4);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            min-width: 95px;
+        }
+
+        .agent-card.active {
+            border-color: #4fd1c5;
+            background: rgba(79, 209, 197, 0.1);
+        }
+
+        .agent-card:hover {
+            transform: translateY(-2px);
+            border-color: #4fd1c5;
+        }
+
+        .agent-photo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-bottom: 6px;
+            border: 2px solid rgba(79, 209, 197, 0.5);
+            overflow: hidden;
+        }
+
+        .agent-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .agent-name {
+            font-size: 0.7em;
+            font-weight: 700;
+            color: #e2e8f0;
+            text-align: center;
+            line-height: 1.1;
+            margin-bottom: 2px;
+        }
+
+        .agent-role {
+            font-size: 0.6em;
+            color: #a0aec0;
+            text-align: center;
+            line-height: 1;
+        }
+
+        /* Notificação */
+        .notification {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+        }
+
+        /* Content Area - Abaixo do header */
+        .content-area {
+            flex: 1;
+            display: flex;
+        }
+
+        /* Chat Area - Esquerda */
+        .chat-area {
+            flex: 1;
+            background: rgba(26, 35, 50, 0.7);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Chat Header */
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(79, 209, 197, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-title {
+            color: #4fd1c5;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .chat-subtitle {
+            color: #a0aec0;
+            font-size: 14px;
+            margin-left: auto;
+        }
+
+        /* Messages Area */
+        .messages-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            background: rgba(45, 55, 72, 0.8);
+            border-radius: 15px;
+            padding: 15px;
+            border-left: 3px solid #4fd1c5;
+        }
+
+        .message-author {
+            font-size: 0.85em;
+            font-weight: 700;
+            color: #4fd1c5;
+            margin-bottom: 8px;
+        }
+
+        .message-time {
+            color: #718096;
+            font-weight: 500;
+            font-size: 0.8em;
+            margin-left: 5px;
+        }
+
+        .message-text {
+            color: #e2e8f0;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .system-message {
+            background: rgba(226, 135, 67, 0.15);
+            border-left: 3px solid #e28743;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .system-label {
+            color: #e28743;
+            font-size: 0.75em;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .system-text {
+            color: #a0aec0;
+            font-size: 0.85em;
+        }
+
+        /* User Input */
+        .user-response {
+            background: rgba(79, 209, 197, 0.1);
+            border: 1px solid rgba(79, 209, 197, 0.3);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin: 10px 0;
+        }
+
+        .user-label {
+            color: #4fd1c5;
+            font-size: 0.7em;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .user-text {
+            color: #e2e8f0;
+            font-size: 0.85em;
+        }
+
+        /* Suggestion Bubbles */
+        .suggestions {
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .suggestion-bubble {
+            background: rgba(45, 55, 72, 0.6);
+            border: 1px solid rgba(79, 209, 197, 0.3);
+            border-radius: 20px;
+            padding: 10px 16px;
+            color: #e2e8f0;
+            font-size: 0.8em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .suggestion-bubble:hover {
+            background: rgba(79, 209, 197, 0.1);
+            border-color: #4fd1c5;
+        }
+
+        /* Input Area */
+        .input-area {
+            padding: 20px;
+            border-top: 1px solid rgba(79, 209, 197, 0.2);
+            background: rgba(26, 35, 50, 0.9);
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .message-input {
+            flex: 1;
+            background: rgba(45, 55, 72, 0.8);
+            border: 1px solid rgba(79, 209, 197, 0.3);
+            border-radius: 15px;
+            padding: 12px 16px;
+            color: #e2e8f0;
+            font-size: 0.9em;
+            resize: vertical;
+            min-height: 45px;
+            max-height: 120px;
+        }
+
+        .message-input::placeholder {
+            color: #718096;
+        }
+
+        .send-button {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #4fd1c5 0%, #38b2ac 100%);
+            border: none;
+            border-radius: 50%;
+            color: #1a202c;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .send-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(79, 209, 197, 0.4);
+        }
+
+        /* Work Area - Direita */
+        .work-area {
+            width: 320px;
+            background: rgba(45, 55, 72, 0.3);
+            border-left: 1px solid rgba(79, 209, 197, 0.2);
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .work-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4fd1c5 0%, #38b2ac 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a202c;
+            font-size: 35px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(79, 209, 197, 0.3);
+        }
+
+        .work-title {
+            color: #e2e8f0;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .work-subtitle {
+            color: #a0aec0;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .work-description {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 250px;
+        }
+
+        /* Status Indicator */
+        .status-indicator {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #48bb78;
+            border-radius: 50%;
+            border: 2px solid rgba(26, 35, 50, 0.9);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .agents-container {
+                gap: 10px;
+                margin: 0 15px;
+            }
+            
+            .agent-card {
+                min-width: 80px;
+                padding: 8px 10px;
+            }
+            
+            .agent-photo {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .main-title h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Sidebar Esquerda -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo-circle">G</div>
+                <div>
+                    <div class="logo-text">JGNEXT</div>
+                    <div class="logo-subtitle">Inteligência, Automação e<br>Resultados</div>
+                </div>
+            </div>
+            
+            <div class="menu-items">
+                <div class="menu-item active">
+                    <div class="menu-left">
+                        <span class="menu-icon">🔗</span>
+                        <span>NOCODE Interface</span>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <span class="menu-icon">📊</span>
+                        <span>Monitoramento Geral</span>
+                    </div>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <span class="menu-icon">👥</span>
+                        <span>Agentes IA</span>
+                    </div>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <span class="menu-icon">👨‍💼</span>
+                        <span>Gestão de Clientes</span>
+                    </div>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <span class="menu-icon">💰</span>
+                        <span>Financeiro Avançado</span>
+                    </div>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <span class="menu-icon">🧠</span>
+                        <span>IA & Créditos</span>
+                    </div>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <span class="menu-icon">💬</span>
+                        <span>Chat Profissional</span>
+                    </div>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <span class="menu-icon">⭐</span>
+                        <span>Qualidade & SLA</span>
+                    </div>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <span class="menu-icon">🔧</span>
+                        <span>Infraestrutura</span>
+                    </div>
+                    <span class="menu-arrow">▼</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área Principal -->
+        <div class="main-content">
+            <!-- HEADER SUPERIOR - EXATO DA IMAGEM 2 -->
+            <div class="top-header">
+                <!-- Logo Principal -->
+                <div class="main-logo">
+                    <div class="main-logo-circle">G</div>
+                    <div class="main-title">
+                        <h1>JGNEXT</h1>
+                        <p>Inteligência, Automação e Resultados</p>
+                    </div>
+                </div>
+                
+                <!-- Agentes no Centro -->
+                <div class="agents-container">
+                    <div class="agent-card active" data-agent="gabriel">
+                        <div class="agent-photo">
+                            <img src="/static/penguin1.png" alt="Gabriel Silva">
+                        </div>
+                        <div class="agent-name">Gabriel Silva</div>
+                        <div class="agent-role">Integrador</div>
+                        <div class="status-indicator"></div>
+                    </div>
+                    
+                    <div class="agent-card" data-agent="humberto">
+                        <div class="agent-photo">
+                            <img src="/static/penguin2.png" alt="Humberto Silva">
+                        </div>
+                        <div class="agent-name">Humberto Silva</div>
+                        <div class="agent-role">Financeiro</div>
+                        <div class="status-indicator"></div>
+                    </div>
+                    
+                    <div class="agent-card" data-agent="luna">
+                        <div class="agent-photo">
+                            <img src="/static/penguin3.png" alt="Luna Salles">
+                        </div>
+                        <div class="agent-name">Luna Salles</div>
+                        <div class="agent-role">Planejadora</div>
+                        <div class="status-indicator"></div>
+                    </div>
+                    
+                    <div class="agent-card" data-agent="iris">
+                        <div class="agent-photo">
+                            <img src="/static/penguin4.png" alt="Iris Mendel">
+                        </div>
+                        <div class="agent-name">Iris Mendel</div>
+                        <div class="agent-role">Marketing</div>
+                        <div class="status-indicator"></div>
+                    </div>
+                    
+                    <div class="agent-card" data-agent="diego">
+                        <div class="agent-photo">
+                            <img src="/static/penguin5.png" alt="Diego Martins">
+                        </div>
+                        <div class="agent-name">Diego Martins</div>
+                        <div class="agent-role">Executor</div>
+                        <div class="status-indicator"></div>
+                    </div>
+                    
+                    <div class="agent-card" data-agent="valen">
+                        <div class="agent-photo">
+                            <img src="/static/penguin6.png" alt="Valen Torres">
+                        </div>
+                        <div class="agent-name">Valen Torres</div>
+                        <div class="agent-role">Segurança</div>
+                        <div class="status-indicator"></div>
+                    </div>
+                </div>
+                
+                <!-- Notificação -->
+                <div class="notification">🔔</div>
+            </div>
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Chat Area -->
+                <div class="chat-area">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <span class="chat-title">💬 Chat Inteligente</span>
+                        <span class="chat-subtitle">Seleção Automática</span>
+                    </div>
+                    
+                    <!-- Messages -->
+                    <div class="messages-area">
+                        <div class="message">
+                            <div class="message-author">Gabriel Silva <span class="message-time">10:59</span></div>
+                            <div class="message-text">Olá! Sou Gabriel Silva, especialista em integrações e automação. Posso fazer um diagnóstico rápido do seu cenário atual sem compromisso. Em 30 minutos você vai entender exatamente como podemos transformar sua operação. Quando seria um bom momento para conversarmos?</div>
+                        </div>
+                        
+                        <div class="user-response">
+                            <div class="user-label">Você • 11:02</div>
+                            <div class="user-text">boa tarde</div>
+                        </div>
+                        
+                        <div class="system-message">
+                            <div class="system-label">Sistema • 11:03</div>
+                            <div class="system-text">Erro de conexão. Verifique sua internet e tente novamente</div>
+                        </div>
+                        
+                        <div class="user-response">
+                            <div class="user-label">Você • 11:05</div>
+                            <div class="user-text">bom dia</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Suggestions -->
+                    <div class="suggestions">
+                        <div class="suggestion-bubble">
+                            Como integrar meu sistema com APIs externas?
+                        </div>
+                        <div class="suggestion-bubble">
+                            Quais são as melhores práticas para webhooks seguros?
+                        </div>
+                    </div>
+                    
+                    <!-- Input Area -->
+                    <div class="input-area">
+                        <div class="input-container">
+                            <textarea class="message-input" placeholder="Digite sua solicitação aqui... 
+Exemplos: Criar dashboard • Integrar CRM • Desenvolver landing page • Configurar backup • Análise de dados • Automação"></textarea>
+                            <button class="send-button">▶</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Work Area -->
+                <div class="work-area">
+                    <div class="work-icon">🚀</div>
+                    <div class="work-title">Área de Trabalho da IA</div>
+                    <div class="work-subtitle">Pronto para trabalhar</div>
+                    <div class="work-description">Aqui você verá a IA trabalhando em tempo real quando enviar uma solicitação no chat.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Agent switching functionality
+        document.querySelectorAll('.agent-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.agent-card').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Send message functionality
+        document.querySelector('.send-button').addEventListener('click', function() {
+            const input = document.querySelector('.message-input');
+            if (input.value.trim()) {
+                // Add message to chat (placeholder functionality)
+                console.log('Message sent:', input.value);
+                input.value = '';
+            }
+        });
+
+        // Suggestion bubbles functionality
+        document.querySelectorAll('.suggestion-bubble').forEach(bubble => {
+            bubble.addEventListener('click', function() {
+                document.querySelector('.message-input').value = this.textContent.trim();
+            });
+        });
+
+        // Enter key to send
+        document.querySelector('.message-input').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                document.querySelector('.send-button').click();
+            }
+        });
+    </script>
+</body>
+</html>

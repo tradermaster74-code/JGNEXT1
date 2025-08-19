@@ -1,0 +1,12 @@
+Alembic migrations directory for JGNEXT backend.
+
+Commands (PowerShell):
+- Set DATABASE_URL before running migrations.
+  Example:
+    $env:DATABASE_URL = "postgresql://user:pass@localhost:5432/jgnext"
+
+- Create migration:
+    alembic revision --autogenerate -m "init"
+
+- Apply migrations:
+    alembic upgrade head

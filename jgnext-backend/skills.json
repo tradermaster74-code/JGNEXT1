@@ -1,0 +1,61 @@
+{
+  "skills": [
+    {
+      "name": "Criar Página Web",
+      "description": "Criação automática de páginas web e landing pages.",
+      "endpoint": "/api/marketing/create-web-page",
+      "enabled": true
+    },
+    {
+      "name": "Criar Logotipo",
+      "description": "Geração automática de logotipos para marcas e projetos.",
+      "endpoint": "/api/marketing/create-logo",
+      "enabled": true
+    },
+    {
+      "name": "Gerar Conteúdo",
+      "description": "Criação de textos, posts e artigos para marketing digital.",
+      "endpoint": "/api/marketing/generate-content",
+      "enabled": true
+    },
+    {
+      "name": "Agendar Post em Redes Sociais",
+      "description": "Automação de postagens em redes sociais.",
+      "endpoint": "/api/marketing/schedule-social-post",
+      "enabled": true
+    },
+    {
+      "name": "Enviar E-mail Marketing",
+      "description": "Envio automatizado de campanhas de e-mail marketing.",
+      "endpoint": "/api/marketing/send-email",
+      "enabled": true
+    },
+    {
+      "name": "Enviar Mensagem WhatsApp",
+      "description": "Envio automatizado de mensagens via WhatsApp.",
+      "endpoint": "/api/marketing/send-whatsapp",
+      "enabled": true
+    },
+    {
+      "name": "Navegação Web Inteligente",
+      "description": "Acesso e análise automática de sites para coleta de dados.",
+      "endpoint": "/api/marketing/web-navigation",
+      "enabled": true
+    },
+    {"name": "Análise de SEO", "description": "Análise automática de SEO para páginas e sites.", "endpoint": "/api/marketing/seo-analysis", "enabled": true},
+    {"name": "Geração de Relatórios de Marketing", "description": "Criação automática de relatórios de desempenho de campanhas.", "endpoint": "/api/marketing/generate-report", "enabled": true},
+    {"name": "Monitoramento de Mídias Sociais", "description": "Monitoramento em tempo real de menções e engajamento.", "endpoint": "/api/marketing/social-monitoring", "enabled": true},
+    {"name": "Criar Campanha Google Ads", "description": "Criação e automação de campanhas no Google Ads.", "endpoint": "/api/marketing/google-ads", "enabled": true},
+    {"name": "Criar Campanha Facebook Ads", "description": "Criação e automação de campanhas no Facebook Ads.", "endpoint": "/api/marketing/facebook-ads", "enabled": true},
+    {"name": "Geração de Imagens com IA", "description": "Criação de imagens promocionais usando inteligência artificial.", "endpoint": "/api/marketing/ai-image", "enabled": true},
+    {"name": "Pesquisa de Palavras-chave", "description": "Pesquisa automática de palavras-chave para SEO e Ads.", "endpoint": "/api/marketing/keyword-research", "enabled": true},
+    {"name": "Encurtador de Links", "description": "Geração de links curtos para campanhas e rastreamento.", "endpoint": "/api/marketing/url-shortener", "enabled": true},
+    {"name": "Agendamento de Reuniões", "description": "Automação do agendamento de reuniões com leads e clientes.", "endpoint": "/api/marketing/schedule-meeting", "enabled": true},
+    {"name": "Integração com CRM", "description": "Integração e automação com sistemas de CRM.", "endpoint": "/api/marketing/crm-integration", "enabled": true},
+    {"name": "Geração de Landing Pages Avançadas", "description": "Criação de landing pages com recursos avançados.", "endpoint": "/api/marketing/advanced-landing-page", "enabled": true},
+    {"name": "Análise de Concorrentes", "description": "Análise automática de concorrentes e benchmarking.", "endpoint": "/api/marketing/competitor-analysis", "enabled": true},
+    {"name": "Geração de Vídeos Promocionais", "description": "Criação automática de vídeos para campanhas.", "endpoint": "/api/marketing/ai-video", "enabled": true},
+    {"name": "Chatbot para Atendimento", "description": "Implantação de chatbot para atendimento automático.", "endpoint": "/api/marketing/chatbot", "enabled": true},
+    {"name": "Envio de Push Notifications", "description": "Envio automatizado de notificações push para usuários.", "endpoint": "/api/marketing/push-notification", "enabled": true}
+  ]
+}

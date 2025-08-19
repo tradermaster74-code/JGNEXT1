@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JGNEXT AI Studio - Smart Routing Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --dark: #343a40;
+            --light: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .smart-badge {
+            background: linear-gradient(45deg, var(--success), #20c997);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .status-panel {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--success);
+            color: white;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr 350px;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .complexity-levels {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .complexity-item {
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 5px solid;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .complexity-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .complexity-basic {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-left-color: var(--success);
+        }
+
+        .complexity-intermediate {
+            background: linear-gradient(135deg, #cce7ff, #b3d9ff);
+            border-left-color: var(--info);
+        }
+
+        .complexity-advanced {
+            background: linear-gradient(135deg, #fff3cd, #ffe69c);
+            border-left-color: var(--warning);
+        }
+
+        .complexity-expert {
+            background: linear-gradient(135deg, #f8d7da, #f1b0b7);
+            border-left-color: var(--danger);
+        }
+
+        .complexity-premium {
+            background: linear-gradient(135deg, #e2e3e5, #d6d8db);
+            border-left-color: var(--dark);
+        }
+
+        .complexity-info h4 {
+            color: var(--dark);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .complexity-info p {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .complexity-providers {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .provider-badge {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .provider-groq { background: #ff6b6b; }
+        .provider-cohere { background: #3742fa; }
+        .provider-huggingface { background: #ffa502; }
+        .provider-together { background: #7bed9f; }
+        .provider-openai { background: #70a1ff; }
+        .provider-anthropic { background: #ff4757; }
+
+        .chat-interface {
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .routing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.ai {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            line-height: 1.5;
+            word-wrap: break-word;
+            position: relative;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .message.ai .message-content {
+            background: white;
+            color: var(--dark);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .routing-info {
+            position: absolute;
+            top: -20px;
+            left: 0;
+            font-size: 10px;
+            color: #666;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2px 8px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .chat-input-area {
+            padding: 20px;
+            background: white;
+            border-radius: 0 0 15px 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .complexity-selector {
+            padding: 8px 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 20px;
+            font-size: 12px;
+            background: white;
+            min-width: 120px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+        }
+
+        .send-btn {
+            padding: 12px 25px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .stats-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .economy-tracker {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--success);
+        }
+
+        .economy-tracker h4 {
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+
+        .savings-meter {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .savings-fill {
+            height: 100%;
+            background: linear-gradient(45deg, var(--success), #20c997);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .provider-usage {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .provider-usage-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        .usage-bar {
+            width: 60px;
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .usage-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            z-index: 10000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        .notification.info {
+            background: var(--info);
+        }
+
+        @media (max-width: 1400px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .status-panel {
+                flex-wrap: wrap;
+            }
+
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div>
+                    <h1>
+                        <i class="fas fa-robot"></i> JGNEXT AI Studio
+                        <span class="smart-badge">🎯 SMART ROUTING</span>
+                    </h1>
+                    <p>Dashboard No-Code com Roteamento Inteligente por Complexidade</p>
+                </div>
+                <div class="status-panel">
+                    <div class="status-item">
+                        <i class="fas fa-circle"></i>
+                        <span id="statusText">ONLINE</span>
+                    </div>
+                    <div class="status-item" style="background: var(--warning);">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span id="savingsText">$0.00 economizado</span>
+                    </div>
+                    <div class="status-item" style="background: var(--info);">
+                        <i class="fas fa-percentage"></i>
+                        <span id="freePercentage">0% gratuito</span>
+                    </div>
+                    <div class="status-item" style="background: var(--success);">
+                        <i class="fas fa-brain"></i>
+                        <span id="totalRequests">0 requests</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard-grid">
+            <!-- Complexity Levels Panel -->
+            <div class="card">
+                <h3><i class="fas fa-layer-group"></i> Níveis de Complexidade</h3>
+                <div class="complexity-levels">
+                    <div class="complexity-item complexity-basic" onclick="selectComplexity('basic')">
+                        <div class="complexity-info">
+                            <h4>🟢 BÁSICO</h4>
+                            <p>Conversas simples, saudações</p>
+                            <div class="complexity-providers">
+                                <span class="provider-badge provider-groq">GROQ</span>
+                                <span class="provider-badge provider-huggingface">HF</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="complexity-item complexity-intermediate" onclick="selectComplexity('intermediate')">
+                        <div class="complexity-info">
+                            <h4>🔵 INTERMEDIÁRIO</h4>
+                            <p>Explicações, tutoriais, códigos simples</p>
+                            <div class="complexity-providers">
+                                <span class="provider-badge provider-groq">GROQ</span>
+                                <span class="provider-badge provider-cohere">COHERE</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="complexity-item complexity-advanced" onclick="selectComplexity('advanced')">
+                        <div class="complexity-info">
+                            <h4>🟡 AVANÇADO</h4>
+                            <p>Estratégias, análises, códigos complexos</p>
+                            <div class="complexity-providers">
+                                <span class="provider-badge provider-together">TOGETHER</span>
+                                <span class="provider-badge provider-groq">GROQ</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="complexity-item complexity-expert" onclick="selectComplexity('expert')">
+                        <div class="complexity-info">
+                            <h4>🔴 EXPERT</h4>
+                            <p>Arquiteturas, sistemas complexos</p>
+                            <div class="complexity-providers">
+                                <span class="provider-badge provider-openai">OPENAI</span>
+                                <span class="provider-badge provider-anthropic">CLAUDE</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="complexity-item complexity-premium" onclick="selectComplexity('premium')">
+                        <div class="complexity-info">
+                            <h4>⚫ PREMIUM</h4>
+                            <p>Consultoria estratégica, máxima qualidade</p>
+                            <div class="complexity-providers">
+                                <span class="provider-badge provider-anthropic">CLAUDE</span>
+                                <span class="provider-badge provider-openai">GPT-4</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="card">
+                <div class="chat-interface">
+                    <div class="chat-header">
+                        <div>
+                            <h3><i class="fas fa-comments"></i> Chat Inteligente</h3>
+                            <p>Sistema detecta automaticamente a complexidade</p>
+                        </div>
+                        <div class="routing-indicator">
+                            <i class="fas fa-route"></i>
+                            <span id="routingMode">AUTO</span>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai">
+                            <div class="message-content">
+                                <div class="routing-info">GROQ - BÁSICO - GRÁTIS</div>
+                                👋 Olá! Sou sua assistente de IA com **roteamento inteligente**. 
+                                
+                                🎯 **Como funciona:**
+                                • **Análise automática** da complexidade da sua mensagem
+                                • **Seleção inteligente** da melhor IA para a tarefa
+                                • **Priorização de serviços gratuitos** sempre que possível
+                                • **Fallback automático** se uma IA falhar
+                                
+                                💡 **Exemplos:**
+                                • "Oi" → Groq (Básico - Grátis)
+                                • "Explique machine learning" → Groq (Intermediário - Grátis)  
+                                • "Estratégia de marketing" → Together AI (Avançado)
+                                • "Arquitetura de software" → OpenAI (Expert)
+                                
+                                Digite sua mensagem e veja o roteamento em ação! 🚀
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <div class="input-group">
+                            <select id="complexitySelector" class="complexity-selector">
+                                <option value="auto">🎯 Auto (Recomendado)</option>
+                                <option value="basic">🟢 Básico</option>
+                                <option value="intermediate">🔵 Intermediário</option>
+                                <option value="advanced">🟡 Avançado</option>
+                                <option value="expert">🔴 Expert</option>
+                                <option value="premium">⚫ Premium</option>
+                            </select>
+                            <input type="text" 
+                                   id="chatInput" 
+                                   class="chat-input" 
+                                   placeholder="Digite sua mensagem... (Ex: 'Crie um plano de marketing completo')"
+                                   onkeypress="handleEnterKey(event)">
+                            <button id="sendBtn" class="send-btn" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i> Enviar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats and Economy Panel -->
+            <div class="card">
+                <h3><i class="fas fa-chart-line"></i> Economia & Stats</h3>
+                <div class="stats-panel">
+                    <div class="economy-tracker">
+                        <h4><i class="fas fa-piggy-bank"></i> Economia em Tempo Real</h4>
+                        <div class="savings-meter">
+                            <div class="savings-fill" id="savingsMeter"></div>
+                        </div>
+                        <p>Sessão: $<span id="sessionSavings">0.00</span></p>
+                        <p>Meta anual: $4,416.00</p>
+                        <p>Projeção: $<span id="projectedSavings">0.00</span>/ano</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalRequestsStat">0</div>
+                        <div class="stat-label">Total de Requests</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number" id="freePercentageStat">0%</div>
+                        <div class="stat-label">Uso Gratuito</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number" id="efficiencyScore">EXCELENTE</div>
+                        <div class="stat-label">Eficiência</div>
+                    </div>
+                    
+                    <div style="background: var(--light); padding: 15px; border-radius: 15px;">
+                        <h4 style="margin-bottom: 15px;"><i class="fas fa-chart-bar"></i> Uso por Provider</h4>
+                        <div class="provider-usage" id="providerUsage">
+                            <!-- Será preenchido dinamicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuração global
+        const CONFIG = {
+            apiBase: 'http://localhost:5000/api',
+            conversationId: 'smart-dashboard-' + Date.now(),
+            routingMode: 'auto'
+        };
+
+        // Inicializar dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDashboard();
+            checkAPIHealth();
+            updateStats();
+        });
+
+        function initializeDashboard() {
+            console.log('🎯 JGNEXT AI Studio - Smart Routing Dashboard inicializado');
+            
+            // Exemplos de complexidade
+            const examples = [
+                { level: 'basic', text: 'Oi, como vai?', provider: 'Groq (Grátis)' },
+                { level: 'intermediate', text: 'Explique machine learning', provider: 'Groq (Grátis)' },
+                { level: 'advanced', text: 'Estratégia de marketing completa', provider: 'Together AI' },
+                { level: 'expert', text: 'Arquitetura de microserviços', provider: 'OpenAI GPT-4' },
+                { level: 'premium', text: 'Consultoria estratégica', provider: 'Anthropic Claude' }
+            ];
+            
+            // Mostrar exemplos no console
+            console.log('📝 Exemplos de roteamento:', examples);
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            const sendBtn = document.getElementById('sendBtn');
+            const routingMode = CONFIG.routingMode;
+            
+            // Adicionar mensagem do usuário
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Desabilitar botão
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processando...';
+
+            try {
+                // Primeiro, analisar a complexidade se for auto
+                let analysisInfo = null;
+                if (routingMode === 'auto') {
+                    const analysisResponse = await fetch(`${CONFIG.apiBase}/analyze`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: message })
+                    });
+                    
+                    const analysisData = await analysisResponse.json();
+                    if (analysisData.status === 'success') {
+                        analysisInfo = analysisData.analysis;
+                        showNotification(`🎯 Detectado: ${analysisInfo.detected_complexity.toUpperCase()} → ${analysisInfo.recommended_provider.toUpperCase()}`, 'info');
+                    }
+                }
+
+                // Enviar mensagem
+                const response = await fetch(`${CONFIG.apiBase}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: message,
+                        conversation_id: CONFIG.conversationId,
+                        provider: 'auto',
+                        force_free: true
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    // Adicionar resposta com informações de roteamento
+                    const routingInfo = data.routing_info;
+                    const routingText = `${routingInfo.recommended_provider.toUpperCase()} - ${routingInfo.detected_complexity.toUpperCase()} - ${routingInfo.estimated_cost}`;
+                    
+                    addMessage(data.response, 'ai', routingText);
+                    
+                    // Atualizar estatísticas
+                    updateStatsFromResponse(data.session_stats);
+                    
+                    showNotification('✅ Resposta recebida!', 'success');
+                } else {
+                    addMessage(`❌ Erro: ${data.error}`, 'ai');
+                    showNotification('❌ Erro na solicitação', 'error');
+                }
+
+            } catch (error) {
+                console.error('Erro:', error);
+                addMessage('🔴 Erro de conexão. Verifique se a API está rodando.', 'ai');
+                showNotification('🔴 Erro de conexão', 'error');
+            }
+
+            // Reabilitar botão
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar';
+        }
+
+        function addMessage(text, sender, routingInfo = null) {
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            
+            if (sender === 'ai' && routingInfo) {
+                const routingDiv = document.createElement('div');
+                routingDiv.className = 'routing-info';
+                routingDiv.textContent = routingInfo;
+                contentDiv.appendChild(routingDiv);
+            }
+            
+            const textDiv = document.createElement('div');
+            textDiv.innerHTML = text.replace(/\n/g, '<br>');
+            contentDiv.appendChild(textDiv);
+            
+            messageDiv.appendChild(contentDiv);
+            messagesContainer.appendChild(messageDiv);
+            
+            // Scroll para o final
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function selectComplexity(complexity) {
+            const selector = document.getElementById('complexitySelector');
+            selector.value = complexity;
+            CONFIG.routingMode = complexity;
+            
+            // Atualizar indicador visual
+            document.getElementById('routingMode').textContent = complexity.toUpperCase();
+            
+            // Exemplos por complexidade
+            const examples = {
+                basic: "Oi, como vai?",
+                intermediate: "Explique como funciona machine learning",
+                advanced: "Crie uma estratégia completa de marketing digital",
+                expert: "Desenvolva uma arquitetura de microserviços escalável",
+                premium: "Consultoria estratégica para transformação digital"
+            };
+            
+            if (examples[complexity]) {
+                document.getElementById('chatInput').placeholder = `Ex: ${examples[complexity]}`;
+            }
+            
+            showNotification(`🎯 Complexidade selecionada: ${complexity.toUpperCase()}`, 'info');
+        }
+
+        function updateStatsFromResponse(stats) {
+            // Atualizar contadores
+            document.getElementById('totalRequests').textContent = `${stats.total_requests} requests`;
+            document.getElementById('totalRequestsStat').textContent = stats.total_requests;
+            document.getElementById('freePercentage').textContent = `${stats.free_percentage}% gratuito`;
+            document.getElementById('freePercentageStat').textContent = `${stats.free_percentage}%`;
+            document.getElementById('savingsText').textContent = `$${stats.money_saved} economizado`;
+            document.getElementById('sessionSavings').textContent = stats.money_saved;
+            document.getElementById('projectedSavings').textContent = stats.projected_annual_savings;
+            
+            // Atualizar medidor de economia
+            const savingsPercentage = Math.min((stats.projected_annual_savings / 4416) * 100, 100);
+            document.getElementById('savingsMeter').style.width = `${savingsPercentage}%`;
+            
+            // Atualizar score de eficiência
+            const efficiency = stats.free_percentage >= 80 ? 'EXCELENTE' : stats.free_percentage >= 60 ? 'BOA' : 'REGULAR';
+            document.getElementById('efficiencyScore').textContent = efficiency;
+        }
+
+        async function updateStats() {
+            try {
+                const response = await fetch(`${CONFIG.apiBase}/stats`);
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    updateStatsFromResponse(data.usage_stats);
+                }
+            } catch (error) {
+                console.log('Stats não disponíveis ainda');
+            }
+        }
+
+        async function checkAPIHealth() {
+            try {
+                const response = await fetch(`${CONFIG.apiBase}/health/smart`);
+                const data = await response.json();
+                
+                if (data.status === 'online') {
+                    document.getElementById('statusText').textContent = 'ONLINE';
+                    if (data.session_performance) {
+                        updateStatsFromResponse(data.session_performance);
+                    }
+                } else {
+                    document.getElementById('statusText').textContent = 'OFFLINE';
+                }
+            } catch (error) {
+                document.getElementById('statusText').textContent = 'OFFLINE';
+            }
+        }
+
+        function handleEnterKey(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Listener para mudança no seletor de complexidade
+        document.getElementById('complexitySelector').addEventListener('change', function(e) {
+            CONFIG.routingMode = e.target.value;
+            document.getElementById('routingMode').textContent = e.target.value.toUpperCase();
+        });
+
+        // Verificar status da API a cada 30 segundos
+        setInterval(checkAPIHealth, 30000);
+        setInterval(updateStats, 10000);
+    </script>
+</body>
+</html>

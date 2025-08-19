@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JGNEXT - Solução Garantida</title>
+    <style>
+        /* Estilo geral */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0d1117;
+            color: #e6edf3;
+        }
+        
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+        
+        /* Menu lateral */
+        .sidebar {
+            width: 250px;
+            background-color: #161b22;
+            border-right: 1px solid #30363d;
+            padding: 20px;
+        }
+        
+        .logo {
+            color: #58a6ff;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        /* Área principal */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Área de agentes */
+        .agents-bar {
+            display: flex;
+            background-color: #0d1117;
+            padding: 10px;
+            border-bottom: 1px solid #30363d;
+            justify-content: space-around;
+        }
+        
+        .agent-avatar {
+            cursor: pointer;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            padding: 5px;
+            transition: all 0.3s ease;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .agent-avatar:hover {
+            border-color: #58a6ff;
+        }
+        
+        .agent-avatar.active {
+            border-color: #3fb950;
+            box-shadow: 0 0 15px rgba(63, 185, 80, 0.4);
+        }
+        
+        .agent-avatar img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+        
+        .agent-avatar .name {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .agent-avatar .role {
+            font-size: 10px;
+            color: #8b949e;
+        }
+        
+        /* Área de chat */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            background-color: #0d1117;
+        }
+        
+        .chat-conversation {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: #0d1117;
+        }
+        
+        .chat-line {
+            margin-bottom: 15px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+        
+        .chat-line.user {
+            background-color: #238636;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        
+        .chat-line.agent {
+            background-color: #1f6feb;
+            align-self: flex-start;
+        }
+        
+        .chat-timestamp {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-right: 5px;
+        }
+        
+        .chat-author {
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .chat-text {
+            display: block;
+            margin-top: 5px;
+        }
+        
+        /* Typing indicator */
+        .typing-indicator .chat-text {
+            display: flex;
+            align-items: center;
+        }
+        
+        .typing-dots {
+            display: flex;
+            align-items: center;
+        }
+        
+        .dots {
+            display: inline-block;
+            animation: dotTyping 1.5s infinite;
+        }
+        
+        @keyframes dotTyping {
+            0% { content: '.'; }
+            25% { content: '..'; }
+            50% { content: '...'; }
+            75% { content: '..'; }
+            100% { content: '.'; }
+        }
+        
+        /* Input area */
+        .chat-input-container {
+            display: flex;
+            padding: 10px 20px 20px;
+            background-color: #0d1117;
+            border-top: 1px solid #30363d;
+        }
+        
+        .chat-input {
+            flex: 1;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 4px;
+            color: #e6edf3;
+            padding: 12px;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .chat-input:focus {
+            border-color: #58a6ff;
+            box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.3);
+        }
+        
+        .send-button {
+            background-color: #238636;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0 15px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        
+        .send-button:hover {
+            background-color: #2ea043;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">JGNEXT</div>
+            <!-- Menus podem ser adicionados aqui -->
+        </div>
+        
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Agents bar -->
+            <div class="agents-bar">
+                <div class="agent-avatar active" data-agent="gabriel" onclick="selectAgent('gabriel')">
+                    <img src="avatares/gabriel_avatar.png" alt="Gabriel Silva" onerror="this.src='https://via.placeholder.com/50/4fd1c5/ffffff?text=G'">
+                    <div class="name">Gabriel Silva</div>
+                    <div class="role">Integrador</div>
+                </div>
+                <div class="agent-avatar" data-agent="luna" onclick="selectAgent('luna')">
+                    <img src="avatares/luna_avatar.png" alt="Luna Salles" onerror="this.src='https://via.placeholder.com/50/9f7aea/ffffff?text=L'">
+                    <div class="name">Luna Salles</div>
+                    <div class="role">Planejadora</div>
+                </div>
+                <div class="agent-avatar" data-agent="humberto" onclick="selectAgent('humberto')">
+                    <img src="avatares/humberto_avatar.png" alt="Humberto Silva" onerror="this.src='https://via.placeholder.com/50/ed8936/ffffff?text=H'">
+                    <div class="name">Humberto Silva</div>
+                    <div class="role">Financeiro</div>
+                </div>
+                <div class="agent-avatar" data-agent="iris" onclick="selectAgent('iris')">
+                    <img src="avatares/iris_avatar.png" alt="Iris Mendel" onerror="this.src='https://via.placeholder.com/50/f56565/ffffff?text=I'">
+                    <div class="name">Iris Mendel</div>
+                    <div class="role">Marketing</div>
+                </div>
+                <div class="agent-avatar" data-agent="diego" onclick="selectAgent('diego')">
+                    <img src="avatares/diego_avatar.png" alt="Diego Martins" onerror="this.src='https://via.placeholder.com/50/4299e1/ffffff?text=D'">
+                    <div class="name">Diego Martins</div>
+                    <div class="role">Executor</div>
+                </div>
+                <div class="agent-avatar" data-agent="valen" onclick="selectAgent('valen')">
+                    <img src="avatares/valen_avatar.png" alt="Valen Torres" onerror="this.src='https://via.placeholder.com/50/805ad5/ffffff?text=V'">
+                    <div class="name">Valen Torres</div>
+                    <div class="role">Segurança</div>
+                </div>
+            </div>
+            
+            <!-- Chat area -->
+            <div class="chat-area">
+                <div class="chat-conversation" id="chat-conversation">
+                    <!-- Chat messages will be added here -->
+                </div>
+                
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chat-input" placeholder="Digite sua mensagem..." onkeypress="handleKeyPress(event)">
+                    <button class="send-button" onclick="sendMessage()">Enviar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Variáveis globais
+        let currentAgent = 'gabriel'; // Agente padrão
+        let chatHistory = {
+            gabriel: [],
+            luna: [],
+            humberto: [],
+            iris: [],
+            diego: [],
+            valen: []
+        };
+        
+        // Informações dos agentes
+        const agentInfo = {
+            gabriel: { 
+                name: 'Gabriel Silva', 
+                role: 'Integrador',
+                model: 'OpenAI GPT-3.5',
+                emoji: '🔄',
+                responses: [
+                    "Posso integrar qualquer sistema com outro! Trabalho com REST APIs, GraphQL, SOAP, webhooks e microsserviços.",
+                    "Para integrar esse tipo de sistema, posso implementar uma solução baseada em webhooks para atualizações em tempo real.",
+                    "Do ponto de vista de integração, posso criar conectores personalizados que sincronizarão seus sistemas automaticamente.",
+                    "Para resolver essa questão de integração, recomendo utilizarmos uma arquitetura de APIs REST com autenticação OAuth2."
+                ],
+                welcomeMessage: "Olá! Sou Gabriel, especialista em integração de sistemas da JGNEXT. Como posso ajudar você hoje?"
+            },
+            luna: { 
+                name: 'Luna Salles', 
+                role: 'Planejadora',
+                model: 'Claude 3',
+                emoji: '📋',
+                responses: [
+                    "Sugiro adotarmos uma metodologia ágil com Sprints de duas semanas para entregas contínuas.",
+                    "Para seu projeto, recomendo estruturá-lo em 3 fases: Descoberta, Implementação e Validação.",
+                    "Como especialista em planejamento, posso desenvolver um cronograma detalhado com marcos claros.",
+                    "Vamos organizar seu projeto usando métodos ágeis para garantir visibilidade e flexibilidade."
+                ],
+                welcomeMessage: "Oi! Sou Luna, especialista em planejamento de projetos. Estou aqui para ajudar a transformar suas ideias em planos executáveis!"
+            },
+            humberto: { 
+                name: 'Humberto Silva', 
+                role: 'Financeiro',
+                model: 'Groq Llama',
+                emoji: '💰',
+                responses: [
+                    "Analisando financeiramente, este projeto apresenta um ROI estimado de 127% em 14 meses.",
+                    "Posso estruturar um modelo financeiro completo que demonstra como esse investimento se paga em apenas 11 meses.",
+                    "Nossa análise de TCO mostra que nossa solução é 28% mais econômica no longo prazo.",
+                    "Do ponto de vista financeiro, recomendo um investimento inicial menor seguido de expansões com base nos resultados."
+                ],
+                welcomeMessage: "Saudações! Sou Humberto, consultor financeiro da JGNEXT. Estou à disposição para analisar a viabilidade econômica do seu projeto."
+            },
+            iris: { 
+                name: 'Iris Mendel', 
+                role: 'Marketing',
+                model: 'Cohere Command',
+                emoji: '🚀',
+                responses: [
+                    "Recomendo uma estratégia omnichannel focada em conteúdo educativo para o topo do funil.",
+                    "Para sua estratégia digital, sugiro investirmos em marketing de conteúdo apoiado por SEO técnico.",
+                    "Podemos aumentar sua visibilidade combinando mídia orgânica e paga com um funil de conversão otimizado.",
+                    "Estrategicamente, devemos focar em criar uma presença digital forte com conteúdo de valor para seu público-alvo."
+                ],
+                welcomeMessage: "Olá! Sou Iris, especialista em marketing digital. Como posso ajudar a aumentar a visibilidade da sua empresa hoje?"
+            },
+            diego: { 
+                name: 'Diego Martins', 
+                role: 'Executor',
+                model: 'Together AI',
+                emoji: '💻',
+                responses: [
+                    "Posso desenvolver uma solução robusta utilizando React no frontend com TypeScript e Node.js no backend.",
+                    "Para este projeto, recomendo uma arquitetura baseada em microsserviços containerizados com Docker.",
+                    "Tecnicamente falando, podemos implementar um pipeline CI/CD completo para integração e deploy contínuos.",
+                    "Como desenvolvedor, sugiro uma arquitetura em camadas para garantir manutenibilidade e escalabilidade."
+                ],
+                welcomeMessage: "E aí! Diego aqui, desenvolvedor da JGNEXT. Pronto para transformar suas ideias em código. Como posso ajudar?"
+            },
+            valen: { 
+                name: 'Valen Torres', 
+                role: 'Segurança',
+                model: 'HuggingFace',
+                emoji: '🔒',
+                responses: [
+                    "Para garantir proteção, recomendo implementar autenticação multifator e segmentação de rede.",
+                    "Do ponto de vista da segurança, sugiro uma abordagem de Zero Trust com criptografia ponta-a-ponta.",
+                    "Analisando vulnerabilidades, recomendo começar com uma auditoria de segurança completa do sistema atual.",
+                    "Para proteger seus dados, precisamos implementar políticas de acesso baseadas em papéis e monitoramento contínuo."
+                ],
+                welcomeMessage: "Olá! Sou Valen, especialista em segurança digital. Estou aqui para garantir que seus sistemas e dados estejam protegidos. Como posso ajudar?"
+            }
+        };
+        
+        // Inicializar chat ao carregar a página
+        window.onload = function() {
+            showWelcomeMessage();
+        };
+        
+        // Mostrar mensagem de boas-vindas do agente atual
+        function showWelcomeMessage() {
+            setTimeout(() => {
+                addTypingIndicator();
+                
+                setTimeout(() => {
+                    removeTypingIndicator();
+                    addMessage('agent', agentInfo[currentAgent].welcomeMessage);
+                    
+                    // Adicionar ao histórico
+                    chatHistory[currentAgent].push({
+                        role: 'assistant',
+                        content: agentInfo[currentAgent].welcomeMessage
+                    });
+                }, 1500);
+            }, 500);
+        }
+        
+        // Selecionar um agente
+        function selectAgent(agent) {
+            // Atualizar agente atual
+            currentAgent = agent;
+            
+            // Atualizar visual
+            document.querySelectorAll('.agent-avatar').forEach(avatar => {
+                avatar.classList.remove('active');
+            });
+            
+            document.querySelector(`.agent-avatar[data-agent="${agent}"]`).classList.add('active');
+            
+            // Se primeiro contato com este agente, mostrar mensagem de boas-vindas
+            if (chatHistory[agent].length === 0) {
+                showWelcomeMessage();
+            }
+        }
+        
+        // Adicionar mensagem ao chat
+        function addMessage(type, message) {
+            const conversation = document.getElementById('chat-conversation');
+            const messageElement = document.createElement('div');
+            messageElement.className = `chat-line ${type}`;
+            
+            const timestamp = new Date().toLocaleTimeString();
+            
+            if (type === 'user') {
+                messageElement.innerHTML = `
+                    <span class="chat-timestamp">${timestamp}</span>
+                    <span class="chat-author">Você:</span>
+                    <span class="chat-text">${message}</span>
+                `;
+            } else {
+                const agent = agentInfo[currentAgent];
+                messageElement.innerHTML = `
+                    <span class="chat-timestamp">${timestamp}</span>
+                    <span class="chat-author">${agent.name} (${agent.model}):</span>
+                    <span class="chat-text">${message}</span>
+                `;
+            }
+            
+            conversation.appendChild(messageElement);
+            conversation.scrollTop = conversation.scrollHeight;
+        }
+        
+        // Adicionar indicador de digitação
+        function addTypingIndicator() {
+            const conversation = document.getElementById('chat-conversation');
+            const typingElement = document.createElement('div');
+            typingElement.className = 'chat-line agent typing-indicator';
+            
+            const agent = agentInfo[currentAgent];
+            const timestamp = new Date().toLocaleTimeString();
+            
+            typingElement.innerHTML = `
+                <span class="chat-timestamp">${timestamp}</span>
+                <span class="chat-author">${agent.name}:</span>
+                <span class="chat-text typing-dots">está digitando<span class="dots">...</span></span>
+            `;
+            
+            conversation.appendChild(typingElement);
+            conversation.scrollTop = conversation.scrollHeight;
+        }
+        
+        // Remover indicador de digitação
+        function removeTypingIndicator() {
+            const typingIndicator = document.querySelector('.typing-indicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+        
+        // Gerar resposta
+        function generateResponse(message) {
+            // Contextualização simples
+            if (/olá|oi|bom dia|boa tarde|boa noite|hey|hi|hello/i.test(message)) {
+                return "Olá! Em que posso ajudar você hoje?";
+            }
+            
+            if (/obrigado|obrigada|valeu|thanks/i.test(message)) {
+                return "Disponha! Estou aqui para ajudar sempre que precisar.";
+            }
+            
+            // Resposta personalizada com base no agente
+            const agent = agentInfo[currentAgent];
+            const responses = agent.responses;
+            
+            // Personalizar resposta com contexto da mensagem
+            let baseResponse = responses[Math.floor(Math.random() * responses.length)];
+            
+            // 30% de chance de adicionar o emoji do agente
+            if (Math.random() > 0.7) {
+                baseResponse = agent.emoji + " " + baseResponse;
+            }
+            
+            // 50% de chance de personalizar a resposta mencionando o conteúdo da mensagem
+            if (Math.random() > 0.5) {
+                baseResponse = `Sobre sua pergunta "${message}", ${baseResponse.charAt(0).toLowerCase() + baseResponse.slice(1)}`;
+            }
+            
+            // 30% de chance de adicionar uma pergunta de follow-up
+            if (Math.random() > 0.7) {
+                const followUps = [
+                    "Mais alguma coisa que eu possa ajudar?",
+                    "Isso responde à sua pergunta?",
+                    "Gostaria de mais detalhes sobre algum ponto específico?",
+                    "Tem mais alguma dúvida relacionada a isso?"
+                ];
+                
+                baseResponse += " " + followUps[Math.floor(Math.random() * followUps.length)];
+            }
+            
+            return baseResponse;
+        }
+        
+        // Enviar mensagem
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Limpar input
+            input.value = '';
+            
+            // Adicionar mensagem do usuário
+            addMessage('user', message);
+            
+            // Adicionar ao histórico
+            chatHistory[currentAgent].push({
+                role: 'user',
+                content: message
+            });
+            
+            // Simular digitação
+            addTypingIndicator();
+            
+            // Calcular tempo de resposta baseado no tamanho da mensagem
+            const responseTime = 1000 + Math.min(message.length * 30, 3000);
+            
+            // Gerar resposta após delay
+            setTimeout(() => {
+                removeTypingIndicator();
+                
+                const response = generateResponse(message);
+                addMessage('agent', response);
+                
+                // Adicionar ao histórico
+                chatHistory[currentAgent].push({
+                    role: 'assistant',
+                    content: response
+                });
+                
+                // 20% de chance de enviar uma mensagem de follow-up
+                if (Math.random() > 0.8) {
+                    setTimeout(() => {
+                        addTypingIndicator();
+                        
+                        setTimeout(() => {
+                            removeTypingIndicator();
+                            
+                            const followUps = [
+                                "Mais alguma dúvida sobre isso?",
+                                "Posso ajudar com mais alguma coisa?",
+                                "Espero ter esclarecido sua dúvida. Estou à disposição para mais perguntas."
+                            ];
+                            
+                            const followUp = followUps[Math.floor(Math.random() * followUps.length)];
+                            addMessage('agent', followUp);
+                            
+                            chatHistory[currentAgent].push({
+                                role: 'assistant',
+                                content: followUp
+                            });
+                        }, 800);
+                    }, 2000);
+                }
+            }, responseTime);
+        }
+        
+        // Lidar com tecla Enter
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+</body>
+</html>
