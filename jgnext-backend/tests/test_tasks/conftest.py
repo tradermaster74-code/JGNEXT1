@@ -1,4 +1,5 @@
 import pytest
+from src.api.dependencies import get_current_user
 from unittest.mock import patch
 import sys
 import os
@@ -251,61 +252,158 @@ def mock_celery_task(monkeypatch):
 
 @pytest.fixture
 def mock_task_success(monkeypatch):
+    class _LocalResult:
+        def __init__(self, tid):
+            self.id = tid
+            if tid == "test-task-123":
+                self.status = "SUCCESS"
+                self.result = {"ok": True}
+            else:
+                self.status = "PENDING"
+                self.result = None
+        def get(self, *a, **kw):
+            return self.result
+        def ready(self):
+            return self.status in ["SUCCESS", "FAILURE"]
+        def successful(self):
+            return self.status == "SUCCESS"
+        def failed(self):
+            return self.status == "FAILURE"
+        def as_dict(self):
+            d = {"task_id": self.id, "status": self.status}
+            if hasattr(self, "result") and self.status != "PENDING":
+                d["result"] = self.result
+            return d
+
     def asyncresult_success_patch(tid, *args, **kwargs):
-        if tid == "test-task-123":
-            return DummyAsyncResult(id=tid, status="SUCCESS", result={"ok": True})
-        return DummyAsyncResult(id=tid, status="PENDING")
+        return _LocalResult(tid)
+
     monkeypatch.setattr("celery.result.AsyncResult", asyncresult_success_patch)
-    yield
+    return {"ok": True}
 
 @pytest.fixture
 def mock_task_failure(monkeypatch):
+    class _LocalResultFail:
+        def __init__(self, tid):
+            self.id = tid
+            if tid == "test-task-123":
+                self.status = "FAILURE"
+                self.result = {"error": "fail"}
+            else:
+                self.status = "PENDING"
+                self.result = None
+        def get(self, *a, **kw):
+            return self.result
+        def ready(self):
+            return self.status in ["SUCCESS", "FAILURE"]
+        def successful(self):
+            return self.status == "SUCCESS"
+        def failed(self):
+            return self.status == "FAILURE"
+        def as_dict(self):
+            d = {"task_id": self.id, "status": self.status}
+            if hasattr(self, "result") and self.status != "PENDING":
+                d["result"] = self.result
+            return d
+
     def asyncresult_failure_patch(tid, *args, **kwargs):
-        if tid == "test-task-123":
-            return DummyAsyncResult(id=tid, status="FAILURE", result={"error": "fail"})
-        return DummyAsyncResult(id=tid, status="PENDING")
+        return _LocalResultFail(tid)
+
     monkeypatch.setattr("celery.result.AsyncResult", asyncresult_failure_patch)
     yield
-    # Mock do backend Redis do Celery para nunca conectar
-    class DummyRedisBackend:
-        thread_safe = True
-        def __init__(self, *args, **kwargs):
-            pass
-        def get_task_meta(self, task_id):
-            return {'status': 'PENDING'}
-        def _get_task_meta_for(self, task_id):
-            return {'status': 'PENDING'}
-        def get(self, key):
-            return None
-        def on_task_call(self, *a, **kw):
-            pass
-        def store_result(self, *a, **kw):
-            pass
-        def cleanup(self):
-            pass
+
+# Mock do backend Redis do Celery para nunca conectar
+class DummyRedisBackend:
+    thread_safe = True
+    def __init__(self, *args, **kwargs):
+        pass
+    def get_task_meta(self, task_id):
+        return {'status': 'PENDING'}
+    def _get_task_meta_for(self, task_id):
+        return {'status': 'PENDING'}
+    def get(self, key):
+        return None
+    def on_task_call(self, *a, **kw):
+        pass
+    def store_result(self, *a, **kw):
+        pass
+    def cleanup(self):
+        pass
+@pytest.fixture(autouse=True)
+def patch_celery_redis_backend(monkeypatch):
     monkeypatch.setattr("celery.backends.redis.RedisBackend", DummyRedisBackend)
+    yield
 
-    # Fixtures para testes que esperam mocks específicos
-    import pytest
-    @pytest.fixture
-    def mock_celery_task(monkeypatch):
-        class DummyTask:
-            def delay(self, *a, **kw):
-                class DummyResult:
-                    id = "task-123"
-                return DummyResult()
-        monkeypatch.setattr("src.worker.tasks.individual_report_task", DummyTask())
-        yield
+# Fixtures para testes que esperam mocks específicos
+import pytest
 
-    @pytest.fixture
-    def mock_task_success(monkeypatch):
-        monkeypatch.setattr("celery.result.AsyncResult", lambda tid: DummyAsyncResult(id=tid, status="SUCCESS", result={"ok": True}))
+@pytest.fixture
+def mock_celery_task(client, monkeypatch):
+    class DummyTask:
+        def delay(self, *a, **kw):
+            class DummyResult:
+                id = "task-123"
+            return DummyResult()
+    # allow patching even if the attribute doesn't exist in the module
+    monkeypatch.setattr("src.worker.tasks.individual_report_task", DummyTask(), raising=False)
+    # Provide a simple authenticated user for tests that need to start tasks
+    client.app.dependency_overrides[get_current_user] = lambda: {"user_id": "test-user"}
+    try:
         yield
+    finally:
+        client.app.dependency_overrides.pop(get_current_user, None)
 
-    @pytest.fixture
-    def mock_task_failure(monkeypatch):
-        monkeypatch.setattr("celery.result.AsyncResult", lambda tid: DummyAsyncResult(id=tid, status="FAILURE", result={"error": "fail"}))
-        yield
+@pytest.fixture
+def mock_task_success(monkeypatch):
+    class _SuccessLocal:
+        def __init__(self, tid):
+            self.id = tid
+            if tid == "test-task-123":
+                self.status = "SUCCESS"
+                self.result = {"ok": True}
+            else:
+                self.status = "PENDING"
+                self.result = None
+        def get(self, *a, **kw):
+            return self.result
+        def as_dict(self):
+            d = {"task_id": self.id, "status": self.status}
+            if hasattr(self, "result") and self.status != "PENDING":
+                d["result"] = self.result
+            return d
+
+    def _factory_success(tid, *a, **kw):
+        return _SuccessLocal(tid)
+
+    monkeypatch.setattr("celery.result.AsyncResult", _factory_success)
+    # Return the expected success payload for tests
+    return {"ok": True}
+
+@pytest.fixture
+def mock_task_failure(monkeypatch):
+    class _FailureLocal:
+        def __init__(self, tid):
+            self.id = tid
+            if tid == "test-task-123":
+                self.status = "FAILURE"
+                self.result = {"error": "fail"}
+            else:
+                self.status = "PENDING"
+                self.result = None
+        def get(self, *a, **kw):
+            return self.result
+        def as_dict(self):
+            d = {"task_id": self.id, "status": self.status}
+            if hasattr(self, "result") and self.status != "PENDING":
+                d["result"] = self.result
+            return d
+
+    def _factory_failure(tid, *a, **kw):
+        return _FailureLocal(tid)
+
+    monkeypatch.setattr("celery.result.AsyncResult", _factory_failure)
+    # Return the failure payload so the fixture value can be inspected by tests
+    return {"error": "fail"}
 
     class DummyBackend:
         def get_task_meta(self, task_id):

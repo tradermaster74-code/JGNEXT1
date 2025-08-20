@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, EmailStr
@@ -20,7 +20,8 @@ router = APIRouter()
 
 class UserCreate(BaseModel):
     email: EmailStr
-    password: str
+    password: Optional[str] = None
+    hashed_password: Optional[str] = None
     is_admin: bool = False
 
 
@@ -38,7 +39,8 @@ def json_response(status_code: int, message: str, data=None):
 def create_user(payload: UserCreate) -> Dict[str, Any]:
     db: Session = SessionLocal()
     try:
-        user = criar_usuario(db, payload.email, payload.password, payload.is_admin)
+        # criar_usuario accepts either a raw password (senha) or a pre-hashed password
+        user = criar_usuario(db, payload.email, senha=payload.password, hashed_password=payload.hashed_password, is_admin=payload.is_admin)
         msg = "Usuário criado com sucesso"
         return json_response(201, msg, {"id": user.id, "email": user.email, "is_admin": user.is_admin})
     except ValueError as e:

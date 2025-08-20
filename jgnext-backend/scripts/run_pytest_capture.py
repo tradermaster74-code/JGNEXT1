@@ -9,7 +9,9 @@ code = None
 try:
     sys.stdout = buf
     sys.stderr = buf
-    # Run pytest for the v1 tests
+    """
+    Moved to `jgnext-backend/dev/`.
+    """
     code = pytest.main(['-q','-rA','src/api/v1/test_api.py'])
 finally:
     sys.stdout = old_out
