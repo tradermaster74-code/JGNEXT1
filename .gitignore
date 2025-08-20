@@ -5,3 +5,7 @@ __pycache__/
 jgnext-backend/dev/
 # Test DB files
 *.db
+jgnext-backend/cofre_chaves_ia.json
+jgnext-backend/cofre_chaves_ia.json
+jgnext-backend/complete_ai_setup.py
+jgnext-backend/configure_groq.py
