@@ -11,7 +11,12 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from src.core.auth import hash_password, verify_password, create_access_token, TokenPair
+from src.core.auth import hash_password, verify_password, create_access_token, TokenPair, create_refresh_token as auth_create_refresh
+try:
+    # prefer the new security module for refresh-token rotation/storage
+    from src.core.security import create_refresh_token as security_create_refresh
+except Exception:
+    security_create_refresh = None
 from src.models.user import User
 
 
@@ -54,8 +59,19 @@ def autenticar_usuario(db: Session, email: str, senha: str) -> TokenPair:
         raise ValueError("Credenciais inválidas")
 
     access = create_access_token(user.id, {"username": user.email, "is_admin": bool(user.is_admin)})
-    # Opcional: também retornar refresh, se desejar o par completo
-    return TokenPair(access_token=access, refresh_token="", token_type="bearer")
+    # create refresh token using the security module when available, otherwise fall back to auth.create_refresh_token
+    refresh = None
+    if security_create_refresh:
+        try:
+            refresh = security_create_refresh(user.id)
+        except Exception:
+            refresh = None
+    if not refresh:
+        try:
+            refresh = auth_create_refresh(user.id, {"username": user.email})
+        except Exception:
+            refresh = ""
+    return TokenPair(access_token=access, refresh_token=refresh or "", token_type="bearer")
 
 
 def buscar_usuario_por_id(db: Session, user_id: int) -> Optional[User]:
