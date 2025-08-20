@@ -21,6 +21,12 @@ from fastapi.responses import JSONResponse
 from .routes import tasks, tasks_dashboard
 from . import router as api_router
 from src.api.v1 import users as users_v1, activities as activities_v1, insights as insights_v1
+# Legacy/older app routers (some routes live under the `app` package). Import agent router
+# so tests that expect /api/agents/ work against this FastAPI instance.
+try:
+    from app.routers.agent import router as agents_router
+except Exception:
+    agents_router = None
 
 # Prometheus metrics utilities
 from src.core import metrics
@@ -95,6 +101,10 @@ app.include_router(insights_v1.router)
 
 # Mount versioned API under /api/v1 via packaged router (keeps grouping consistent)
 app.include_router(api_router)
+
+# Include legacy agents router when available so /api/agents/ is exposed
+if agents_router is not None:
+    app.include_router(agents_router)
 
 
 # Optional: import an async SQLAlchemy sessionmaker from your project to enable total_usuarios gauge

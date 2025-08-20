@@ -1,0 +1,8 @@
+# Development-only dependencies for running tests and local dev
+pytest
+httpx
+fastapi
+uvicorn
+coverage
+pytest-cov
+bcrypt==4.3.0

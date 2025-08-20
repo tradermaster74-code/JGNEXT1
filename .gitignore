@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+# Dev helper scripts
+jgnext-backend/dev/
+# Test DB files
+*.db

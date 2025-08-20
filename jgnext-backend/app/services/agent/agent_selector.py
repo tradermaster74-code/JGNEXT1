@@ -94,20 +94,24 @@ class JGNEXTAgentSelector:
         # Exemplo simplificado:
         message_lower = message.lower()
         
+        # Match keywords as whole words to avoid substring false-positives (eg. 'api' in 'capital')
+        def contains_word(msg: str, kw: str) -> bool:
+            return re.search(r"\b" + re.escape(kw) + r"\b", msg) is not None
+
         # Marketing keywords
-        if any(keyword in message_lower for keyword in ["marketing", "vendas", "campanha", "lead", "conversão", "seo", "ads"]):
+        if any(contains_word(message_lower, keyword) for keyword in ["marketing", "vendas", "campanha", "lead", "conversão", "seo", "ads"]):
             return AgentSpecialty.MARKETING
-        
+
         # Development keywords
-        if any(keyword in message_lower for keyword in ["desenvolvimento", "código", "programação", "api", "integração", "backend", "frontend"]):
+        if any(contains_word(message_lower, keyword) for keyword in ["desenvolvimento", "código", "programação", "api", "integração", "backend", "frontend"]):
             return AgentSpecialty.DEVELOPMENT
-        
+
         # Security keywords
-        if any(keyword in message_lower for keyword in ["segurança", "criptografia", "proteção", "vulnerabilidade", "hack", "lgpd"]):
+        if any(contains_word(message_lower, keyword) for keyword in ["segurança", "criptografia", "proteção", "vulnerabilidade", "hack", "lgpd"]):
             return AgentSpecialty.SECURITY
-        
+
         # Business keywords
-        if any(keyword in message_lower for keyword in ["negócio", "estratégia", "planejamento", "financeiro", "investimento", "lucro"]):
+        if any(contains_word(message_lower, keyword) for keyword in ["negócio", "estratégia", "planejamento", "financeiro", "investimento", "lucro"]):
             return AgentSpecialty.BUSINESS
             
         # Default to general

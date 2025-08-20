@@ -15,8 +15,12 @@ def test_get_insights_multilang(monkeypatch, lang, msg):
     class FakeSvc:
         async def gerar_relatorio_progresso_async(self):
             return {"total": 42}
-    monkeypatch.setattr("src.services.insights_service.InsightsService", "__init__", lambda self, db=None: None)
-    monkeypatch.setattr("src.services.insights_service.InsightsService", "gerar_relatorio_progresso_async", lambda self: FakeSvc().gerar_relatorio_progresso_async())
+    # Patch the class __init__ and the async method using full dotted attribute paths
+    monkeypatch.setattr("src.services.insights_service.InsightsService.__init__", lambda self, db=None: None)
+    monkeypatch.setattr(
+        "src.services.insights_service.InsightsService.gerar_relatorio_progresso_async",
+        lambda self: FakeSvc().gerar_relatorio_progresso_async()
+    )
     r = client.get("/insights", headers={"Accept-Language": lang})
     assert r.status_code == 200
     assert r.json()["message"] == msg

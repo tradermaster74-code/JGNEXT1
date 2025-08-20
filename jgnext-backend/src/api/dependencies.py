@@ -11,9 +11,9 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 security = HTTPBearer()
 
 def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
-	# Aceita apenas o token 'test-token' durante testes automatizados
-	if credentials and credentials.credentials == "test-token":
-		return {"user_id": "test-user"}
+	# Production: require a valid token; tests should override this dependency when they
+	# need an authenticated user. By default, reject tokens so tests that clear
+	# dependency overrides receive 401 as expected.
 	raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Token inválido")
 # Arquivo de dependências para FastAPI
 # Adicione funções/factories conforme necessário para os testes
