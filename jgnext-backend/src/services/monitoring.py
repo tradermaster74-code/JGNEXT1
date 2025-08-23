@@ -50,6 +50,14 @@ EMOJI = {
 }
 
 
+def _is_memory_broker() -> bool:
+    try:
+        url = getattr(celery_app.conf, "broker_url", "")
+        return isinstance(url, str) and url.startswith("memory://")
+    except Exception:
+        return False
+
+
 def _fire_and_forget(coro):
     def _run():
         try:
@@ -285,7 +293,9 @@ def _autoheal_command() -> Optional[str]:
 def _attempt_restart_worker() -> bool:
     cmd = _autoheal_command()
     if not cmd:
-        logger.warning("AUTOHEAL command not configured; set AUTOHEAL_CELERY_CMD")
+        # Avoid noisy warnings on Windows dev when using memory broker
+        if not (os.name == "nt" and _is_memory_broker()):
+            logger.warning("AUTOHEAL command not configured; set AUTOHEAL_CELERY_CMD")
         return False
     try:
         # Start in background; rely on supervisor in production when possible.
@@ -308,6 +318,9 @@ def _attempt_restart_worker() -> bool:
 
 
 def check_workers() -> Dict[str, Any]:
+    # With in-memory broker on Windows, cross-process ping doesn't work; avoid auto-heal noise
+    if os.name == "nt" and _is_memory_broker():
+        return {"healthy": False, "replies": [], "autoheal": False}
     try:
         replies = celery_app.control.ping(timeout=1.0)  # type: ignore[attr-defined]
     except Exception:

@@ -63,3 +63,16 @@ def test_publish_agent_alert_emits_and_notifies(monkeypatch):
 
     assert emitted.get('ev', {}).get('event') == 'agent_alert'
     assert emitted.get('notified') is True
+
+
+def test_check_workers_memory_broker_windows_no_autoheal(monkeypatch):
+    mod = importlib.import_module('src.services.monitoring')
+
+    # Simular Windows e broker memory://
+    monkeypatch.setenv('OS', 'Windows_NT')
+    monkeypatch.setattr(mod.os, 'name', 'nt', raising=False)
+    # Forçar _is_memory_broker() -> True
+    monkeypatch.setattr(mod, '_is_memory_broker', lambda: True)
+
+    res = mod.check_workers()
+    assert res == {"healthy": False, "replies": [], "autoheal": False}
