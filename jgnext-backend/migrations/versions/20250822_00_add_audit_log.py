@@ -1,0 +1,68 @@
+"""add audit log table
+
+Revision ID: 20250822_00
+Revises: 
+Create Date: 2025-08-22
+"""
+from alembic import op
+import sqlalchemy as sa
+
+# revision identifiers, used by Alembic.
+revision = '20250822_00'
+down_revision = None
+branch_labels = None
+depends_on = None
+
+def _has_table(name: str) -> bool:
+    bind = op.get_bind()
+    insp = sa.inspect(bind)
+    return insp.has_table(name)
+
+
+def _has_index(table: str, index_name: str) -> bool:
+    bind = op.get_bind()
+    insp = sa.inspect(bind)
+    try:
+        idxs = [i.get('name') for i in insp.get_indexes(table)]
+    except Exception:
+        return False
+    return index_name in (idxs or [])
+
+
+def upgrade():
+    if not _has_table('audit_log'):
+        op.create_table(
+            'audit_log',
+            sa.Column('id', sa.Integer(), nullable=False),
+            sa.Column('user_id', sa.Integer(), nullable=True),
+            sa.Column('rota', sa.String(length=255), nullable=False),
+            sa.Column('acao', sa.String(length=100), nullable=False),
+            sa.Column('data', sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=True),
+            sa.Column('ip', sa.String(length=64), nullable=True),
+            sa.Column('resultado', sa.String(length=64), nullable=False, server_default='ok'),
+            sa.Column('detalhe', sa.Text(), nullable=True),
+            sa.PrimaryKeyConstraint('id')
+        )
+    # indexes similar to model indices
+    if not _has_index('audit_log', 'ix_audit_log_id'):
+        op.create_index('ix_audit_log_id', 'audit_log', ['id'], unique=False)
+    if not _has_index('audit_log', 'ix_audit_log_user_id'):
+        op.create_index('ix_audit_log_user_id', 'audit_log', ['user_id'], unique=False)
+    if not _has_index('audit_log', 'ix_audit_log_rota'):
+        op.create_index('ix_audit_log_rota', 'audit_log', ['rota'], unique=False)
+    if not _has_index('audit_log', 'ix_audit_log_acao'):
+        op.create_index('ix_audit_log_acao', 'audit_log', ['acao'], unique=False)
+    if not _has_index('audit_log', 'ix_audit_log_data'):
+        op.create_index('ix_audit_log_data', 'audit_log', ['data'], unique=False)
+
+
+def downgrade():
+    bind = op.get_bind()
+    insp = sa.inspect(bind)
+    if insp.has_table('audit_log'):
+        for idx in ['ix_audit_log_data','ix_audit_log_acao','ix_audit_log_rota','ix_audit_log_user_id','ix_audit_log_id']:
+            try:
+                op.drop_index(idx, table_name='audit_log')
+            except Exception:
+                pass
+        op.drop_table('audit_log')
